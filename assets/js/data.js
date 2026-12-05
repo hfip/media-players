@@ -66,7 +66,8 @@ const PLAYERS = [
     specs: { version: "3.7.4", size: "67 MB", minOS: "iOS 13+", age: "4+", updated: "3 نوفمبر 2026" },
     links: {
       appstore: "https://apps.apple.com/app/id650377962",
-      googleplay: "https://play.google.com/store/apps/details?id=org.videolan.vlc"
+      googleplay: "https://play.google.com/store/apps/details?id=org.videolan.vlc",
+      testflight: "https://testflight.apple.com/join/q6gm0qgr"
     },
     rank: 2
   },
@@ -154,7 +155,10 @@ const PLAYERS = [
     ],
     features: ["4K HDR", "SMB / WebDAV", "Emby / Jellyfin / Plex", "السحابة", "ترجمات", "مزامنة iCloud", "تنظيم المكتبة"],
     specs: { version: "3.1.3", size: "177 MB", minOS: "iOS 16+", age: "4+", updated: "3 ديسمبر 2026" },
-    links: { appstore: "https://apps.apple.com/app/id1659622164" },
+    links: {
+      appstore: "https://apps.apple.com/app/id1659622164",
+      testflight: "https://testflight.apple.com/join/uBGMwdk2"
+    },
     note: "بعض الميزات تتطلب VidHub Pro.",
     rank: 6
   },
@@ -178,7 +182,8 @@ const PLAYERS = [
     specs: { version: "1.8.0", size: "11 MB", minOS: "iOS 12.4+", age: "4+", updated: "15 سبتمبر 2026" },
     links: {
       appstore: "https://apps.apple.com/app/id1480192618",
-      googleplay: "https://play.google.com/store/apps/details?id=org.jellyfin.mobile"
+      googleplay: "https://play.google.com/store/apps/details?id=org.jellyfin.mobile",
+      testflight: "https://testflight.apple.com/join/jJP75akQ"
     },
     note: "يتطلب سيرفر Jellyfin خاصًا بك. على Apple TV استخدم تطبيق Swiftfin.",
     rank: 7
@@ -390,7 +395,10 @@ const PLAYERS = [
     ],
     features: ["مفتوح المصدر", "Apple TV", "Live TV", "ترجمات", "واجهة أصلية", "بدون اشتراكات"],
     specs: { version: "1.7.1", size: "134 MB", minOS: "iOS 18.6+", age: "4+", updated: "16 نوفمبر 2026" },
-    links: { appstore: "https://apps.apple.com/app/id1604098728" },
+    links: {
+      appstore: "https://apps.apple.com/app/id1604098728",
+      testflight: "https://testflight.apple.com/join/SqNPfdxq"
+    },
     note: "يتطلب سيرفر Jellyfin خاصًا بك.",
     rank: 17
   },
@@ -485,3 +493,2479 @@ const PLAYERS = [
 ];
 
 const GUIDE_UPDATED = "5 ديسمبر 2026";
+
+/* ==========================================================================
+   إضافات TestFlight — التطبيقات التجريبية الجديدة
+   ========================================================================== */
+
+PLAYERS.push(
+...[
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "developer": "نسخة تجريبية",
+    "tagline": "مكتبتك من Jellyfin وPlex وEmby على كل شاشتك",
+    "description": "مشغّل ومكتبة وسائط يجلب أفلامك ومسلسلاتك من Jellyfin أو Emby أو Plex أو Silo أو مشاركة WebDAV إلى iPhone وiPad وApple TV، مع مزامنة المكتبة ومتابعة المشاهدة.",
+    "icon": "assets/icons/vesper.jpg",
+    "accent": "#6366f1",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Jellyfin / Emby / Plex",
+      "Silo وWebDAV",
+      "مزامنة المكتبة",
+      "متابعة المشاهدة",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/mcCk473Y"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. قد تتغير الميزات أو ينتهي الاختبار.",
+    "rank": 22
+  },
+  {
+    "id": "odin",
+    "name": "Odin",
+    "developer": "نسخة تجريبية",
+    "tagline": "مكتبة فيديو أنيقة مع متابعة عبر الأجهزة",
+    "description": "مشغّل ومكتبة فيديو لـ iPhone وiPad وApple TV ينظّم أفلامك ومسلسلاتك بأغلفة وتفاصيل الحلقات، ويحفظ موضع المشاهدة عبر أجهزتك.",
+    "icon": "assets/icons/odin.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "مكتبة فيديو",
+      "أغلفة وتفاصيل",
+      "متابعة المشاهدة",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/wbzG8fQn"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. قد تتغير الميزات أو ينتهي الاختبار.",
+    "rank": 23
+  },
+  {
+    "id": "couch-streamer",
+    "name": "Couch Streamer",
+    "developer": "نسخة تجريبية",
+    "tagline": "WebDAV لملفات Real-Debrid وTorBox",
+    "description": "أداة توفّر نقطة WebDAV لملفات Real-Debrid وTorBox لتشغيلها عبر أي مشغل أو مركز وسائط يدعم WebDAV، مع تصفح سريع للمجلدات.",
+    "icon": "assets/icons/couchstreamer.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "WebDAV",
+      "Real-Debrid",
+      "TorBox",
+      "تصفح المجلدات",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/46eGdwqE"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. أداة متقدمة لمن لديه حساب في الخدمات المدعومة.",
+    "rank": 24
+  },
+  {
+    "id": "streamup",
+    "name": "StreamUp",
+    "developer": "نسخة تجريبية",
+    "tagline": "واجهة سينمائية لـ Apple TV مع Trakt",
+    "description": "تطبيق لـ Apple TV يجمع الأفلام والمسلسلات وقوائم المشاهدة والتقييمات مع مزامنة Trakt وiCloud، ويعرض مصادرك الخاصة بواجهة مصممة للريموت.",
+    "icon": "assets/icons/streamup.jpg",
+    "accent": "#ec4899",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Trakt وiCloud",
+      "قائمة مشاهدة",
+      "مصادر خاصة",
+      "واجهة Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/sb92J78d"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. قد تتغير الميزات أو ينتهي الاختبار.",
+    "rank": 25
+  },
+  {
+    "id": "goodymedia",
+    "name": "GoodyMedia",
+    "developer": "نسخة تجريبية",
+    "tagline": "عميل Plex لـ Apple TV بواجهة قابلة للتخصيص",
+    "description": "عميل Plex مخصص لـ Apple TV مع واجهة سينمائية وTop Shelf وإمكانية تخصيص الصفحة الرئيسية والمجموعات من مكتبتك.",
+    "icon": "assets/icons/goodymedia.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Plex",
+      "Apple TV",
+      "Top Shelf",
+      "تخصيص الواجهة",
+      "مجموعات"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/UcZW6txH"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. يتطلب سيرفر Plex خاصًا بك.",
+    "rank": 26
+  },
+  {
+    "id": "boxplayer",
+    "name": "BoxPlayer",
+    "developer": "三玉 高",
+    "tagline": "مشغّل NAS و4K مع مكاتب وسائط متعددة",
+    "description": "مشغّل ومكتبة وسائط يدعم NAS وSMB وNFS وWebDAV والسحابة وEmby وJellyfin وPlex، مع 4K HDR وDolby Vision وترجمات وTrakt.",
+    "icon": "assets/icons/boxplayer.jpg",
+    "accent": "#3b82f6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.67,
+        "count": 63
+      }
+    ],
+    "features": [
+      "NAS / SMB / WebDAV",
+      "Emby / Jellyfin / Plex",
+      "4K HDR / Dolby Vision",
+      "ترجمات",
+      "Trakt",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "2.0.2",
+      "size": "241 MB",
+      "minOS": "iOS 16+",
+      "age": "17+",
+      "updated": "2 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6739804060",
+      "testflight": "https://testflight.apple.com/join/WBY9FRZy"
+    },
+    "note": "بعض الميزات تتطلب BoxPlayer Pro.",
+    "rank": 27
+  },
+  {
+    "id": "yopla",
+    "name": "yopla",
+    "developer": "نسخة تجريبية",
+    "tagline": "مشغّل IPTV يدعم Xtream وM3U",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم حسابات Xtream Codes وقوائم M3U، مع واجهة بسيطة للتنقل بين القنوات والأفلام.",
+    "icon": "assets/icons/yopla.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "Xtream Codes",
+      "M3U",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/7g9PY4t7"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. لا يوفّر التطبيق محتوى؛ استخدم قوائمك القانونية.",
+    "rank": 28
+  },
+  {
+    "id": "aether",
+    "name": "Aether Player",
+    "developer": "Vaclav Zmrhal",
+    "tagline": "مشغّل لـ Plex وJellyfin وEmby بملفات مستخدمين",
+    "description": "مشغّل وسائط أصلي لـ iPhone وiPad وApple TV يجمع Plex وJellyfin وEmby والملفات المحلية، مع ملفات مستخدمين وLive TV وترجمات وAirPlay.",
+    "icon": "assets/icons/aether.jpg",
+    "accent": "#7c3aed",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Supporter",
+    "ratings": [],
+    "features": [
+      "Plex / Jellyfin / Emby",
+      "Live TV",
+      "ترجمات",
+      "AirPlay وPiP",
+      "ملفات مستخدمين",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "2026.11.6",
+      "size": "179 MB",
+      "minOS": "iOS 26+",
+      "age": "4+",
+      "updated": "3 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6775229911",
+      "testflight": "https://testflight.apple.com/join/uk1r915D"
+    },
+    "note": "يتطلب سيرفر وسائط أو مشاركة SMB/WebDAV. بعض الميزات تتطلب Supporter.",
+    "rank": 29
+  },
+  {
+    "id": "denplayer",
+    "name": "DenPlayer",
+    "developer": "雷雷 刘",
+    "tagline": "Emby للأفلام والموسيقى والكتب الصوتية",
+    "description": "عميل Emby يجمع الأفلام والمسلسلات والموسيقى والكتب الصوتية والقصص المصورة في تطبيق واحد، مع مزامنة iCloud وواجهة عربية/إنجليزية.",
+    "icon": "assets/icons/denplayer.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Emby",
+      "موسيقى وكتب صوتية",
+      "مزامنة iCloud",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.1",
+      "size": "151 MB",
+      "minOS": "iOS 17+",
+      "age": "12+",
+      "updated": "28 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6807652177",
+      "testflight": "https://testflight.apple.com/join/w5VVd3h3"
+    },
+    "note": "يتطلب سيرفر Emby أو BookOrbit أو Audiobookshelf.",
+    "rank": 30
+  },
+  {
+    "id": "eplayerx",
+    "name": "EplayerX",
+    "developer": "星 黎",
+    "tagline": "NAS وDolby Vision في مكتبة واحدة",
+    "description": "مشغّل NAS لـ iPhone وiPad وApple TV يدعم Emby وPlex والسحابة وSMB وWebDAV، مع Dolby Vision و4K HDR وترجمات وإدارة مكتبة.",
+    "icon": "assets/icons/eplayerx.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 3.68,
+        "count": 37
+      }
+    ],
+    "features": [
+      "NAS / SMB / WebDAV",
+      "Emby / Plex",
+      "Dolby Vision وAtmos",
+      "4K HDR",
+      "ترجمات",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "10.0.23",
+      "size": "145 MB",
+      "minOS": "iOS 15.1+",
+      "age": "4+",
+      "updated": "2 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6747369377",
+      "testflight": "https://testflight.apple.com/join/k5dVQwHK"
+    },
+    "note": "غير متاح حاليًا في App Store؛ استخدم الموقع الرسمي. بعض الميزات تتطلب شراءً داخل التطبيق.",
+    "rank": 31
+  },
+  {
+    "id": "tuvora",
+    "name": "Tuvora Media",
+    "developer": "نسخة تجريبية",
+    "tagline": "IPTV وEPG مع متابعة الرياضة",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم Xtream وStalker وقوائم M3U، مع دليل EPG ومتابعة المسلسلات والرياضة عبر قنواتك.",
+    "icon": "assets/icons/tuvora.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "Xtream / Stalker / M3U",
+      "EPG",
+      "متابعة الرياضة",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/XDc6gVXc"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. لا يوفّر التطبيق محتوى.",
+    "rank": 32
+  },
+  {
+    "id": "iplaytv",
+    "name": "iPlayTV AIO",
+    "developer": "Andre Silva",
+    "tagline": "IPTV متعدد المصادر مع EPG وVOD",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم Xtream وStalker وقوائم M3U، مع EPG وVOD وترجمات OpenSubtitles ومحركات تشغيل متعددة.",
+    "icon": "assets/icons/iplaytv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 3.22,
+        "count": 58
+      }
+    ],
+    "features": [
+      "Xtream / Stalker",
+      "M3U",
+      "EPG وVOD",
+      "ترجمات OpenSubtitles",
+      "محركات تشغيل",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.1.0",
+      "size": "241 MB",
+      "minOS": "iOS 14+",
+      "age": "4+",
+      "updated": "29 سبتمبر 2022"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id1517121326",
+      "testflight": "https://testflight.apple.com/join/irMsXGg0"
+    },
+    "note": "لا يوفّر التطبيق محتوى؛ أضف قوائمك القانونية.",
+    "rank": 33
+  },
+  {
+    "id": "silo",
+    "name": "Silo Media Player",
+    "developer": "Silo Media L.L.C",
+    "tagline": "التطبيق الرسمي لسيرفر Silo",
+    "description": "التطبيق الرسمي لـ Silo Server لمشاهدة مكتبتك على iPhone وiPad وApple TV، مع ترجمات وتحميل ومزامنة متابعة وWatch Party.",
+    "icon": "assets/icons/silo.jpg",
+    "accent": "#6366f1",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.67,
+        "count": 12
+      }
+    ],
+    "features": [
+      "Silo Server",
+      "ترجمات",
+      "PiP وAirPlay",
+      "تحميل",
+      "Watch Party",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.2.0",
+      "size": "96 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "1 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6784878771",
+      "testflight": "https://testflight.apple.com/join/XZy8cu5q"
+    },
+    "note": "يتطلب سيرفر Silo خاصًا بك. التطبيق مفتوح المصدر.",
+    "rank": 34
+  },
+  {
+    "id": "ds-one",
+    "name": "DS One",
+    "developer": "大为 张",
+    "tagline": "مشغّل ومدير NAS من DS Cloud",
+    "description": "مشغّل ومدير ملفات NAS من DS Cloud يدعم Synology وEmby، مع تشغيل 4K HDR وترجمات وإدارة ملفات وموسيقى.",
+    "icon": "assets/icons/ds-one.jpg",
+    "accent": "#3b82f6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.67,
+        "count": 80
+      }
+    ],
+    "features": [
+      "NAS / Synology",
+      "Emby",
+      "4K HDR",
+      "ترجمات",
+      "إدارة ملفات",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "2.4.7",
+      "size": "226 MB",
+      "minOS": "iOS 15+",
+      "age": "4+",
+      "updated": "6 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6476057278",
+      "testflight": "https://testflight.apple.com/join/pL9tLj6Q"
+    },
+    "note": "يتطلب NAS أو سيرفر Emby خاصًا بك.",
+    "rank": 35
+  },
+  {
+    "id": "svplayer",
+    "name": "SVPlayer",
+    "developer": "涛 高",
+    "tagline": "4K HDR وDolby Vision مع NAS والسحابة",
+    "description": "مشغّل فيديو شامل لـ iPhone وiPad وApple TV يدعم 4K HEVC وHDR وDolby Vision، ويتصل بـ NAS وEmby/Jellyfin/Plex والسحابة، مع ترجمات.",
+    "icon": "assets/icons/svplayer.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "general",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [],
+    "features": [
+      "4K HDR / Dolby Vision",
+      "SMB / WebDAV / FTP",
+      "Emby / Jellyfin / Plex",
+      "ترجمات",
+      "PiP",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.1.2",
+      "size": "63 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "4 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6834414490",
+      "testflight": "https://testflight.apple.com/join/49dRUA4r"
+    },
+    "note": "بعض المصادر والميزات تتطلب SVPlayer Pro.",
+    "rank": 36
+  },
+  {
+    "id": "atlas",
+    "name": "Atlas Video Player",
+    "developer": "نسخة تجريبية",
+    "tagline": "كتالوج وسائط مع إضافات وتسليم إلى Infuse",
+    "description": "تطبيق كتالوج وتشغيل لـ iPhone وiPad وApple TV يتيح إضافة روابط الإضافات وكتالوجات TMDB والبحث والحفظ، مع تسليم روابط التشغيل إلى Infuse.",
+    "icon": "assets/icons/atlas.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "كتالوج TMDB",
+      "إضافات مخصصة",
+      "بحث وحفظ",
+      "iCloud",
+      "Infuse",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/8CfmY93m"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. لا يوفّر التطبيق محتوى؛ أضف مصادرك القانونية.",
+    "rank": 37
+  },
+  {
+    "id": "reflix",
+    "name": "Reflix",
+    "developer": "晶晶 许",
+    "tagline": "اكتشاف الأفلام مع تشغيل Emby",
+    "description": "مشغّل Emby مع اكتشاف الأفلام ومقارنة التقييمات وتتبع المسلسلات، يجمع مكتبات Emby المتعددة ويعرض ما يُعرض اليوم.",
+    "icon": "assets/icons/reflix.jpg",
+    "accent": "#e11d48",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 3.67,
+        "count": 21
+      }
+    ],
+    "features": [
+      "Emby",
+      "اكتشاف الأفلام",
+      "تتبع المسلسلات",
+      "ترجمات",
+      "iCloud",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "3.2.3",
+      "size": "132 MB",
+      "minOS": "iOS 17+",
+      "age": "12+",
+      "updated": "3 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6621243955",
+      "testflight": "https://testflight.apple.com/join/dWuvb6X3"
+    },
+    "note": "يتطلب سيرفر Emby. بعض الميزات تتطلب Reflix Pro.",
+    "rank": 38
+  },
+  {
+    "id": "dreamby",
+    "name": "DreamBy",
+    "developer": "نسخة تجريبية",
+    "tagline": "Emby مع Dolby Vision ومزامنة Apple TV",
+    "description": "مشغّل Emby يدعم Dolby Vision ويجمع المكتبة بين iPhone وiPad وApple TV، مع إمكانية تشغيل خدمات مخصصة للمكتبة.",
+    "icon": "assets/icons/dreamby.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Emby",
+      "Dolby Vision",
+      "مزامنة المكتبة",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/Vet98X4r"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. يتطلب سيرفر Emby خاصًا بك.",
+    "rank": 39
+  },
+  {
+    "id": "strimr",
+    "name": "Strimr",
+    "developer": "Thomas Vandemeulebroucke",
+    "tagline": "Plex وJellyfin بواجهة أصلية ودعم Atmos",
+    "description": "مشغّل لـ Plex وJellyfin لـ iPhone وiPad وApple TV، مع Dolby Vision وHDR10+ وAtmos وLive TV وتحميل وترجمات.",
+    "icon": "assets/icons/strimr.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 5.0,
+        "count": 10
+      }
+    ],
+    "features": [
+      "Plex / Jellyfin",
+      "Dolby Vision وAtmos",
+      "Live TV",
+      "ترجمات",
+      "تحميل",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.3.3",
+      "size": "43 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "11 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6757491271",
+      "testflight": "https://testflight.apple.com/join/nayaffkP"
+    },
+    "note": "يتطلب Plex أو Jellyfin خاصًا بك.",
+    "rank": 40
+  },
+  {
+    "id": "enve",
+    "name": "enve",
+    "developer": "نسخة تجريبية",
+    "tagline": "مشغّل لـ Plex والخدمات المفضلة",
+    "description": "مشغّل وسائط لـ iPhone وiPad وApple TV يشغّل مكتبتك من Plex والخدمات المفضلة لديك في واجهة واحدة.",
+    "icon": "assets/icons/enve.jpg",
+    "accent": "#ec4899",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Plex",
+      "خدمات متعددة",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/sRmVmrT4"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. قد تتغير الميزات أو ينتهي الاختبار.",
+    "rank": 41
+  },
+  {
+    "id": "themby",
+    "name": "Themby",
+    "developer": "建宏 陈",
+    "tagline": "عميل مكتبة وسائط شخصية",
+    "description": "عميل مكتبة وسائط شخصية لـ iPhone وiPad يعرض الأفلام والمسلسلات وتفاصيل الحلقات، مع متابعة المشاهدة والترجمات والتحكم بالتشغيل.",
+    "icon": "assets/icons/themby.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "مكتبة شخصية",
+      "أفلام ومسلسلات",
+      "ترجمات",
+      "متابعة المشاهدة"
+    ],
+    "specs": {
+      "version": "1.3.3",
+      "size": "82 MB",
+      "minOS": "iOS 18.2+",
+      "age": "4+",
+      "updated": "23 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6757106291",
+      "testflight": "https://testflight.apple.com/join/zcRStRh9"
+    },
+    "note": "يتطلب سيرفر وسائط خاصًا بك.",
+    "rank": 42
+  },
+  {
+    "id": "libertyx",
+    "name": "LibertyX Player",
+    "developer": "نسخة تجريبية",
+    "tagline": "مشغّل بمحرك VLC وإيماءات سلسة",
+    "description": "مشغّل فيديو لـ iPhone وiPad يستخدم محرك VLC لتشغيل معظم الصيغ، ويفتح الفيديوهات من SMB مباشرة، مع إيماءات تشغيل وترجمات.",
+    "icon": "assets/icons/libertyx.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "محرك VLC",
+      "SMB",
+      "إيماءات",
+      "ترجمات"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/vhrP1E9j"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. قد تتغير الميزات أو ينتهي الاختبار.",
+    "rank": 43
+  },
+  {
+    "id": "purple-playlist",
+    "name": "Purple Playlist Player",
+    "developer": "Purple Smart TV LLC",
+    "tagline": "مشغّل قوائم وIPTV مع دعم الشبكة",
+    "description": "مشغّل قوائم ووسائط لـ iPhone وiPad وApple TV يشغّل الملفات المحلية والبث من الشبكة والسيرفرات وNAS، مع ترقية Premium.",
+    "icon": "assets/icons/purple.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Premium",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.57,
+        "count": 2216
+      }
+    ],
+    "features": [
+      "M3U / IPTV",
+      "NAS وHTTP",
+      "ترجمات",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "7.5",
+      "size": "169 MB",
+      "minOS": "iOS 16+",
+      "age": "4+",
+      "updated": "27 مايو 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id1547219704",
+      "testflight": "https://testflight.apple.com/join/dplgSS56"
+    },
+    "note": "بعض الميزات تتطلب اشتراك Premium.",
+    "rank": 44
+  },
+  {
+    "id": "laterne",
+    "name": "Laterne Player",
+    "developer": "نسخة تجريبية",
+    "tagline": "Plex وJellyfin وEmby مع دعم IPTV",
+    "description": "مشغّل لـ iPhone وiPad وApple TV يشغّل أفلامك من Plex وJellyfin وEmby، ويدعم قوائم IPTV ودليل القنوات ومتابعة المشاهدة.",
+    "icon": "assets/icons/laterne.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Plex / Jellyfin / Emby",
+      "IPTV",
+      "متابعة المشاهدة",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/tn4ASKvt"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. لا يوفّر التطبيق محتوى.",
+    "rank": 45
+  },
+  {
+    "id": "aurora",
+    "name": "Aurora - Media Center",
+    "developer": "نسخة تجريبية",
+    "tagline": "مركز وسائط من المصادر التي تضيفها",
+    "description": "مركز وسائط لـ iPhone وiPad يبني واجهة أفلامك ومسلسلاتك من المصادر والكتالوجات التي تضيفها، مع البحث والمتابعة وقوائم المشاهدة.",
+    "icon": "assets/icons/aurora.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "مصادر مخصصة",
+      "بحث",
+      "متابعة",
+      "قوائم مشاهدة"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/JZkfe3Yu"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. لا يوفّر التطبيق محتوى.",
+    "rank": 46
+  },
+  {
+    "id": "watchify",
+    "name": "Watchify IPTV",
+    "developer": "نسخة تجريبية",
+    "tagline": "IPTV وXtream مع EPG كامل",
+    "description": "مشغّل IPTV لـ iPhone وiPad يدعم Xtream Codes، مع دليل EPG وبث مباشر وأفلام ومسلسلات وواجهة مصممة للسهولة.",
+    "icon": "assets/icons/watchify.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "Xtream Codes",
+      "EPG",
+      "Live TV وVOD"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/jRefSABE"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. لا يوفّر التطبيق محتوى.",
+    "rank": 47
+  },
+  {
+    "id": "conflux",
+    "name": "Conflux",
+    "developer": "健 刘",
+    "tagline": "Dolby Vision وAtmos مع NAS والسحابة",
+    "description": "مشغّل شامل لـ iPhone وiPad وApple TV يدعم Dolby Vision وAtmos ويجمع NAS والسحابة وEmby/Jellyfin/Plex، مع ترجمات وPiP.",
+    "icon": "assets/icons/conflux.jpg",
+    "accent": "#ec4899",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.27,
+        "count": 66
+      }
+    ],
+    "features": [
+      "Dolby Vision / Atmos",
+      "NAS / السحابة",
+      "Emby / Jellyfin / Plex",
+      "ترجمات",
+      "PiP",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "2.2.3",
+      "size": "75 MB",
+      "minOS": "iOS 16+",
+      "age": "4+",
+      "updated": "24 أكتوبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6450330892",
+      "testflight": "https://testflight.apple.com/join/6TM1SKUH"
+    },
+    "note": "يتطلب مصادرك الخاصة؛ لا يوفّر التطبيق محتوى.",
+    "rank": 48
+  },
+  {
+    "id": "zapp",
+    "name": "Zapp IPTV Player",
+    "developer": "Truss IT SAS",
+    "tagline": "M3U وXtream وStalker مع EPG",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم M3U وXtream وStalker، مع دليل EPG ومفضلة ومزامنة وتحميل للاستخدام دون اتصال.",
+    "icon": "assets/icons/zapp.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [],
+    "features": [
+      "M3U / Xtream / Stalker",
+      "EPG",
+      "PiP",
+      "تحميل",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.3.0",
+      "size": "60 MB",
+      "minOS": "iOS 18.6+",
+      "age": "4+",
+      "updated": "27 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6783458343",
+      "testflight": "https://testflight.apple.com/join/mPNk7PRF"
+    },
+    "note": "لا يوفّر أي محتوى؛ استخدم مصادر قانونية. بعض الميزات تتطلب Pro.",
+    "rank": 49
+  },
+  {
+    "id": "stremio-player",
+    "name": "Stremio Player",
+    "developer": "نسخة تجريبية",
+    "tagline": "عميل Stremio غير رسمي مع Chromecast",
+    "description": "عميل Stremio غير رسمي لـ iPhone وiPad وApple TV يتيح تسجيل الدخول إلى حسابك وتصفح مكتبتك وإضافاتك، مع ترجمات وChromecast وPiP وتحميل.",
+    "icon": "assets/icons/stremioplayer.jpg",
+    "accent": "#7c3aed",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Stremio",
+      "إضافات",
+      "Chromecast",
+      "PiP",
+      "تحميل",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/p3NgUX3H"
+    },
+    "note": "نسخة تجريبية غير رسمية عبر TestFlight. أضف إضافات ومصادر قانونية.",
+    "rank": 50
+  },
+  {
+    "id": "sodalite",
+    "name": "Sodalite",
+    "developer": "Vincent Herbst",
+    "tagline": "Jellyfin مع Dolby Vision وLive TV",
+    "description": "عميل Jellyfin أصلي لـ iPhone وiPad وApple TV يدعم Dolby Vision وAtmos وLive TV والتحميل والترجمات، مع واجهة قابلة للتخصيص.",
+    "icon": "assets/icons/sodalite.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Supporter",
+    "ratings": [],
+    "features": [
+      "Jellyfin",
+      "Dolby Vision / Atmos",
+      "Live TV",
+      "تحميل",
+      "ترجمات",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.1.1",
+      "size": "53 MB",
+      "minOS": "iOS 26+",
+      "age": "4+",
+      "updated": "25 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6764418563",
+      "testflight": "https://testflight.apple.com/join/nWeQzmBX"
+    },
+    "note": "يتطلب سيرفر Jellyfin. بعض الإضافات تتطلب Supporter.",
+    "rank": 51
+  },
+  {
+    "id": "acmi",
+    "name": "ACMI Media Player",
+    "developer": "نسخة تجريبية",
+    "tagline": "مشغّل وسائط أولي لـ iOS وApple TV",
+    "description": "مشغّل وسائط أولي (Prototype) لـ iPhone وiPad وApple TV، يقدّم تجربة تشغيل بسيطة قيد التطوير.",
+    "icon": "assets/icons/acmi.jpg",
+    "accent": "#64748b",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "مشغّل وسائط",
+      "iPhone وiPad",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/jJNvBDMx"
+    },
+    "note": "نسخة تجريبية أولية عبر TestFlight؛ قد تكون الميزات محدودة.",
+    "rank": 52
+  },
+  {
+    "id": "capyplayer",
+    "name": "CapyPlayer",
+    "developer": "浩 朱",
+    "tagline": "NAS وEmby/Jellyfin/Plex مع 4K",
+    "description": "مشغّل NAS لـ iPhone وiPad يجمع Emby وJellyfin وPlex، مع 4K وHDR وDolby Vision وترجمات وتحميل وحماية Face ID.",
+    "icon": "assets/icons/capyplayer.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [],
+    "features": [
+      "Emby / Jellyfin / Plex",
+      "4K / Dolby Vision",
+      "ترجمات",
+      "تحميل",
+      "Face ID"
+    ],
+    "specs": {
+      "version": "1.1.7",
+      "size": "119 MB",
+      "minOS": "iOS 16+",
+      "age": "4+",
+      "updated": "21 أكتوبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6755650660",
+      "testflight": "https://testflight.apple.com/join/r3b5ZMVH"
+    },
+    "note": "يتطلب سيرفر وسائط. بعض الميزات تتطلب CapyPlayer Pro.",
+    "rank": 53
+  },
+  {
+    "id": "arth",
+    "name": "arth",
+    "developer": "نسخة تجريبية",
+    "tagline": "مركز وسائط ومشغّل Plex",
+    "description": "مركز وسائط ومشغّل لـ iPhone وiPad وApple TV لعرض محتوى Plex وتنظيمه، مع دعم إضافي لمصادر IPTV.",
+    "icon": "assets/icons/arth.jpg",
+    "accent": "#6366f1",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Plex",
+      "IPTV",
+      "مكتبة وسائط",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/u9yrCRCN"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. يتطلب مصادرك الخاصة.",
+    "rank": 54
+  },
+  {
+    "id": "aerial-tv",
+    "name": "Aerial TV",
+    "developer": "نسخة تجريبية",
+    "tagline": "IPTV لمحتواك القانوني",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV مخصص لمن يجلب محتواه القانوني بنفسه، مع دعم قوائم M3U وتنظيم القنوات.",
+    "icon": "assets/icons/aerialtv.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U",
+      "تنظيم القنوات",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/RECjPR5E"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. لا يوفّر التطبيق محتوى.",
+    "rank": 55
+  },
+  {
+    "id": "swiftly",
+    "name": "Swiftly Player",
+    "developer": "Paul Herter",
+    "tagline": "Jellyfin سريع مع Dolby Vision وHDR",
+    "description": "مشغّل Jellyfin لـ iPhone وiPad وApple TV يشغّل الملفات كما هي دون تحويل، مع Dolby Vision وHDR10 وAV1 وترجمات وتحميل وPiP.",
+    "icon": "assets/icons/swiftly.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Supporter",
+    "ratings": [],
+    "features": [
+      "Jellyfin",
+      "Dolby Vision / HDR",
+      "ترجمات",
+      "تحميل",
+      "PiP",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.1.1",
+      "size": "65 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "1 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6806824067",
+      "testflight": "https://testflight.apple.com/join/MqeP2cnj"
+    },
+    "note": "يتطلب سيرفر Jellyfin (أو Plex/Emby تجريبيًا). الإضافات اختيارية.",
+    "rank": 56
+  },
+  {
+    "id": "stingray",
+    "name": "Stingray Streaming",
+    "developer": "نسخة تجريبية",
+    "tagline": "عميل Jellyfin أصلي لـ Apple TV",
+    "description": "عميل Jellyfin أصلي لـ Apple TV، مع ملفات مستخدمين وتحكم بالجودة والصوت والترجمات وPiP ومتابعة المشاهدة.",
+    "icon": "assets/icons/stingray.png",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Jellyfin",
+      "Apple TV",
+      "PiP",
+      "ملفات مستخدمين",
+      "ترجمات"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/GSgjYB22"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. متاح على Apple TV فقط. يتطلب سيرفر Jellyfin.",
+    "rank": 57
+  },
+  {
+    "id": "aptv",
+    "name": "APTV",
+    "developer": "نسخة تجريبية",
+    "tagline": "مشغّل قنوات M3U لـ Apple TV",
+    "description": "مشغّل بث مباشر لـ Apple TV يدعم قوائم M3U وتشغيل القنوات التلفزيونية، بواجهة مناسبة للريموت.",
+    "icon": "assets/icons/aptv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U",
+      "Live TV",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/kU61nXPD"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. متاح على Apple TV فقط.",
+    "rank": 58
+  },
+  {
+    "id": "catch-plex",
+    "name": "Catch for Plex",
+    "developer": "نسخة تجريبية",
+    "tagline": "عميل Plex غير رسمي لـ Apple TV",
+    "description": "عميل Plex غير رسمي لـ Apple TV يتيح تصفح مكتبتك وتشغيل الأفلام والمسلسلات بواجهة مخصصة للتلفزيون.",
+    "icon": "assets/icons/catch.png",
+    "accent": "#3b82f6",
+    "platforms": [
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Plex",
+      "Apple TV",
+      "أفلام ومسلسلات"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/P8C0tMcJ"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. متاح على Apple TV فقط. يتطلب سيرفر Plex.",
+    "rank": 59
+  },
+  {
+    "id": "reefy",
+    "name": "Reefy Media Player",
+    "developer": "نسخة تجريبية",
+    "tagline": "عميل Jellyfin لـ Apple TV مبني على Swiftfin",
+    "description": "عميل Jellyfin لـ Apple TV مبني على Swiftfin، لعرض مكتبتك وتشغيل الأفلام والمسلسلات على الشاشة الكبيرة.",
+    "icon": "assets/icons/reefy.png",
+    "accent": "#f97316",
+    "platforms": [
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "Jellyfin",
+      "Apple TV",
+      "Swiftfin"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/nVGxSegz"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. متاح على Apple TV فقط. يتطلب سيرفر Jellyfin.",
+    "rank": 60
+  }
+]
+);
+
+/* ==========================================================================
+   إضافات الدفعة الثانية — تطبيقات من متجر App Store ومواقع رسمية
+   ========================================================================== */
+
+PLAYERS.push(
+...[
+  {
+    "id": "hamhub",
+    "name": "HamHub",
+    "developer": "玲丽 吴",
+    "tagline": "مكتبتك السحابية ومكتبة الوسائط في مكان واحد",
+    "description": "مشغّل ومكتبة وسائط لـ iPhone وiPad وApple TV يجمع السحابة وSMB وWebDAV وPlex وEmby وJellyfin وIPTV، مع أغلفة تلقائية وتشغيل 4K وترجمات.",
+    "icon": "assets/icons/hamhub.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.61,
+        "count": 236
+      }
+    ],
+    "features": [
+      "السحابة وNAS",
+      "Plex / Emby / Jellyfin",
+      "IPTV",
+      "4K",
+      "ترجمات",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.11.10",
+      "size": "134 MB",
+      "minOS": "iOS 16+",
+      "age": "9+",
+      "updated": "3 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6458691598"
+    },
+    "note": "بعض الميزات تتطلب HamHub Pro.",
+    "rank": 61
+  },
+  {
+    "id": "kanaba",
+    "name": "كنبة Kanaba",
+    "developer": "Abdullah Hulayyil",
+    "tagline": "مشغّل عربي يدعم 4K وDolby Vision",
+    "description": "مشغّل فيديو عربي لـ iPhone وiPad وApple TV يشغّل MKV وMP4 و4K وDolby Vision وAtmos، مع ترجمات عربية تلقائية ودعم Plex وJellyfin وEmby وSMB وWebDAV.",
+    "icon": "assets/icons/kanaba.jpg",
+    "accent": "#f43f5e",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "library",
+    "priceType": "paid",
+    "priceLabel": "مدفوع · $0.99",
+    "ratings": [],
+    "features": [
+      "4K / Dolby Vision",
+      "Dolby Atmos وDTS",
+      "ترجمات عربية",
+      "Plex / Jellyfin / Emby",
+      "SMB / WebDAV",
+      "ملفات مستخدمين",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.7.0",
+      "size": "124 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "29 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6769896967"
+    },
+    "note": "شراء لمرة واحدة. بعض الميزات تتطلب Kanaba Pro.",
+    "rank": 62
+  },
+  {
+    "id": "lenna",
+    "name": "Lenna",
+    "developer": "佳琦 王",
+    "tagline": "مكتبة أفلام لـ Emby وJellyfin وNAS",
+    "description": "مشغّل ومكتبة وسائط لـ iPhone وiPad يدعم Emby وJellyfin وWebDAV وSMB و115 وAliyun، مع 4K HDR وDolby Vision وترجمات وPiP ومزامنة Trakt.",
+    "icon": "assets/icons/lenna.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.91,
+        "count": 120
+      }
+    ],
+    "features": [
+      "Emby / Jellyfin",
+      "WebDAV / SMB",
+      "115 وAliyun",
+      "4K HDR / Dolby Vision",
+      "PiP",
+      "Trakt / iCloud"
+    ],
+    "specs": {
+      "version": "1.0.17",
+      "size": "132 MB",
+      "minOS": "iOS 15+",
+      "age": "4+",
+      "updated": "29 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6502967807"
+    },
+    "note": "يتطلب سيرفر وسائط أو مصدرًا خاصًا بك.",
+    "rank": 63
+  },
+  {
+    "id": "oopsplayer",
+    "name": "OopsPlayer",
+    "developer": "Oopskate",
+    "tagline": "مشغّل قوي لـ MKV و4K وDolby Vision",
+    "description": "مشغّل فيديو لـ iPhone وiPad وApple TV يدعم MKV و4K HDR وDolby Vision وAtmos وملفات Blu-ray، ويتصل بـ Plex وEmby وJellyfin وNAS والسحابة.",
+    "icon": "assets/icons/oopsplayer.png",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "MKV / 4K HDR",
+      "Dolby Vision وAtmos",
+      "Plex / Emby / Jellyfin",
+      "NAS والسحابة",
+      "Blu-ray",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://oopsplayer.oopskate.com/"
+    },
+    "note": "غير متاح حاليًا في App Store؛ استخدم الموقع الرسمي.",
+    "rank": 64
+  },
+  {
+    "id": "nuvio",
+    "name": "Nuvio",
+    "developer": "NuvioMedia",
+    "tagline": "مركز وسائط مفتوح المصدر لإضافات Stremio",
+    "description": "مركز وسائط ومشغّل مفتوح المصدر لـ iPhone وiPad وApple TV يدعم إضافات Stremio والمكتبة والملفات الشخصية وسجل المشاهدة، مع Emby وJellyfin والملفات المحلية.",
+    "icon": "assets/icons/nuvio.png",
+    "accent": "#7c3aed",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "إضافات Stremio",
+      "مكتبة وملفات شخصية",
+      "Emby / Jellyfin",
+      "ملفات محلية",
+      "مفتوح المصدر",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://nuvio.tv/",
+      "github": "https://github.com/NuvioMedia/NuvioMobile"
+    },
+    "note": "غير متاح حاليًا في App Store؛ استخدم الموقع أو GitHub.",
+    "rank": 65
+  },
+  {
+    "id": "forward",
+    "name": "Forward",
+    "developer": "宋帅 郑",
+    "tagline": "مركز وسائط بالذكاء الاصطناعي مع Emby وStremio",
+    "description": "مركز وسائط ومشغّل لـ iPhone وiPad وApple TV يجمع السحابة وNAS وEmby وJellyfin وStremio والملفات المحلية، مع تحسين بالذكاء الاصطناعي وترجمات.",
+    "icon": "assets/icons/forward.png",
+    "accent": "#6366f1",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + شراء داخلي",
+    "ratings": [],
+    "features": [
+      "Emby / Jellyfin / Stremio",
+      "NAS والسحابة",
+      "AI Upscaling",
+      "ترجمات",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://forward.inch.red/"
+    },
+    "note": "غير متاح حاليًا في App Store؛ استخدم الموقع الرسمي. بعض الميزات تتطلب شراءً داخل التطبيق.",
+    "rank": 66
+  },
+  {
+    "id": "rex",
+    "name": "Rex",
+    "developer": "菲 方",
+    "tagline": "تتبّع مسلسلاتك ومكتبتك في مكان واحد",
+    "description": "مشغّل ومكتبة لـ iPhone وiPad يجمع Emby وJellyfin وPlex وWebDAV وSMB، مع تقويم الحلقات وتتبع سجل المشاهدة وDolby Vision وAtmos وترجمات مزدوجة.",
+    "icon": "assets/icons/rex.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.11,
+        "count": 44
+      }
+    ],
+    "features": [
+      "Emby / Jellyfin / Plex",
+      "WebDAV / SMB",
+      "Dolby Vision وAtmos",
+      "تقويم الحلقات",
+      "Trakt",
+      "إحصاءات المشاهدة"
+    ],
+    "specs": {
+      "version": "1.2",
+      "size": "263 MB",
+      "minOS": "iOS 17+",
+      "age": "12+",
+      "updated": "1 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6801583759"
+    },
+    "note": "يتطلب سيرفر وسائط خاصًا بك.",
+    "rank": 67
+  },
+  {
+    "id": "strand",
+    "name": "Strand",
+    "developer": "Strand",
+    "tagline": "أفلامك وقنواتك بتجربة هادئة وسريعة",
+    "description": "مشغّل ومركز وسائط لـ iPhone وiPad وApple TV يجمع Plex وJellyfin وEmby والإضافات وIPTV، مع واجهة هادئة ودعم Dolby Vision وAtmos.",
+    "icon": "assets/icons/strand.png",
+    "accent": "#14b8a6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Plex / Jellyfin / Emby",
+      "إضافات",
+      "IPTV",
+      "Dolby Vision / Atmos",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://watchstrand.app/"
+    },
+    "note": "غير متاح حاليًا في App Store؛ استخدم الموقع الرسمي.",
+    "rank": 68
+  },
+  {
+    "id": "flimra",
+    "name": "Flimra",
+    "developer": "Flimra",
+    "tagline": "IPTV وStremio بواجهة حديثة",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم Xtream وM3U وإضافات Stremio، مع EPG وقوائم أفلام ومسلسلات وواجهة حديثة.",
+    "icon": "assets/icons/flimra.png",
+    "accent": "#ec4899",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [],
+    "features": [
+      "IPTV / Xtream",
+      "M3U",
+      "إضافات Stremio",
+      "EPG",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://flimra.app/"
+    },
+    "note": "غير متاح حاليًا في App Store؛ استخدم الموقع الرسمي. لا يوفّر محتوى؛ استخدم اشتراكًا قانونيًا.",
+    "rank": 69
+  },
+  {
+    "id": "luna",
+    "name": "Luna",
+    "developer": "cranci1",
+    "tagline": "مشغّل وسائط مفتوح المصدر وقابل للتخصيص",
+    "description": "مشغّل وسائط مفتوح المصدر لـ iPhone وiPad وApple TV، مع تكامل TMDB وصفحة رئيسية قابلة للتخصيص ومشغّل mpv ودعم Chromecast وAirPlay.",
+    "icon": "assets/icons/luna.png",
+    "accent": "#64748b",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "مفتوح المصدر",
+      "TMDB",
+      "مشغّل mpv",
+      "Chromecast / AirPlay",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/cranci1/Luna"
+    },
+    "note": "غير متوفر في App Store؛ يُثبّت عبر AltStore أو البناء من المصدر.",
+    "rank": 70
+  },
+  {
+    "id": "furtif",
+    "name": "Furtif",
+    "developer": "Furtif",
+    "tagline": "مركز وسائط شامل مع IPTV وإضافات",
+    "description": "مركز وسائط لـ iPhone وiPad وApple TV يجمع IPTV والمصادر والإضافات والسيرفرات، مع تحميل للاستخدام دون اتصال وواجهة قابلة للتخصيص.",
+    "icon": "assets/icons/furtif.png",
+    "accent": "#f97316",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "إضافات",
+      "سيرفرات",
+      "تحميل",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/MEVS8sDb",
+      "website": "https://furtif.me/"
+    },
+    "note": "نسخة تجريبية عبر TestFlight. قد تتغير الميزات أو ينتهي الاختبار.",
+    "rank": 71
+  },
+  {
+    "id": "omni-prime",
+    "name": "Omni Prime",
+    "developer": "Cetin Teknoloji",
+    "tagline": "مشغّل IPTV سريع بمحرك VLC",
+    "description": "مشغّل IPTV لـ iPhone وiPad يدعم M3U وXtream، مع قنوات مباشرة وأفلام ومسلسلات وبحث ومفضلة ومحرك VLC.",
+    "icon": "assets/icons/omniprime.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV / M3U",
+      "Xtream",
+      "محرك VLC",
+      "Live TV وVOD",
+      "مفضلة"
+    ],
+    "specs": {
+      "version": "1.4",
+      "size": "38 MB",
+      "minOS": "iOS 26.5+",
+      "age": "17+",
+      "updated": "23 يوليو 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6786333985"
+    },
+    "note": "لا يوفّر محتوى؛ أضف قوائمك القانونية. إصدار IPTV مستقل.",
+    "rank": 73
+  },
+  {
+    "id": "jamrun",
+    "name": "JamRun IPTV",
+    "developer": "Heni Hazbay",
+    "tagline": "M3U وXtream مع EPG ورياضة",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم M3U وXtream، مع EPG وcatch-up وأفلام ومسلسلات ورياضة وPiP وChromecast.",
+    "icon": "assets/icons/jamrun.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.42,
+        "count": 12
+      }
+    ],
+    "features": [
+      "M3U / Xtream",
+      "EPG",
+      "Catch-up",
+      "رياضة",
+      "PiP / Chromecast",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "6.0",
+      "size": "77 MB",
+      "minOS": "iOS 16+",
+      "age": "4+",
+      "updated": "1 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6754577839"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم اشتراكًا قانونيًا.",
+    "rank": 74
+  },
+  {
+    "id": "iptvision",
+    "name": "IPTVision",
+    "developer": "Adrien THAISSEN",
+    "tagline": "IPTV بسيط مع Xtream ومزامنة iCloud",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم Xtream Codes، مع دليل EPG وcatch-up وأفلام ومسلسلات ومزامنة iCloud.",
+    "icon": "assets/icons/iptvision.jpg",
+    "accent": "#6366f1",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Xtream Codes",
+      "EPG",
+      "Catch-up",
+      "VOD",
+      "iCloud",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "3.2.1",
+      "size": "99 MB",
+      "minOS": "iOS 26+",
+      "age": "4+",
+      "updated": "2 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6755391232"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم اشتراكًا قانونيًا.",
+    "rank": 75
+  },
+  {
+    "id": "nanotv",
+    "name": "nanoTV",
+    "developer": "huaping chen",
+    "tagline": "IPTV مع ترجمة فورية ودعم 4K",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم M3U وEPG وترجمة مباشرة وإزالة التشابك و4K، مع مزامنة iCloud وواجهة متعددة اللغات.",
+    "icon": "assets/icons/nanotv.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.31,
+        "count": 13
+      }
+    ],
+    "features": [
+      "M3U",
+      "EPG",
+      "ترجمة مباشرة",
+      "4K",
+      "iCloud",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.2.51",
+      "size": "202 MB",
+      "minOS": "iOS 17.6+",
+      "age": "4+",
+      "updated": "29 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6754768796"
+    },
+    "note": "لا يوفّر محتوى؛ أضف مصادرك القانونية.",
+    "rank": 76
+  },
+  {
+    "id": "besttv",
+    "name": "BestTV",
+    "developer": "文亮 马",
+    "tagline": "مشغّل بث مباشر مع EPG ومفضلة",
+    "description": "مشغّل بث مباشر لـ iPhone وiPad وApple TV يدعم M3U وXtream وStalker، مع EPG ومفضلة وبحث ونسخ iCloud وشاشات متعددة.",
+    "icon": "assets/icons/besttv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "paid",
+    "priceLabel": "مدفوع · $4.99",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.33,
+        "count": 18
+      }
+    ],
+    "features": [
+      "M3U / Xtream / Stalker",
+      "EPG",
+      "مفضلة",
+      "شاشات متعددة",
+      "iCloud"
+    ],
+    "specs": {
+      "version": "1.0.4",
+      "size": "100 MB",
+      "minOS": "iOS 17+",
+      "age": "4+",
+      "updated": "7 فبراير 2025"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6443592543"
+    },
+    "note": "شراء لمرة واحدة. لا يوفّر محتوى.",
+    "rank": 77
+  },
+  {
+    "id": "iptv-pro",
+    "name": "IPTV Pro",
+    "developer": "Andres Ramirez",
+    "tagline": "مشغّل M3U كلاسيكي خفيف",
+    "description": "مشغّل IPTV لـ iPhone وiPad يدعم قوائم M3U وبث UDP عبر proxy، مع تشغيل بسيط للقنوات من مزوّدك.",
+    "icon": "assets/icons/iptvpro.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.74,
+        "count": 42793
+      }
+    ],
+    "features": [
+      "M3U",
+      "UDP Proxy",
+      "Live TV",
+      "واجهة بسيطة"
+    ],
+    "specs": {
+      "version": "V36",
+      "size": "74 MB",
+      "minOS": "iOS 16+",
+      "age": "17+",
+      "updated": "1 أكتوبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id1454657417"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم قوائمك القانونية.",
+    "rank": 78
+  },
+  {
+    "id": "lume",
+    "name": "Lume",
+    "developer": "Philipp Bischoff",
+    "tagline": "IPTV سينمائي مع Multi-View و4K HDR",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم Xtream وStalker وM3U، مع EPG وMulti-View و4K HDR وتحميل وTrakt.",
+    "icon": "assets/icons/lume.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.74,
+        "count": 62
+      }
+    ],
+    "features": [
+      "Xtream / Stalker / M3U",
+      "EPG",
+      "Multi-View",
+      "4K HDR",
+      "تحميل",
+      "Trakt",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "3.5.0",
+      "size": "161 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "2 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6779551584"
+    },
+    "note": "بعض الميزات تتطلب Lume Pro. لا يوفّر محتوى.",
+    "rank": 79
+  },
+  {
+    "id": "airtv",
+    "name": "AirTV",
+    "developer": "Maria Eugenia Garcia H",
+    "tagline": "Plex وJellyfin وIPTV مع دليل EPG",
+    "description": "مشغّل لـ iPhone وiPad يجمع Plex وJellyfin وقوائم IPTV، مع دليل EPG وموسيقى و4K وواجهة داكنة.",
+    "icon": "assets/icons/airtv.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Plex / Jellyfin",
+      "IPTV / M3U",
+      "EPG",
+      "موسيقى",
+      "4K"
+    ],
+    "specs": {
+      "version": "1.3.1",
+      "size": "46 MB",
+      "minOS": "iOS 18+",
+      "age": "17+",
+      "updated": "29 يوليو 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6759542580"
+    },
+    "note": "يتطلب سيرفر أو قائمة IPTV خاصة بك.",
+    "rank": 80
+  },
+  {
+    "id": "mytvonline",
+    "name": "MYTVOnline+",
+    "developer": "ATLAS LINK Inc.",
+    "tagline": "Stalker وXtream وM3U مع PiP",
+    "description": "مشغّل IPTV لـ iPhone وiPad يدعم Stalker وXtream وM3U، مع EPG وPiP وcatch-up ومفضلة وقفل قنوات وتحكم أبوي.",
+    "icon": "assets/icons/mytvonline.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 3.85,
+        "count": 116
+      }
+    ],
+    "features": [
+      "Stalker / Xtream / M3U",
+      "EPG",
+      "PiP",
+      "Catch-up",
+      "تحكم أبوي"
+    ],
+    "specs": {
+      "version": "1.5.0",
+      "size": "125 MB",
+      "minOS": "iOS 17.4+",
+      "age": "4+",
+      "updated": "30 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6714452886"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم مصادرك القانونية.",
+    "rank": 81
+  },
+  {
+    "id": "iptv-plus",
+    "name": "IPTV+",
+    "developer": "Mohamed Ali BEN YAAGOUB",
+    "tagline": "قوائم M3U وXtream مع EPG وPiP",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم M3U وXtream، مع EPG وPiP وAirPlay وChromecast ومزامنة الملفات والتقدم.",
+    "icon": "assets/icons/iptvplus.jpg",
+    "accent": "#3b82f6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 3.98,
+        "count": 356
+      }
+    ],
+    "features": [
+      "M3U / Xtream",
+      "EPG",
+      "PiP",
+      "AirPlay / Chromecast",
+      "مزامنة",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "3.5",
+      "size": "260 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "26 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id1525121231"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم قوائمك القانونية.",
+    "rank": 82
+  },
+  {
+    "id": "next-plus",
+    "name": "Next+ PRO",
+    "developer": "Pooja Shah",
+    "tagline": "مساحة خاصة لتنظيم مصادرك",
+    "description": "مشغّل ومنظّم IPTV لـ iPhone وiPad، مع مجموعات ومصادر متعددة وعرض متعدد وتحكم بالتشغيل ونسخ احتياطي.",
+    "icon": "assets/icons/nextplus.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + شراء داخلي",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.14,
+        "count": 90
+      }
+    ],
+    "features": [
+      "IPTV",
+      "مجموعات",
+      "Multi-View",
+      "نسخ احتياطي",
+      "خصوصية"
+    ],
+    "specs": {
+      "version": "8.0",
+      "size": "57 MB",
+      "minOS": "iOS 15.6+",
+      "age": "4+",
+      "updated": "14 سبتمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6761815482"
+    },
+    "note": "بعض الميزات تتطلب اشتراكًا. لا يوفّر محتوى.",
+    "rank": 83
+  },
+  {
+    "id": "implayer",
+    "name": "iMPlayer",
+    "developer": "Horizon Applications LLC",
+    "tagline": "تجربة IPTV شبيهة بالكابل",
+    "description": "مشغّل IPTV لـ iPhone وiPad يدعم M3U، مع catch-up وVOD ودليل EPG وواجهة قابلة للتخصيص.",
+    "icon": "assets/icons/implayer.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.8,
+        "count": 2914
+      }
+    ],
+    "features": [
+      "M3U",
+      "Catch-up",
+      "VOD",
+      "EPG",
+      "واجهة قابلة للتخصيص"
+    ],
+    "specs": {
+      "version": "2.25.0",
+      "size": "269 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "30 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6695725513"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم مصادرك القانونية.",
+    "rank": 84
+  },
+  {
+    "id": "strong-8k",
+    "name": "Strong 8K",
+    "developer": "Ghannam Alajmi",
+    "tagline": "مشغّل عربي أنيق لـ Xtream وM3U",
+    "description": "مشغّل وسائط عربي لـ iPhone وiPad يدعم Xtream وM3U، مع أفلام ومسلسلات وبث مباشر وواجهة داكنة وPiP ورقابة أبوية.",
+    "icon": "assets/icons/strong8k.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Xtream / M3U",
+      "Live TV وVOD",
+      "واجهة عربية",
+      "PiP",
+      "رقابة أبوية"
+    ],
+    "specs": {
+      "version": "1.1.7",
+      "size": "48 MB",
+      "minOS": "iOS 17+",
+      "age": "17+",
+      "updated": "7 أكتوبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6776960091"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم اشتراكًا قانونيًا.",
+    "rank": 85
+  },
+  {
+    "id": "capybara",
+    "name": "Capybara IPTV",
+    "developer": "Konstantinos Mavrodis",
+    "tagline": "IPTV ورياضة مع Multi-View وتحميل",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم M3U وXtream، مع EPG ورياضة وMulti-View وتحميل وملفات شخصية وTrakt.",
+    "icon": "assets/icons/capybara.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.89,
+        "count": 18
+      }
+    ],
+    "features": [
+      "M3U / Xtream",
+      "EPG",
+      "رياضة",
+      "Multi-View",
+      "تحميل",
+      "Trakt",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.1.9",
+      "size": "78 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "25 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6758832166"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم قوائمك القانونية.",
+    "rank": 86
+  },
+  {
+    "id": "uhf",
+    "name": "UHF",
+    "developer": "Short Wavelength Applications SL",
+    "tagline": "IPTV وPlex وJellyfin بواجهة Apple TV",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم M3U وXtream وPlex وJellyfin وEmby، مع EPG وMulti-View وVPN وتحميل وCarPlay.",
+    "icon": "assets/icons/uhf.jpg",
+    "accent": "#ec4899",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Pro",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.7,
+        "count": 3564
+      }
+    ],
+    "features": [
+      "M3U / Xtream",
+      "Plex / Jellyfin / Emby",
+      "EPG",
+      "Multi-View",
+      "VPN",
+      "تحميل",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "2.11.0",
+      "size": "155 MB",
+      "minOS": "iOS 16+",
+      "age": "4+",
+      "updated": "1 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6443751726"
+    },
+    "note": "بعض الميزات تتطلب UHF Pro. لا يوفّر محتوى.",
+    "rank": 87
+  },
+  {
+    "id": "zyryn",
+    "name": "Zyryn",
+    "developer": "ZYRYN LLC",
+    "tagline": "مكتبتك وLive TV مع مشاهدة جماعية",
+    "description": "مركز وسائط لـ iPhone وiPad وApple TV يجمع ملفاتك وسيرفراتك وLive TV والإضافات، مع ملفات شخصية وقوائم ومشاهدة جماعية.",
+    "icon": "assets/icons/zyryn.jpg",
+    "accent": "#7c3aed",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Supporter",
+    "ratings": [],
+    "features": [
+      "ملفات وسيرفرات",
+      "Live TV",
+      "إضافات",
+      "ملفات شخصية",
+      "مشاهدة جماعية",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.2.36",
+      "size": "206 MB",
+      "minOS": "iOS 15+",
+      "age": "17+",
+      "updated": "4 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6789322932"
+    },
+    "note": "بعض الميزات تتطلب Zyryn Supporter.",
+    "rank": 88
+  },
+  {
+    "id": "swiptv",
+    "name": "SWIPTV",
+    "developer": "Creativemind",
+    "tagline": "IPTV وXtream مع HDR وMulti-Player",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV يدعم M3U وXtream، مع EPG وHDR وDolby Vision وPiP وتحميل وTrakt.",
+    "icon": "assets/icons/swiptv.jpg",
+    "accent": "#3b82f6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Premium",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.28,
+        "count": 136
+      }
+    ],
+    "features": [
+      "M3U / Xtream",
+      "EPG",
+      "HDR / Dolby Vision",
+      "PiP",
+      "Multi-Player",
+      "Trakt",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "3.10.2",
+      "size": "177 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "4 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id1658538188"
+    },
+    "note": "بعض الميزات تتطلب Premium. لا يوفّر محتوى.",
+    "rank": 89
+  }
+
+]
+);

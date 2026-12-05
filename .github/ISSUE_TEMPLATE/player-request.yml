@@ -10,14 +10,14 @@ body:
     id: player-name
     attributes:
       label: اسم المشغل
-      placeholder: مثال: Infuse
+      placeholder: مثال - Infuse
     validations:
       required: true
   - type: input
     id: developer
     attributes:
       label: المطوّر
-      placeholder: مثال: Firecore
+      placeholder: مثال - Firecore
   - type: input
     id: appstore
     attributes:
@@ -28,6 +28,16 @@ body:
     attributes:
       label: رابط Google Play
       placeholder: https://play.google.com/store/apps/details?id=...
+  - type: input
+    id: testflight
+    attributes:
+      label: رابط TestFlight (إن وجد)
+      placeholder: https://testflight.apple.com/join/...
+  - type: input
+    id: website
+    attributes:
+      label: الموقع الرسمي أو GitHub (إن وجد)
+      placeholder: https://...
   - type: dropdown
     id: platforms
     attributes:

@@ -52,6 +52,7 @@
     <path fill="#ff3d3d" d="M3.4 22.3 13.7 12l3.2 3.2z"/>
     <path fill="#00e676" d="m13.7 12 3.2-3.2 3.4 2a1.55 1.55 0 0 1 0 2.4l-3.4 2z"/>
   </symbol>
+  <symbol id="i-testflight" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 3.3 2.9 10.7c-1 .4-1 1.8.1 2.1l7.4 2.3 2.3 7.4c.3 1.1 1.7 1.1 2.1.1l7.4-18.7c.4-1-.6-1.9-1.6-1.6ZM10.1 13.9l8.6-8.6-6.9 9.4-.5 3.1z"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -121,7 +122,7 @@
       </div>
       <div class="hero-stats" aria-label="إحصائيات الدليل">
         <div class="hero-stat">
-          <b id="statPlayers">21</b>
+          <b id="statPlayers">88</b>
           <span>مشغّلًا</span>
         </div>
         <div class="hero-stat">
@@ -193,6 +194,16 @@
             <button class="chip" type="button" data-filter="price" data-value="paid">مدفوع</button>
           </div>
         </div>
+
+        <div class="filter-row">
+          <span class="filter-label">المصدر</span>
+          <div class="chips" id="sourceFilters" role="group" aria-label="تصفية حسب مصدر التحميل">
+            <button class="chip is-active" type="button" data-filter="source" data-value="all">الكل <span class="chip-count" data-source-count="all"></span></button>
+            <button class="chip" type="button" data-filter="source" data-value="appstore"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-apple"/></svg> App Store <span class="chip-count" data-source-count="appstore"></span></button>
+            <button class="chip" type="button" data-filter="source" data-value="googleplay"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-googleplay"/></svg> Google Play <span class="chip-count" data-source-count="googleplay"></span></button>
+            <button class="chip" type="button" data-filter="source" data-value="testflight"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-testflight"/></svg> TestFlight <span class="chip-count" data-source-count="testflight"></span></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -201,7 +212,7 @@
     <div class="results-head">
       <div class="results-title-wrap">
         <h2 id="resultsTitle">كل المشغلات</h2>
-        <p id="resultsSub" aria-live="polite">21 مشغلًا متاحًا عبر 5 منصات</p>
+        <p id="resultsSub" aria-live="polite">88 مشغلًا متاحًا عبر 5 منصات</p>
       </div>
       <div class="results-actions">
         <button class="clear-filters" id="clearFilters" type="button" hidden>

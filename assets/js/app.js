@@ -7,8 +7,20 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-const STORE_NAMES = { appstore: "App Store", googleplay: "Google Play" };
-const STORE_ICONS = { appstore: "i-apple", googleplay: "i-googleplay" };
+const STORE_NAMES = {
+  appstore: "App Store",
+  googleplay: "Google Play",
+  testflight: "TestFlight",
+  website: "الموقع",
+  github: "GitHub"
+};
+const STORE_ICONS = {
+  appstore: "i-apple",
+  googleplay: "i-googleplay",
+  testflight: "i-testflight",
+  website: "i-external",
+  github: "i-github"
+};
 const PLATFORM_ICONS = {
   iphone: "i-iphone",
   ipad: "i-ipad",
@@ -33,6 +45,7 @@ const state = {
   platform: "all",
   category: "all",
   price: "all",
+  source: "all",
   q: "",
   sort: "featured"
 };
@@ -150,6 +163,12 @@ function searchHaystack(player) {
   if (player.platforms.includes("appletv")) {
     parts.push("ابل تيفي apple tv");
   }
+  if (player.links && player.links.testflight) {
+    parts.push("testflight تجريبي beta");
+  }
+  if (player.links && (player.links.website || player.links.github)) {
+    parts.push("website github موقع مفتوح المصدر");
+  }
 
   return normalize(parts.join(" "));
 }
@@ -164,6 +183,7 @@ function getVisiblePlayers() {
     if (state.platform !== "all" && !player.platforms.includes(state.platform)) return false;
     if (state.category !== "all" && player.category !== state.category) return false;
     if (state.price !== "all" && player.priceType !== state.price) return false;
+    if (state.source !== "all" && !(player.links && player.links[state.source])) return false;
 
     if (tokens.length) {
       const haystack = searchHaystack(player);
@@ -186,12 +206,16 @@ function getVisiblePlayers() {
 /* ---------- بناء البطاقات ---------- */
 
 function platformBadges(player) {
-  return player.platforms.map((key) => {
+  const badges = player.platforms.map((key) => {
     const platform = PLATFORMS[key];
     const iconId = PLATFORM_ICONS[key];
     const cls = PLATFORM_CLASSES[key] || "";
     return `<span class="pbadge ${cls}" title="${platform.label}">${icon(iconId)}<span>${platform.label}</span></span>`;
-  }).join("");
+  });
+  if (player.links && player.links.testflight) {
+    badges.push(`<span class="pbadge tf" title="نسخة تجريبية على TestFlight">${icon("i-testflight")}<span>TestFlight</span></span>`);
+  }
+  return badges.join("");
 }
 
 function featureTags(player) {
@@ -209,20 +233,40 @@ function storeButton(player, store, compact = true) {
   if (!url) return "";
   const label = STORE_NAMES[store];
   const iconId = STORE_ICONS[store];
-  const aria = `تحميل ${escapeHTML(player.name)} من ${label}`;
+  const aria = store === "website"
+    ? `زيارة موقع ${escapeHTML(player.name)}`
+    : store === "github"
+      ? `فتح GitHub ${escapeHTML(player.name)}`
+      : `تحميل ${escapeHTML(player.name)} من ${label}`;
+  const smallLabel = store === "website" ? "زيارة" : store === "github" ? "المصدر" : "حمّله من";
   if (compact) {
     return `<a class="store-btn ${store}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${aria}" title="${label}">${icon(iconId)}<span>${label}</span></a>`;
   }
   return `<a class="store-big ${store}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${aria}">
     ${icon(iconId)}
-    <span><small>حمّله من</small><b>${label}</b></span>
+    <span><small>${smallLabel}</small><b>${label}</b></span>
   </a>`;
+}
+
+function cardStores(player) {
+  const stores = [];
+  if (player.links.appstore) stores.push("appstore");
+  if (player.links.googleplay) stores.push("googleplay");
+  if (player.links.testflight) stores.push("testflight");
+  if (player.links.website) stores.push("website");
+  if (player.links.github) stores.push("github");
+  // في البطاقة نعرض متجرين كحد أقصى، مع إعطاء الأولوية للمتاجر الرسمية.
+  if (stores.length > 2) {
+    const withoutBeta = stores.filter((s) => s !== "testflight");
+    return (withoutBeta.length >= 2 ? withoutBeta : stores).slice(0, 2);
+  }
+  return stores;
 }
 
 function ratingMarkup(player) {
   const rating = primaryRating(player);
   if (!rating) {
-    return `<span class="rating">${icon("i-star")}<b>—</b></span>`;
+    return `<span class="rating rating-none"><small>بدون تقييم</small></span>`;
   }
   return `<span class="rating" title="التقييم من ${STORE_NAMES[rating.store]} — ${compactNumber(rating.count)} تقييم">
     ${icon("i-star")}<b>${Number(rating.score).toFixed(1)}</b><small>${STORE_NAMES[rating.store]}</small>
@@ -234,7 +278,7 @@ function createCard(player, index) {
   article.className = "card";
   article.dataset.id = player.id;
   article.style.setProperty("--accent", player.accent || "#0f766e");
-  article.style.setProperty("--i", String(index));
+  article.style.setProperty("--i", String(Math.min(index, 10)));
 
   article.innerHTML = `
     <div class="card-head">
@@ -253,8 +297,7 @@ function createCard(player, index) {
     <div class="card-foot">
       ${ratingMarkup(player)}
       <div class="store-links">
-        ${storeButton(player, "appstore", true)}
-        ${storeButton(player, "googleplay", true)}
+        ${cardStores(player).map((store) => storeButton(player, store, true)).join("")}
       </div>
     </div>
   `;
@@ -267,7 +310,7 @@ function createCard(player, index) {
 function updateMeta(list) {
   const count = list.length;
   const platformCount = new Set(list.flatMap((player) => player.platforms)).size;
-  const hasFilter = state.platform !== "all" || state.category !== "all" || state.price !== "all" || !!state.q;
+  const hasFilter = state.platform !== "all" || state.category !== "all" || state.price !== "all" || state.source !== "all" || !!state.q;
 
   let title = "كل المشغلات";
   if (state.q) {
@@ -278,6 +321,10 @@ function updateMeta(list) {
     title = CATEGORIES[state.category];
   } else if (state.price !== "all") {
     title = state.price === "free" ? "المشغلات المجانية" : state.price === "freemium" ? "مجاني + شراء داخلي" : "المشغلات المدفوعة";
+  } else if (state.source !== "all") {
+    title = state.source === "testflight"
+      ? "مشغلات TestFlight"
+      : state.source === "appstore" ? "مشغلات App Store" : "مشغلات Google Play";
   }
 
   els.resultsTitle.textContent = title;
@@ -412,7 +459,7 @@ function detailHTML(player) {
     player.specs.version ? ["الإصدار", player.specs.version] : null,
     player.specs.size ? ["الحجم", player.specs.size] : null,
     player.specs.minOS ? ["الحد الأدنى", player.specs.minOS] : null,
-    ["آخر تحديث", player.specs.updated || "—"]
+    player.specs.updated ? ["آخر تحديث", player.specs.updated] : null
   ].filter(Boolean);
 
   const specs = specRows.map(([label, value]) => `
@@ -421,8 +468,12 @@ function detailHTML(player) {
 
   const downloads = [
     storeButton(player, "appstore", false),
-    storeButton(player, "googleplay", false)
+    storeButton(player, "googleplay", false),
+    storeButton(player, "testflight", false),
+    storeButton(player, "website", false),
+    storeButton(player, "github", false)
   ].join("");
+  const mainRating = primaryRating(player);
 
   return `
     <div class="detail" style="--accent:${player.accent || "#0f766e"}">
@@ -434,7 +485,11 @@ function detailHTML(player) {
           <div class="detail-badges">
             <span class="detail-badge price-${player.priceType}">${escapeHTML(player.priceLabel)}</span>
             <span class="detail-badge">${CATEGORIES[player.category]}</span>
-            <span class="detail-badge">${icon("i-star")} ${primaryRating(player) ? Number(primaryRating(player).score).toFixed(1) : "—"} ${primaryRating(player) ? STORE_NAMES[primaryRating(player).store] : ""}</span>
+            ${mainRating
+              ? `<span class="detail-badge">${icon("i-star")} ${Number(mainRating.score).toFixed(1)} ${STORE_NAMES[mainRating.store]}</span>`
+              : player.links.testflight
+                ? `<span class="detail-badge">${icon("i-testflight")} TestFlight</span>`
+                : ""}
           </div>
         </div>
       </div>
@@ -464,6 +519,7 @@ function detailHTML(player) {
       ${player.note ? `<div class="detail-note">${icon("i-shield")}<span>${escapeHTML(player.note)}</span></div>` : ""}
 
       <div class="detail-downloads">${downloads}</div>
+      ${player.links.testflight ? `<div class="detail-tf-note">${icon("i-testflight")}<span>نسخة تجريبية عبر TestFlight — قد تتغير الميزات أو ينتهي الاختبار في أي وقت.</span></div>` : ""}
       <p class="detail-footer-note">روابط رسمية من المتاجر. قد تختلف الأسعار والتقييمات حسب الدولة.</p>
     </div>
   `;
@@ -539,6 +595,16 @@ function populateStats() {
       ? count
       : PLAYERS.filter((player) => player.platforms.includes(key)).length;
   });
+
+  const sourceCounts = {
+    all: count,
+    appstore: PLAYERS.filter((player) => player.links && player.links.appstore).length,
+    googleplay: PLAYERS.filter((player) => player.links && player.links.googleplay).length,
+    testflight: PLAYERS.filter((player) => player.links && player.links.testflight).length
+  };
+  $$("[data-source-count]").forEach((el) => {
+    el.textContent = sourceCounts[el.dataset.sourceCount] ?? 0;
+  });
 }
 
 function initialRender() {
@@ -555,6 +621,7 @@ function resetFilters() {
   state.platform = "all";
   state.category = "all";
   state.price = "all";
+  state.source = "all";
   state.q = "";
   state.sort = "featured";
 
@@ -565,6 +632,7 @@ function resetFilters() {
   setActiveChip("platform", "all");
   setActiveChip("category", "all");
   setActiveChip("price", "all");
+  setActiveChip("source", "all");
   updateGrid();
 }
 
