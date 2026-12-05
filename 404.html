@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>الصفحة غير موجودة — مشغلات</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("mp-theme");
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  })();
+</script>
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.4v13.2c0 .8.9 1.3 1.6.9l10.2-6.6c.6-.4.6-1.4 0-1.8L9.6 4.5C8.9 4.1 8 4.6 8 5.4Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="page-glow" aria-hidden="true">
+  <span class="glow glow-1"></span>
+  <span class="glow glow-2"></span>
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="مشغلات — الصفحة الرئيسية">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+      <span class="brand-text"><b>مشغلات</b><small>MEDIA PLAYERS</small></span>
+    </a>
+  </div>
+</header>
+<main class="container" style="padding-top: 64px;">
+  <div class="empty-state">
+    <div class="empty-icon" style="font-family: var(--font-en); font-weight: 800; font-size: 20px;">404</div>
+    <h1 style="margin:0; font-size: clamp(28px, 5vw, 42px);">الصفحة غير موجودة</h1>
+    <p style="max-width: 460px;">الرابط الذي فتحته غير صحيح أو تم نقل الصفحة. عُد إلى دليل المشغلات واستكشف من هناك.</p>
+    <a class="btn btn-primary" href="./">
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      العودة إلى الرئيسية
+    </a>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark-sm"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+      <div><b>مشغلات</b><p>دليل عربي مستقل لمشغلات الوسائط.</p></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

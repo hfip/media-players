@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="color-scheme" content="light dark">
+<title>مشغلات — دليل مشغلات الميديا للآيفون والآيباد والأندرويد وApple TV</title>
+<meta name="description" content="دليل عربي محدّث لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV، مع المواصفات والمميزات وروابط التحميل الرسمية.">
+<meta name="author" content="Media Players Guide">
+<link rel="canonical" href="https://hfip.github.io/media-players/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hfip.github.io/media-players/">
+<meta property="og:title" content="مشغلات — دليل مشغلات الميديا">
+<meta property="og:description" content="قارن أفضل مشغلات الوسائط لكل الأجهزة: المواصفات، المميزات، وروابط التحميل الرسمية.">
+<meta property="og:image" content="https://hfip.github.io/media-players/og.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مشغلات — دليل مشغلات الميديا">
+<meta name="twitter:description" content="قارن أفضل مشغلات الوسائط لكل الأجهزة: المواصفات، المميزات، وروابط التحميل الرسمية.">
+<meta name="twitter:image" content="https://hfip.github.io/media-players/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/favicon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("mp-theme");
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#players">تجاوز إلى المشغلات</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="i-googleplay" viewBox="0 0 24 24">
+    <path fill="#00c3ff" d="M3.4 1.7v20.6l10.3-10.3z"/>
+    <path fill="#ffd400" d="M3.4 1.7 13.7 12l3.2-3.2z"/>
+    <path fill="#ff3d3d" d="M3.4 22.3 13.7 12l3.2 3.2z"/>
+    <path fill="#00e676" d="m13.7 12 3.2-3.2 3.4 2a1.55 1.55 0 0 1 0 2.4l-3.4 2z"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.72.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .94-.3 3.09 1.15a10.7 10.7 0 0 1 5.63 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.27-5.15 5.55.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .7z"/></symbol>
+  <symbol id="i-iphone" viewBox="0 0 24 24"><rect x="7" y="1.8" width="10" height="20.4" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.7h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-ipad" viewBox="0 0 24 24"><rect x="4" y="1.8" width="16" height="20.4" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.8 18.7h2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M7.2 9h9.6v8a2 2 0 0 1-2 2H9.2a2 2 0 0 1-2-2V9Zm-2.1 0a1 1 0 0 1 1 1v5.8a1 1 0 0 1-2 0V10a1 1 0 0 1 1-1Zm13.8 0a1 1 0 0 1 1 1v5.8a1 1 0 0 1-2 0V10a1 1 0 0 1 1-1ZM8.6 4.3 7.9 3a.5.5 0 0 1 .9-.5l.8 1.4A6.9 6.9 0 0 1 12 3.4c.9 0 1.7.2 2.4.5l.8-1.4a.5.5 0 0 1 .9.5l-.7 1.3A5.8 5.8 0 0 1 18 8H6a5.8 5.8 0 0 1 2.6-3.7ZM9 6.2a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3Zm6 0a.65.65 0 1 0 0 1.3.65.65 0 0 0 0-1.3Z"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.6c0 4.6-3.2 8.3-8 9.9-4.8-1.6-8-5.3-8-9.9V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m8.5 12 2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.4v13.2c0 .8.9 1.3 1.6.9l10.2-6.6c.6-.4.6-1.4 0-1.8L9.6 4.5C8.9 4.1 8 4.6 8 5.4Z"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="page-glow" aria-hidden="true">
+  <span class="glow glow-1"></span>
+  <span class="glow glow-2"></span>
+  <span class="glow glow-3"></span>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="مشغلات — الصفحة الرئيسية">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+      <span class="brand-text">
+        <b>مشغلات</b>
+        <small>MEDIA PLAYERS</small>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="التنقل الرئيسي">
+      <a class="nav-link" href="#explore">تصفّح</a>
+      <a class="nav-link" href="#players">المشغلات</a>
+      <a class="nav-link nav-link-hide" href="#add">أضف مشغّلًا</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero container">
+    <div class="hero-copy">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        محدّث <span id="heroDate">5 ديسمبر 2026</span>
+        <span class="eyebrow-sep"></span>
+        <span>روابط رسمية 100%</span>
+      </div>
+      <h1>كل مشغلات الميديا<br><span class="gradient-text">في مكان واحد.</span></h1>
+      <p class="hero-sub">دليلك لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV — قارن المواصفات والمميزات، وحمّل من المتاجر الرسمية.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#players">
+          <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>
+          تصفّح المشغلات
+        </a>
+        <a class="btn btn-ghost" href="#add">
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          أضف مشغّلًا جديدًا
+        </a>
+      </div>
+      <div class="hero-stats" aria-label="إحصائيات الدليل">
+        <div class="hero-stat">
+          <b id="statPlayers">21</b>
+          <span>مشغّلًا</span>
+        </div>
+        <div class="hero-stat">
+          <b>5</b>
+          <span>منصات</span>
+        </div>
+        <div class="hero-stat">
+          <b>100%</b>
+          <span>روابط رسمية</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-ring ring-a"></div>
+      <div class="art-ring ring-b"></div>
+      <div class="art-glow"></div>
+      <div class="float-icon float-a"><img src="assets/icons/infuse.jpg" alt="" width="96" height="96" loading="eager"></div>
+      <div class="float-icon float-b"><img src="assets/icons/vlc.jpg" alt="" width="88" height="88" loading="eager"></div>
+      <div class="float-icon float-c"><img src="assets/icons/plex.jpg" alt="" width="76" height="76" loading="eager"></div>
+      <div class="float-icon float-d"><img src="assets/icons/jellyfin.jpg" alt="" width="66" height="66" loading="eager"></div>
+      <div class="art-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></div>
+      <span class="art-dot dot-a"></span>
+      <span class="art-dot dot-b"></span>
+      <span class="art-dot dot-c"></span>
+    </div>
+  </section>
+
+  <section class="container explore" id="explore">
+    <div class="search-panel">
+      <div class="search-field">
+        <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" placeholder="ابحث عن مشغل أو ميزة…" title="جرّب: 4K، IPTV، SMB، ترجمة" autocomplete="off" spellcheck="false" aria-label="بحث في المشغلات">
+        <button class="clear-search" id="clearSearch" type="button" aria-label="مسح البحث" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="filters">
+        <div class="filter-row">
+          <span class="filter-label">المنصة</span>
+          <div class="chips" id="platformFilters" role="group" aria-label="تصفية حسب المنصة">
+            <button class="chip is-active" type="button" data-filter="platform" data-value="all">الكل <span class="chip-count" data-count="all"></span></button>
+            <button class="chip" type="button" data-filter="platform" data-value="iphone"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-iphone"/></svg> iPhone <span class="chip-count" data-count="iphone"></span></button>
+            <button class="chip" type="button" data-filter="platform" data-value="ipad"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-ipad"/></svg> iPad <span class="chip-count" data-count="ipad"></span></button>
+            <button class="chip" type="button" data-filter="platform" data-value="android"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-android"/></svg> Android <span class="chip-count" data-count="android"></span></button>
+            <button class="chip" type="button" data-filter="platform" data-value="androidtv"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-tv"/></svg> Android TV <span class="chip-count" data-count="androidtv"></span></button>
+            <button class="chip" type="button" data-filter="platform" data-value="appletv"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-apple"/></svg> Apple TV <span class="chip-count" data-count="appletv"></span></button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">النوع</span>
+          <div class="chips" id="categoryFilters" role="group" aria-label="تصفية حسب النوع">
+            <button class="chip is-active" type="button" data-filter="category" data-value="all">الكل</button>
+            <button class="chip" type="button" data-filter="category" data-value="general">مشغّل عام</button>
+            <button class="chip" type="button" data-filter="category" data-value="library">مكتبة وسائط</button>
+            <button class="chip" type="button" data-filter="category" data-value="iptv">IPTV</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <span class="filter-label">السعر</span>
+          <div class="chips" id="priceFilters" role="group" aria-label="تصفية حسب السعر">
+            <button class="chip is-active" type="button" data-filter="price" data-value="all">الكل</button>
+            <button class="chip" type="button" data-filter="price" data-value="free">مجاني</button>
+            <button class="chip" type="button" data-filter="price" data-value="freemium">مجاني + شراء داخلي</button>
+            <button class="chip" type="button" data-filter="price" data-value="paid">مدفوع</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container results" id="players">
+    <div class="results-head">
+      <div class="results-title-wrap">
+        <h2 id="resultsTitle">كل المشغلات</h2>
+        <p id="resultsSub" aria-live="polite">21 مشغلًا متاحًا عبر 5 منصات</p>
+      </div>
+      <div class="results-actions">
+        <button class="clear-filters" id="clearFilters" type="button" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+          مسح الفلاتر
+        </button>
+        <div class="sort-control">
+          <label for="sortSelect">ترتيب حسب</label>
+          <div class="select-wrap">
+            <select id="sortSelect">
+              <option value="featured">المختار أولًا</option>
+              <option value="rating">الأعلى تقييمًا</option>
+              <option value="name">أبجديًا</option>
+              <option value="newest">الأحدث تحديثًا</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="playersGrid" aria-live="polite" aria-busy="false"></div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
+      <h3>لا توجد نتائج مطابقة</h3>
+      <p>جرّب تغيير المنصة أو كلمة البحث، أو أعد ضبط الفلاتر.</p>
+      <button class="btn btn-primary" id="resetFilters" type="button">إعادة ضبط الفلاتر</button>
+    </div>
+
+    <noscript>
+      <div class="noscript-note">
+        يفضّل تفعيل JavaScript لعرض الفلاتر والتفاصيل. يمكنك زيارة المتاجر مباشرة من قسم المشغلات، أو مراجعة ملف <code>assets/js/data.js</code> في المستودع.
+      </div>
+    </noscript>
+  </section>
+
+  <section class="container add-section" id="add">
+    <div class="add-card">
+      <div class="add-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></div>
+      <div class="add-copy">
+        <h2>عندك مشغّل جديد؟</h2>
+        <p>أرسل رابط المتجر وسنراجعه ونضيفه للدليل في التحديث القادم — مع الأيقونة والمنصات والمميزات.</p>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/hfip/media-players/issues/new?template=player-request.yml" target="_blank" rel="noopener">
+        أرسل مشغّلًا
+        <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark brand-mark-sm"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+      <div>
+        <b>مشغلات</b>
+        <p>دليل عربي مستقل لمشغلات الوسائط.</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> جميع الروابط تؤدي إلى المتاجر الرسمية.</p>
+      <p>آخر تحديث للدليل: <span id="footerDate">5 ديسمبر 2026</span></p>
+      <p class="footer-fine">الأسعار والتقييمات قد تتغير. الأسماء والعلامات التجارية ملك لأصحابها.</p>
+    </div>
+    <a class="footer-github" href="https://github.com/hfip/media-players" target="_blank" rel="noopener" aria-label="المستودع على GitHub">
+      <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button class="modal-close" type="button" data-close-modal aria-label="إغلاق التفاصيل">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

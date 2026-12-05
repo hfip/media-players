@@ -1,0 +1,24 @@
+{
+  "name": "مشغلات — دليل مشغلات الميديا",
+  "short_name": "مشغلات",
+  "description": "دليل عربي لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8fb",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "assets/icons/favicon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

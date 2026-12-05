@@ -1,0 +1,80 @@
+name: طلب إضافة مشغل
+description: أرسل بيانات مشغل جديد لإضافته إلى الدليل
+title: "[مشغل جديد]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا لمساهمتك! أرسل أكبر قدر ممكن من المعلومات الدقيقة، ويفضّل إرفاق روابط المتاجر الرسمية.
+  - type: input
+    id: player-name
+    attributes:
+      label: اسم المشغل
+      placeholder: مثال: Infuse
+    validations:
+      required: true
+  - type: input
+    id: developer
+    attributes:
+      label: المطوّر
+      placeholder: مثال: Firecore
+  - type: input
+    id: appstore
+    attributes:
+      label: رابط App Store
+      placeholder: https://apps.apple.com/app/id...
+  - type: input
+    id: googleplay
+    attributes:
+      label: رابط Google Play
+      placeholder: https://play.google.com/store/apps/details?id=...
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: المنصات المدعومة
+      multiple: true
+      options:
+        - iPhone
+        - iPad
+        - Android
+        - Android TV
+        - Apple TV
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: نوع المشغل
+      options:
+        - مشغّل عام
+        - مكتبة وسائط / NAS
+        - IPTV
+    validations:
+      required: true
+  - type: dropdown
+    id: price
+    attributes:
+      label: السعر
+      options:
+        - مجاني
+        - مجاني + شراء داخلي
+        - مدفوع
+    validations:
+      required: true
+  - type: textarea
+    id: features
+    attributes:
+      label: أبرز المميزات
+      placeholder: 4K HDR، ترجمات، SMB، AirPlay، ...
+  - type: textarea
+    id: notes
+    attributes:
+      label: ملاحظات إضافية
+      placeholder: أي تفاصيل تساعد في المراجعة.
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: تأكيد
+      options:
+        - label: أؤكد أن الروابط المرفقة رسمية وأن المشغل قانوني.
+          required: true

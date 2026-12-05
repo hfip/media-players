@@ -1,0 +1,672 @@
+/* ==========================================================================
+   مشغلات — منطق الموقع
+   ========================================================================== */
+
+"use strict";
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+const STORE_NAMES = { appstore: "App Store", googleplay: "Google Play" };
+const STORE_ICONS = { appstore: "i-apple", googleplay: "i-googleplay" };
+const PLATFORM_ICONS = {
+  iphone: "i-iphone",
+  ipad: "i-ipad",
+  android: "i-android",
+  androidtv: "i-tv",
+  appletv: "i-apple"
+};
+const PLATFORM_CLASSES = {
+  iphone: "apple",
+  ipad: "apple",
+  android: "android",
+  androidtv: "tv",
+  appletv: "apple"
+};
+
+const AR_MONTHS = {
+  "يناير": 0, "فبراير": 1, "مارس": 2, "أبريل": 3, "مايو": 4, "يونيو": 5,
+  "يوليو": 6, "أغسطس": 7, "سبتمبر": 8, "أكتوبر": 9, "نوفمبر": 10, "ديسمبر": 11
+};
+
+const state = {
+  platform: "all",
+  category: "all",
+  price: "all",
+  q: "",
+  sort: "featured"
+};
+
+const els = {
+  grid: $("#playersGrid"),
+  empty: $("#emptyState"),
+  resultsTitle: $("#resultsTitle"),
+  resultsSub: $("#resultsSub"),
+  clearFilters: $("#clearFilters"),
+  search: $("#searchInput"),
+  clearSearch: $("#clearSearch"),
+  sort: $("#sortSelect"),
+  modal: $("#modal"),
+  modalContent: $("#modalContent"),
+  toast: $("#toast"),
+  header: $("#siteHeader"),
+  themeToggle: $("#themeToggle")
+};
+
+let gridTimer = null;
+let searchTimer = null;
+let lastFocused = null;
+let toastTimer = null;
+
+/* ---------- أدوات ---------- */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function normalize(value) {
+  return String(value)
+    .toLowerCase()
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/[ًٌٍَُِّْـ]/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function compactNumber(n) {
+  try {
+    return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+  } catch (e) {
+    return String(n);
+  }
+}
+
+function playersPhrase(n, kind = "available") {
+  const adjective = kind === "match"
+    ? { one: "مطابق", two: "مطابقان", few: "مطابقة", many: "مطابقًا" }
+    : { one: "متاح", two: "متاحان", few: "متاحة", many: "متاحًا" };
+
+  if (n === 0) return "لا توجد مشغلات مطابقة";
+  if (n === 1) return `مشغل واحد ${adjective.one}`;
+  if (n === 2) return `مشغلان ${adjective.two}`;
+  if (n <= 10) return `${n} مشغلات ${adjective.few}`;
+  return `${n} مشغلًا ${adjective.many}`;
+}
+
+function pluralPlatforms(n) {
+  if (n === 1) return "منصة واحدة";
+  if (n === 2) return "منصتين";
+  return `${n} منصات`;
+}
+
+function icon(id, cls = "") {
+  return `<svg class="icon ${cls}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
+}
+
+function updatedTime(player) {
+  const raw = player.specs && player.specs.updated;
+  if (!raw) return 0;
+  const match = String(raw).match(/(\d+)\s+(\S+)\s+(\d{4})/);
+  if (!match) return 0;
+  return Date.UTC(Number(match[3]), AR_MONTHS[match[2]] ?? 0, Number(match[1]));
+}
+
+function primaryRating(player) {
+  if (!player.ratings || !player.ratings.length) return null;
+  return player.ratings.find((r) => r.store === "appstore") || player.ratings[0];
+}
+
+function maxRating(player) {
+  if (!player.ratings || !player.ratings.length) return 0;
+  return Math.max(...player.ratings.map((r) => Number(r.score) || 0));
+}
+
+function searchHaystack(player) {
+  const parts = [
+    player.name,
+    player.developer,
+    player.tagline,
+    player.description,
+    player.features.join(" "),
+    CATEGORIES[player.category],
+    player.priceLabel,
+    player.platforms.map((k) => PLATFORMS[k].label).join(" ")
+  ];
+
+  if (player.platforms.some((k) => k === "iphone" || k === "ipad")) {
+    parts.push("ios apple ايفون ايباد ابل");
+  }
+  if (player.platforms.some((k) => k === "android" || k === "androidtv")) {
+    parts.push("اندرويد اندرويد");
+  }
+  if (player.platforms.some((k) => k === "androidtv" || k === "appletv")) {
+    parts.push("تلفزيون تي في tv");
+  }
+  if (player.platforms.includes("appletv")) {
+    parts.push("ابل تيفي apple tv");
+  }
+
+  return normalize(parts.join(" "));
+}
+
+/* ---------- الفلترة والترتيب ---------- */
+
+function getVisiblePlayers() {
+  const query = normalize(state.q);
+  const tokens = query ? query.split(" ").filter(Boolean) : [];
+
+  const list = PLAYERS.filter((player) => {
+    if (state.platform !== "all" && !player.platforms.includes(state.platform)) return false;
+    if (state.category !== "all" && player.category !== state.category) return false;
+    if (state.price !== "all" && player.priceType !== state.price) return false;
+
+    if (tokens.length) {
+      const haystack = searchHaystack(player);
+      if (!tokens.every((token) => haystack.includes(token))) return false;
+    }
+
+    return true;
+  });
+
+  const comparators = {
+    featured: (a, b) => a.rank - b.rank,
+    rating: (a, b) => maxRating(b) - maxRating(a) || a.rank - b.rank,
+    name: (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }),
+    newest: (a, b) => updatedTime(b) - updatedTime(a) || a.rank - b.rank
+  };
+
+  return list.sort(comparators[state.sort] || comparators.featured);
+}
+
+/* ---------- بناء البطاقات ---------- */
+
+function platformBadges(player) {
+  return player.platforms.map((key) => {
+    const platform = PLATFORMS[key];
+    const iconId = PLATFORM_ICONS[key];
+    const cls = PLATFORM_CLASSES[key] || "";
+    return `<span class="pbadge ${cls}" title="${platform.label}">${icon(iconId)}<span>${platform.label}</span></span>`;
+  }).join("");
+}
+
+function featureTags(player) {
+  const shown = player.features.slice(0, 3);
+  const remaining = player.features.length - shown.length;
+  const tags = shown.map((feature) => `<span class="feature-tag" title="${escapeHTML(feature)}">${escapeHTML(feature)}</span>`);
+  if (remaining > 0) {
+    tags.push(`<span class="feature-more" title="${escapeHTML(player.features.join("، "))}">+${remaining}</span>`);
+  }
+  return tags.join("");
+}
+
+function storeButton(player, store, compact = true) {
+  const url = player.links && player.links[store];
+  if (!url) return "";
+  const label = STORE_NAMES[store];
+  const iconId = STORE_ICONS[store];
+  const aria = `تحميل ${escapeHTML(player.name)} من ${label}`;
+  if (compact) {
+    return `<a class="store-btn ${store}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${aria}" title="${label}">${icon(iconId)}<span>${label}</span></a>`;
+  }
+  return `<a class="store-big ${store}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${aria}">
+    ${icon(iconId)}
+    <span><small>حمّله من</small><b>${label}</b></span>
+  </a>`;
+}
+
+function ratingMarkup(player) {
+  const rating = primaryRating(player);
+  if (!rating) {
+    return `<span class="rating">${icon("i-star")}<b>—</b></span>`;
+  }
+  return `<span class="rating" title="التقييم من ${STORE_NAMES[rating.store]} — ${compactNumber(rating.count)} تقييم">
+    ${icon("i-star")}<b>${Number(rating.score).toFixed(1)}</b><small>${STORE_NAMES[rating.store]}</small>
+  </span>`;
+}
+
+function createCard(player, index) {
+  const article = document.createElement("article");
+  article.className = "card";
+  article.dataset.id = player.id;
+  article.style.setProperty("--accent", player.accent || "#0f766e");
+  article.style.setProperty("--i", String(index));
+
+  article.innerHTML = `
+    <div class="card-head">
+      <div class="card-icon">
+        <img src="${player.icon}" alt="" width="60" height="60" loading="lazy" decoding="async">
+      </div>
+      <div class="card-title">
+        <h3><button class="card-title-btn" type="button" data-open-details="${player.id}" aria-label="عرض تفاصيل ${escapeHTML(player.name)}">${escapeHTML(player.name)}</button></h3>
+        <p>${escapeHTML(player.developer)}</p>
+      </div>
+      <span class="price-pill price-${player.priceType}">${escapeHTML(player.priceLabel)}</span>
+    </div>
+    <p class="card-tagline">${escapeHTML(player.tagline)}</p>
+    <div class="platform-badges">${platformBadges(player)}</div>
+    <div class="feature-list">${featureTags(player)}</div>
+    <div class="card-foot">
+      ${ratingMarkup(player)}
+      <div class="store-links">
+        ${storeButton(player, "appstore", true)}
+        ${storeButton(player, "googleplay", true)}
+      </div>
+    </div>
+  `;
+
+  return article;
+}
+
+/* ---------- تحديث النتائج ---------- */
+
+function updateMeta(list) {
+  const count = list.length;
+  const platformCount = new Set(list.flatMap((player) => player.platforms)).size;
+  const hasFilter = state.platform !== "all" || state.category !== "all" || state.price !== "all" || !!state.q;
+
+  let title = "كل المشغلات";
+  if (state.q) {
+    title = "نتائج البحث";
+  } else if (state.platform !== "all") {
+    title = `مشغلات ${PLATFORMS[state.platform].label}`;
+  } else if (state.category !== "all") {
+    title = CATEGORIES[state.category];
+  } else if (state.price !== "all") {
+    title = state.price === "free" ? "المشغلات المجانية" : state.price === "freemium" ? "مجاني + شراء داخلي" : "المشغلات المدفوعة";
+  }
+
+  els.resultsTitle.textContent = title;
+  els.resultsSub.textContent = count
+    ? `${playersPhrase(count, hasFilter ? "match" : "available")} عبر ${pluralPlatforms(platformCount)}`
+    : "جرّب تغيير المنصة أو كلمة البحث";
+  if (els.clearFilters) els.clearFilters.hidden = !hasFilter;
+}
+
+function applyGrid() {
+  const list = getVisiblePlayers();
+  const visibleIds = new Set(list.map((player) => player.id));
+  const existing = new Map($$(".card", els.grid).map((card) => [card.dataset.id, card]));
+
+  // احتفظ بمواضع البطاقات الباقية قبل إزالة غير المطابقة
+  const oldRects = new Map();
+  existing.forEach((card, id) => {
+    if (visibleIds.has(id)) oldRects.set(id, card.getBoundingClientRect());
+  });
+
+  // إزالة غير المطابقة
+  existing.forEach((card, id) => {
+    if (!visibleIds.has(id)) card.remove();
+  });
+
+  // إضافة البطاقات الجديدة وترتيب الكل
+  const afterMap = new Map($$(".card", els.grid).map((card) => [card.dataset.id, card]));
+  list.forEach((player, index) => {
+    let card = afterMap.get(player.id);
+    if (!card) {
+      card = createCard(player, index);
+      card.classList.add("is-entering");
+    }
+    card.classList.remove("is-leaving");
+    els.grid.appendChild(card);
+  });
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    requestAnimationFrame(() => {
+      list.forEach((player) => {
+        const card = els.grid.querySelector(`[data-id="${CSS.escape(player.id)}"]`);
+        const old = oldRects.get(player.id);
+        if (!card || !old) return;
+        const now = card.getBoundingClientRect();
+        const dx = old.left - now.left;
+        const dy = old.top - now.top;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          card.animate(
+            [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }],
+            { duration: 420, easing: "cubic-bezier(.22,.8,.24,1)" }
+          );
+        }
+      });
+    });
+  }
+
+  els.grid.hidden = list.length === 0;
+  els.empty.hidden = list.length > 0;
+  updateMeta(list);
+}
+
+function updateGrid({ animate = true } = {}) {
+  clearTimeout(gridTimer);
+
+  if (!animate) {
+    applyGrid();
+    return;
+  }
+
+  const list = getVisiblePlayers();
+  const visibleIds = new Set(list.map((player) => player.id));
+  const current = $$(".card", els.grid);
+  let hasLeaving = false;
+
+  current.forEach((card) => {
+    if (!visibleIds.has(card.dataset.id)) {
+      card.classList.add("is-leaving");
+      hasLeaving = true;
+    }
+  });
+
+  if (hasLeaving) {
+    gridTimer = setTimeout(applyGrid, 120);
+  } else {
+    applyGrid();
+  }
+}
+
+function setActiveChip(group, value) {
+  $$(`.chip[data-filter="${group}"]`).forEach((chip) => {
+    const active = chip.dataset.value === value;
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+/* ---------- المودال ---------- */
+
+function detailHTML(player) {
+  const platforms = Object.entries(PLATFORMS).map(([key, platform]) => {
+    const supported = player.platforms.includes(key);
+    return `<div class="platform-tile ${supported ? "is-supported" : ""}" title="${platform.label} ${supported ? "مدعوم" : "غير مدعوم"}">
+      ${icon(PLATFORM_ICONS[key])}
+      <span>${platform.label}</span>
+    </div>`;
+  }).join("");
+
+  const features = player.features.map((feature) => `
+    <span class="feature-check">${icon("i-check")}<span>${escapeHTML(feature)}</span></span>
+  `).join("");
+
+  const ratingChips = player.ratings.length
+    ? player.ratings.map((rating) => `
+        <span class="rating-chip" title="${compactNumber(rating.count)} تقييم على ${STORE_NAMES[rating.store]}">
+          ${icon("i-star")} ${Number(rating.score).toFixed(1)} <small>${STORE_NAMES[rating.store]}</small>
+        </span>
+      `).join("")
+    : `<span class="rating-chip">—</span>`;
+
+  const specRows = [
+    ["المطوّر", player.developer],
+    ["الفئة", CATEGORIES[player.category]],
+    ["السعر", player.priceLabel],
+    ["العمر", player.specs.age || "—"],
+    player.specs.version ? ["الإصدار", player.specs.version] : null,
+    player.specs.size ? ["الحجم", player.specs.size] : null,
+    player.specs.minOS ? ["الحد الأدنى", player.specs.minOS] : null,
+    ["آخر تحديث", player.specs.updated || "—"]
+  ].filter(Boolean);
+
+  const specs = specRows.map(([label, value]) => `
+    <div class="spec-row"><span>${label}</span><span>${escapeHTML(value)}</span></div>
+  `).join("");
+
+  const downloads = [
+    storeButton(player, "appstore", false),
+    storeButton(player, "googleplay", false)
+  ].join("");
+
+  return `
+    <div class="detail" style="--accent:${player.accent || "#0f766e"}">
+      <div class="detail-hero">
+        <div class="detail-icon"><img src="${player.icon}" alt="" width="92" height="92" decoding="async"></div>
+        <div class="detail-title">
+          <h2 id="modalTitle">${escapeHTML(player.name)}</h2>
+          <p>${escapeHTML(player.developer)}</p>
+          <div class="detail-badges">
+            <span class="detail-badge price-${player.priceType}">${escapeHTML(player.priceLabel)}</span>
+            <span class="detail-badge">${CATEGORIES[player.category]}</span>
+            <span class="detail-badge">${icon("i-star")} ${primaryRating(player) ? Number(primaryRating(player).score).toFixed(1) : "—"} ${primaryRating(player) ? STORE_NAMES[primaryRating(player).store] : ""}</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="detail-tagline">${escapeHTML(player.tagline)}</p>
+      <p class="detail-desc">${escapeHTML(player.description)}</p>
+
+      <div class="detail-platforms" aria-label="المنصات المدعومة">${platforms}</div>
+
+      <div class="detail-grid">
+        <div class="detail-box">
+          <h3>أبرز المميزات</h3>
+          <div class="feature-checks">${features}</div>
+        </div>
+        <div class="detail-box">
+          <h3>المواصفات</h3>
+          <div class="spec-list">
+            ${specs}
+            <div class="spec-row">
+              <span>التقييم</span>
+              <span class="rating-lines">${ratingChips}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${player.note ? `<div class="detail-note">${icon("i-shield")}<span>${escapeHTML(player.note)}</span></div>` : ""}
+
+      <div class="detail-downloads">${downloads}</div>
+      <p class="detail-footer-note">روابط رسمية من المتاجر. قد تختلف الأسعار والتقييمات حسب الدولة.</p>
+    </div>
+  `;
+}
+
+function openModal(id, trigger) {
+  const player = PLAYERS.find((item) => item.id === id);
+  if (!player) return;
+
+  lastFocused = trigger || document.activeElement;
+  els.modalContent.innerHTML = detailHTML(player);
+  els.modal.classList.add("is-open");
+  els.modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+
+  requestAnimationFrame(() => {
+    const closeButton = $(".modal-close", els.modal);
+    if (closeButton) closeButton.focus();
+  });
+}
+
+function closeModal() {
+  if (!els.modal.classList.contains("is-open")) return;
+  els.modal.classList.remove("is-open");
+  els.modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+
+  if (lastFocused && typeof lastFocused.focus === "function") {
+    lastFocused.focus();
+  }
+}
+
+function trapFocus(event) {
+  if (event.key !== "Tab" || !els.modal.classList.contains("is-open")) return;
+
+  const focusable = $$("a[href], button:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", els.modal)
+    .filter((el) => el.offsetParent !== null);
+
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+/* ---------- توست ---------- */
+
+function showToast(message) {
+  els.toast.textContent = message;
+  els.toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2200);
+}
+
+/* ---------- التهيئة ---------- */
+
+function populateStats() {
+  const count = PLAYERS.length;
+  $("#statPlayers").textContent = count;
+  $("#heroDate").textContent = GUIDE_UPDATED;
+  $("#footerDate").textContent = GUIDE_UPDATED;
+  $("#resultsSub").textContent = `${playersPhrase(count, "available")} عبر ${pluralPlatforms(5)}`;
+
+  $$("[data-count]").forEach((el) => {
+    const key = el.dataset.count;
+    el.textContent = key === "all"
+      ? count
+      : PLAYERS.filter((player) => player.platforms.includes(key)).length;
+  });
+}
+
+function initialRender() {
+  const list = getVisiblePlayers();
+  list.forEach((player, index) => {
+    const card = createCard(player, index);
+    card.classList.add("is-entering");
+    els.grid.appendChild(card);
+  });
+  updateMeta(list);
+}
+
+function resetFilters() {
+  state.platform = "all";
+  state.category = "all";
+  state.price = "all";
+  state.q = "";
+  state.sort = "featured";
+
+  els.search.value = "";
+  els.clearSearch.hidden = true;
+  els.sort.value = "featured";
+
+  setActiveChip("platform", "all");
+  setActiveChip("category", "all");
+  setActiveChip("price", "all");
+  updateGrid();
+}
+
+function bindEvents() {
+  $$(".chip").forEach((chip) => {
+    chip.setAttribute("aria-pressed", chip.classList.contains("is-active") ? "true" : "false");
+    chip.addEventListener("click", () => {
+      const group = chip.dataset.filter;
+      state[group] = chip.dataset.value;
+      setActiveChip(group, chip.dataset.value);
+      updateGrid();
+    });
+  });
+
+  els.search.addEventListener("input", () => {
+    state.q = els.search.value.trim();
+    els.clearSearch.hidden = !state.q;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => updateGrid(), 180);
+  });
+
+  els.search.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && els.search.value) {
+      els.search.value = "";
+      state.q = "";
+      els.clearSearch.hidden = true;
+      updateGrid();
+    }
+  });
+
+  els.clearSearch.addEventListener("click", () => {
+    els.search.value = "";
+    state.q = "";
+    els.clearSearch.hidden = true;
+    els.search.focus();
+    updateGrid();
+  });
+
+  els.sort.addEventListener("change", () => {
+    state.sort = els.sort.value;
+    updateGrid();
+  });
+
+  $("#resetFilters").addEventListener("click", resetFilters);
+  if (els.clearFilters) els.clearFilters.addEventListener("click", resetFilters);
+
+  els.grid.addEventListener("click", (event) => {
+    if (event.target.closest("a")) return;
+    const card = event.target.closest(".card");
+    if (!card) return;
+    const trigger = event.target.closest("[data-open-details]") || card;
+    openModal(card.dataset.id, trigger);
+  });
+
+  els.modal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-close-modal]")) closeModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && els.modal.classList.contains("is-open")) {
+      closeModal();
+      return;
+    }
+    trapFocus(event);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    const target = event.target;
+    const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+    if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      els.search.focus();
+    }
+  });
+
+  els.themeToggle.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("mp-theme", next); } catch (e) {}
+    updateThemeLabel();
+  });
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      els.header.classList.toggle("is-scrolled", window.scrollY > 8);
+      ticking = false;
+    });
+  }, { passive: true });
+}
+
+function updateThemeLabel() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  els.themeToggle.setAttribute("aria-label", isDark ? "تبديل الوضع النهاري" : "تبديل الوضع الليلي");
+  els.themeToggle.setAttribute("title", isDark ? "تبديل الوضع النهاري" : "تبديل الوضع الليلي");
+}
+
+function init() {
+  if (!PLAYERS.length || !els.grid) return;
+
+  populateStats();
+  initialRender();
+  bindEvents();
+  updateThemeLabel();
+  els.header.classList.toggle("is-scrolled", window.scrollY > 8);
+}
+
+document.addEventListener("DOMContentLoaded", init);
