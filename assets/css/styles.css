@@ -691,7 +691,7 @@ html[data-theme="dark"] .chip.is-active .chip-count { background: rgba(0, 0, 0, 
 .card-title { flex: 1; min-width: 0; }
 .card-title h3 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
 .card-title-btn {
-  display: block;
+  display: -webkit-box;
   max-width: 100%;
   padding: 0;
   border: 0;
@@ -699,9 +699,11 @@ html[data-theme="dark"] .chip.is-active .chip-count { background: rgba(0, 0, 0, 
   color: inherit;
   font: inherit;
   text-align: start;
-  white-space: nowrap;
+  line-height: 1.35;
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 .card-title-btn:hover { color: var(--brand-ink); }
 .card-title p {
