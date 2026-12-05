@@ -281,9 +281,15 @@ function updateMeta(list) {
   }
 
   els.resultsTitle.textContent = title;
-  els.resultsSub.textContent = count
-    ? `${playersPhrase(count, hasFilter ? "match" : "available")} عبر ${pluralPlatforms(platformCount)}`
-    : "جرّب تغيير المنصة أو كلمة البحث";
+  if (!count) {
+    els.resultsSub.textContent = "جرّب تغيير المنصة أو كلمة البحث";
+  } else if (state.platform !== "all") {
+    els.resultsSub.textContent = `${playersPhrase(count, "match")} على ${PLATFORMS[state.platform].label}`;
+  } else if (hasFilter) {
+    els.resultsSub.textContent = playersPhrase(count, "match");
+  } else {
+    els.resultsSub.textContent = `${playersPhrase(count, "available")} عبر ${pluralPlatforms(platformCount)}`;
+  }
   if (els.clearFilters) els.clearFilters.hidden = !hasFilter;
 }
 
