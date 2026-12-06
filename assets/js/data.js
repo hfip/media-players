@@ -15,7 +15,10 @@ const PLATFORMS = {
   ipad:     { label: "iPad",       short: "iPad" },
   android:  { label: "Android",     short: "Android" },
   androidtv:{ label: "Android TV", short: "Android TV" },
-  appletv:  { label: "Apple TV",   short: "Apple TV" }
+  appletv:  { label: "Apple TV",   short: "Apple TV" },
+  mac:      { label: "Mac",        short: "Mac" },
+  windows:  { label: "Windows",    short: "Windows" },
+  linux:    { label: "Linux",      short: "Linux" }
 };
 
 const CATEGORIES = {
@@ -492,7 +495,7 @@ const PLAYERS = [
   }
 ];
 
-const GUIDE_UPDATED = "5 ديسمبر 2026";
+const GUIDE_UPDATED = "6 ديسمبر 2026";
 
 /* ==========================================================================
    إضافات TestFlight — التطبيقات التجريبية الجديدة
@@ -4127,3 +4130,1050 @@ PLAYERS.push(
 
 ]
 );
+
+/* ==========================================================================
+   الدفعة الرابعة — متعدد المنصات ومشاريع GitHub
+   ========================================================================== */
+
+PLAYERS.push(
+...[
+  {
+    "id": "tubplayer",
+    "name": "TubPlayer",
+    "developer": "TubPlayer",
+    "tagline": "IPTV مجاني لـ Android TV بواجهة ريموت",
+    "description": "مشغّل IPTV لـ Android TV وFire TV، مبني للتنقل بالريموت مع أغلفة وميتاداتا وواجهة صالة معيشة، ومجاني بالكامل.",
+    "icon": "assets/icons/tubplayer.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "googleplay",
+        "score": 4.65,
+        "count": 108
+      }
+    ],
+    "features": [
+      "IPTV",
+      "Android TV",
+      "واجهة ريموت",
+      "ميتاداتا"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.tubs.tubplayer",
+      "website": "https://tubplayer.com"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم قائمة قانونية.",
+    "rank": 119
+  },
+  {
+    "id": "apl-tv",
+    "name": "APL-TV",
+    "developer": "Knikt",
+    "tagline": "IPTV بأسلوب Apple TV لـ Android TV",
+    "description": "مشغّل IPTV مفتوح المصدر بأسلوب Apple TV لـ Android TV، يدعم M3U وXtream مع EPG وتصميم مناسب للريموت.",
+    "icon": "assets/icons/apltv.png",
+    "accent": "#3b82f6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "M3U / Xtream",
+      "EPG",
+      "Android TV",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Knikt/APL-TV"
+    },
+    "note": "مشروع مفتوح المصدر. لا يوفّر محتوى.",
+    "rank": 120
+  },
+  {
+    "id": "ipvio",
+    "name": "IPVIO-Stream",
+    "developer": "Emrodev",
+    "tagline": "IPTV مفتوح المصدر مع تخطي المقدمة",
+    "description": "مشغّل IPTV مفتوح المصدر لـ Android TV وFire TV، مع تخطي المقدمة وملفات مستخدمين وتقييمات IMDb وRotten Tomatoes.",
+    "icon": "assets/icons/ipvio.png",
+    "accent": "#22c55e",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "تخطي المقدمة",
+      "ملفات مستخدمين",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Emrodev/IPVIO-Stream"
+    },
+    "note": "مشروع مفتوح المصدر. لا يوفّر محتوى.",
+    "rank": 121
+  },
+  {
+    "id": "yingxia",
+    "name": "Yingxia",
+    "developer": "jo32",
+    "tagline": "TVBox أصلي لـ Apple TV وiPhone وMac",
+    "description": "مشغّل TVBox أصلي بـ SwiftUI لـ Apple TV وiPhone وiPad وMac، يعرض القنوات المباشرة والكتالوجات مع بحث موحّد.",
+    "icon": "assets/icons/yingxia.png",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "mac"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "TVBox",
+      "قنوات مباشرة",
+      "بحث موحّد",
+      "Apple TV",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/jo32/tvbox-silicon",
+      "website": "https://yingxia.getmegaportal.com"
+    },
+    "note": "مشروع مفتوح المصدر. لا يوفّر محتوى.",
+    "rank": 122
+  },
+  {
+    "id": "skrin",
+    "name": "Skrin",
+    "developer": "basswaves",
+    "tagline": "مكتبة أفلام محلية بلا سيرفر",
+    "description": "مكتبة وسائط ومشغّل مفتوح المصدر لأفلامك ومسلسلاتك المحلية على Android TV وWindows وLinux، مع أغلفة وميتاداتا دون سيرفر.",
+    "icon": "assets/icons/skrin.png",
+    "accent": "#14b8a6",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "linux"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "مكتبة محلية",
+      "Android TV",
+      "Windows / Linux",
+      "بدون سيرفر",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/basswaves/skrin",
+      "website": "https://skrin.org/"
+    },
+    "note": "مكتبة محلية؛ لا يحتاج سيرفر.",
+    "rank": 123
+  },
+  {
+    "id": "mediahub",
+    "name": "MediaHub",
+    "developer": "MediaHub",
+    "tagline": "مركز وسائط للكمبيوتر والجوال والتلفاز",
+    "description": "مركز وسائط يجمع Live TV والأفلام والمكتبات في مشغّل واحد، مع نسخ لـ Android وAndroid TV وWindows وMac.",
+    "icon": "assets/icons/mediahub.png",
+    "accent": "#ec4899",
+    "platforms": [
+      "android",
+      "androidtv",
+      "windows",
+      "mac"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Live TV",
+      "أفلام ومكتبات",
+      "Android / Android TV",
+      "Windows / Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://media-hub.co.uk"
+    },
+    "note": "الإصدارات متاحة من الموقع الرسمي.",
+    "rank": 124
+  },
+  {
+    "id": "plezy",
+    "name": "Plezy",
+    "developer": "Edvard Wikhall",
+    "tagline": "Plex وJellyfin وEmby على كل منصة",
+    "description": "عميل وسائط متعدد المنصات لـ Plex وJellyfin وEmby، مع Live TV وتحميل وترجمات وموسيقى ومزامنة، على iPhone وiPad وApple TV وMac وAndroid وWindows وLinux.",
+    "icon": "assets/icons/plezy.jpg",
+    "accent": "#6366f1",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "mac",
+      "android",
+      "androidtv",
+      "windows",
+      "linux"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.56,
+        "count": 130
+      },
+      {
+        "store": "googleplay",
+        "score": 4.25,
+        "count": 457
+      }
+    ],
+    "features": [
+      "Plex / Jellyfin / Emby",
+      "Live TV",
+      "ترجمات",
+      "موسيقى",
+      "تحميل",
+      "كل المنصات"
+    ],
+    "specs": {
+      "version": "2.26.0",
+      "size": "127 MB",
+      "minOS": "iOS 15.5+",
+      "age": "4+",
+      "updated": "9 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6754315964",
+      "googleplay": "https://play.google.com/store/apps/details?id=com.edde746.plezy",
+      "github": "https://github.com/edde746/plezy",
+      "website": "https://plezy.app"
+    },
+    "note": "يتطلب سيرفر وسائط خاصًا بك.",
+    "rank": 125
+  },
+  {
+    "id": "iplay",
+    "name": "iPlay",
+    "developer": "Huanyu Life",
+    "tagline": "مشغّل متعدد المنصات ومتعدد المحركات",
+    "description": "مشغّل وسائط متعدد المنصات يدعم Android وWindows وmacOS وiOS وApple TV، مع محركات VLC وMPV وتعدد المصادر.",
+    "icon": "assets/icons/iplay.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "android",
+      "androidtv",
+      "mac",
+      "windows"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "VLC / MPV",
+      "تعدد المصادر",
+      "Android / Windows",
+      "iOS / Apple TV",
+      "Mac"
+    ],
+    "specs": {
+      "version": "1.2.21",
+      "size": "282 MB",
+      "minOS": "iOS 18+",
+      "age": "17+",
+      "updated": "2 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6480576133",
+      "googleplay": "https://play.google.com/store/apps/details?id=top.ourfor.app.iplay",
+      "github": "https://github.com/saltpi/iPlay",
+      "website": "https://iplay.saltpi.cn"
+    },
+    "note": "مشروع مفتوح المصدر. لا يوفّر محتوى.",
+    "rank": 126
+  },
+  {
+    "id": "yamby",
+    "name": "Yamby",
+    "developer": "Yamby",
+    "tagline": "عميل Emby لـ Android وAndroid TV",
+    "description": "مشغّل Emby لـ Android وAndroid TV، يعرض الأفلام والمسلسلات والمكتبة مع واجهة حديثة ودعم التشغيل المباشر.",
+    "icon": "assets/icons/yamby.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "android",
+      "androidtv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "googleplay",
+        "score": 4.64,
+        "count": 246
+      }
+    ],
+    "features": [
+      "Emby",
+      "Android TV",
+      "مكتبة وسائط",
+      "تشغيل مباشر"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.hush.yamby"
+    },
+    "note": "يتطلب سيرفر Emby خاصًا بك.",
+    "rank": 127
+  },
+  {
+    "id": "arvio",
+    "name": "ARVIO",
+    "developer": "ARVIO",
+    "tagline": "IPTV ومركز وسائط لـ Android TV",
+    "description": "مشغّل IPTV ومركز وسائط لـ Android وAndroid TV، مع قنوات مباشرة وأفلام ومسلسلات ودليل برامج وتذكيرات.",
+    "icon": "assets/icons/arvio.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "android",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "googleplay",
+        "score": 4.2,
+        "count": 222
+      }
+    ],
+    "features": [
+      "IPTV",
+      "Live TV",
+      "أفلام ومسلسلات",
+      "دليل برامج",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.arvio.tv"
+    },
+    "note": "لا يوفّر محتوى؛ استخدم مصادر قانونية.",
+    "rank": 128
+  },
+  {
+    "id": "gflix",
+    "name": "Gflix",
+    "developer": "Gflix",
+    "tagline": "مشغّل أفلام ومسلسلات بواجهة قابلة للتخصيص",
+    "description": "مشغّل فيديو لـ iPhone وiPad وApple TV وMac يجمع قوائم التشغيل والسيرفرات مع ميتاداتا وأغلفة وواجهة قابلة للتخصيص.",
+    "icon": "assets/icons/gflix.png",
+    "accent": "#3b82f6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "mac"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "قوائم وسيرفرات",
+      "ميتاداتا",
+      "واجهة قابلة للتخصيص",
+      "Apple TV",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/hHvseJXD",
+      "website": "https://gflixhub.app"
+    },
+    "note": "نسخة تجريبية عبر TestFlight.",
+    "rank": 129
+  },
+  {
+    "id": "spektra",
+    "name": "Spektra IPTV",
+    "developer": "Aetomia",
+    "tagline": "IPTV مع تشغيل دون اتصال ومزامنة",
+    "description": "مشغّل IPTV لـ Android وAndroid TV، مع دليل EPG وبحث وتحميل دون اتصال ومزامنة عبر الأجهزة.",
+    "icon": "assets/icons/spektra.jpg",
+    "accent": "#ec4899",
+    "platforms": [
+      "android",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "EPG",
+      "تحميل",
+      "مزامنة",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.xavierderkenne.spektra.spektra"
+    },
+    "note": "لا يوفّر محتوى.",
+    "rank": 130
+  },
+  {
+    "id": "emtv",
+    "name": "EMTV",
+    "developer": "Qi Qi",
+    "tagline": "عميل Emby وJellyfin لـ Apple TV",
+    "description": "عميل Emby وJellyfin لـ Apple TV، مع بحث موحّد وتجميع الأحدث والمفضلة وتعدد السيرفرات ومزامنة iCloud.",
+    "icon": "assets/icons/emtv.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Emby / Jellyfin",
+      "تعدد السيرفرات",
+      "بحث موحّد",
+      "iCloud",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "26.12.1",
+      "size": "147 MB",
+      "minOS": "iOS 18+",
+      "age": "4+",
+      "updated": "1 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id1671608662"
+    },
+    "note": "يتطلب سيرفر Emby أو Jellyfin.",
+    "rank": 131
+  },
+  {
+    "id": "unplay",
+    "name": "UnPlay",
+    "developer": "Yizhong Yijia",
+    "tagline": "مستقبل DLNA وساعة لـ Apple TV",
+    "description": "تطبيق ساعة ومستقبل DLNA لـ iPhone وiPad وApple TV، مع بث الفيديو والقوائم والتحكم بالصوت والترجمات.",
+    "icon": "assets/icons/unplay.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "general",
+    "priceType": "paid",
+    "priceLabel": "مدفوع · $1.99",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 3.95,
+        "count": 19
+      }
+    ],
+    "features": [
+      "DLNA",
+      "بث فيديو",
+      "ترجمات",
+      "ساعة",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "2.89.1",
+      "size": "53 MB",
+      "minOS": "iOS 15+",
+      "age": "4+",
+      "updated": "17 سبتمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6450034641"
+    },
+    "note": "شراء لمرة واحدة.",
+    "rank": 132
+  },
+  {
+    "id": "cinemore",
+    "name": "Cinemore Player",
+    "developer": "Youduohong",
+    "tagline": "مكتبة أفلام من NAS والسحابة",
+    "description": "مشغّل ومكتبة أفلام لـ iPhone وiPad وApple TV، يدعم HDR وDolby Vision وAtmos وBlu-ray ISO ومصادر NAS والسحابة.",
+    "icon": "assets/icons/cinemore.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "HDR / Dolby Vision",
+      "Atmos",
+      "Blu-ray ISO",
+      "NAS والسحابة",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "2.0.0",
+      "size": "132 MB",
+      "minOS": "iOS 17+",
+      "age": "4+",
+      "updated": "5 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6738950107"
+    },
+    "note": "لا يوفّر محتوى؛ أضف مصادرك.",
+    "rank": 133
+  },
+  {
+    "id": "beejoy",
+    "name": "BeeJoy",
+    "developer": "Weifeng Li",
+    "tagline": "Blu-ray وNAS وEmby لـ Apple TV",
+    "description": "مشغّل فيديو لـ Apple TV يدعم Blu-ray ISO وSMB وWebDAV وNFS وEmby/Jellyfin/Plex، مع HDR وDolby Vision وAtmos.",
+    "icon": "assets/icons/beejoy.jpg",
+    "accent": "#f59e0b",
+    "platforms": [
+      "appletv"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Blu-ray ISO",
+      "SMB / WebDAV / NFS",
+      "Emby / Jellyfin / Plex",
+      "HDR / Dolby Vision",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.6.4",
+      "size": "162 MB",
+      "minOS": "iOS 15+",
+      "age": "4+",
+      "updated": "29 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6670792086"
+    },
+    "note": "لا يوفّر محتوى.",
+    "rank": 134
+  },
+  {
+    "id": "nipaplay",
+    "name": "NipaPlay",
+    "developer": "MCDFsteve",
+    "tagline": "مشغّل مفتوح المصدر مع Emby وJellyfin",
+    "description": "مشغّل فيديو مفتوح المصدر لـ iPhone وiPad وApple TV وAndroid وWindows وLinux، يدعم الملفات المحلية وEmby وJellyfin والترجمات وDanmaku.",
+    "icon": "assets/icons/nipaplay.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "android",
+      "androidtv",
+      "windows",
+      "linux"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "Emby / Jellyfin",
+      "ملفات محلية",
+      "ترجمات",
+      "Danmaku",
+      "كل المنصات"
+    ],
+    "specs": {
+      "version": "1.11.12",
+      "size": "187 MB",
+      "minOS": "iOS 15+",
+      "age": "4+",
+      "updated": "20 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6751284970",
+      "github": "https://github.com/MCDFsteve/NipaPlay-Reload"
+    },
+    "note": "مشروع مفتوح المصدر. لا يوفّر محتوى.",
+    "rank": 135
+  },
+  {
+    "id": "bmh",
+    "name": "网易爆米花",
+    "developer": "NetEase",
+    "tagline": "مكتبة سحابية ذكية مع دعم NAS",
+    "description": "مشغّل ومكتبة وسائط ذكي من NetEase لـ iPhone وiPad وApple TV وMac وAndroid، يدعم السحابة وNAS وWebDAV وSMB وEmby/Jellyfin.",
+    "icon": "assets/icons/bmh.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "mac",
+      "android",
+      "androidtv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.78,
+        "count": 579
+      }
+    ],
+    "features": [
+      "السحابة وNAS",
+      "WebDAV / SMB",
+      "Emby / Jellyfin",
+      "4K HDR",
+      "كل المنصات"
+    ],
+    "specs": {
+      "version": "2.15.16",
+      "size": "118 MB",
+      "minOS": "iOS 15+",
+      "age": "4+",
+      "updated": "2 ديسمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6480252695",
+      "website": "https://bmh.163.com"
+    },
+    "note": "لا يوفّر محتوى؛ أضف مصادرك.",
+    "rank": 136
+  },
+  {
+    "id": "deeplayer",
+    "name": "DeePlayer",
+    "developer": "Hao Zhu",
+    "tagline": "مكتبة وسائط مع Plex وJellyfin",
+    "description": "مشغّل وسائط لـ iPhone وiPad وApple TV، يدعم كل الصيغ والسحابة وPlex/Jellyfin/Emby مع ميتاداتا وأغلفة.",
+    "icon": "assets/icons/deeplayer.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "android",
+      "androidtv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "Plex / Jellyfin / Emby",
+      "السحابة",
+      "ميتاداتا",
+      "كل الصيغ",
+      "Apple TV"
+    ],
+    "specs": {
+      "version": "1.0.6",
+      "size": "73 MB",
+      "minOS": "iOS 15.1+",
+      "age": "9+",
+      "updated": "23 سبتمبر 2025"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6744684471",
+      "website": "https://deeplayer.feifeiduck.com"
+    },
+    "note": "لا يوفّر محتوى.",
+    "rank": 137
+  },
+  {
+    "id": "agcplayer",
+    "name": "AGC Player",
+    "developer": "AGC",
+    "tagline": "مشغّل بواجهات Widgets وLive TV",
+    "description": "مشغّل وسائط لـ Android وAndroid TV، مع واجهات Widgets وبث مباشر ودعم مصادر متعددة وتخصيص الواجهة.",
+    "icon": "assets/icons/agcplayer.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "android",
+      "androidtv"
+    ],
+    "category": "general",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + شراء داخلي",
+    "ratings": [
+      {
+        "store": "googleplay",
+        "score": 3.7,
+        "count": 57
+      }
+    ],
+    "features": [
+      "Live TV",
+      "Widgets",
+      "تخصيص الواجهة",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.agc.player",
+      "website": "https://agcplayer.com"
+    },
+    "note": "بعض الميزات تتطلب شراءً داخل التطبيق.",
+    "rank": 138
+  },
+  {
+    "id": "tsukimi",
+    "name": "Tsukimi",
+    "developer": "tsukinaha",
+    "tagline": "عميل Jellyfin لـ Windows وLinux",
+    "description": "عميل Jellyfin مفتوح المصدر لـ Windows وLinux، مع واجهة سطح مكتب وتشغيل مباشر ودعم الترجمات.",
+    "icon": "assets/icons/tsukimi.png",
+    "accent": "#6366f1",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "Jellyfin",
+      "Windows / Linux",
+      "تشغيل مباشر",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/tsukinaha/tsukimi"
+    },
+    "note": "يتطلب سيرفر Jellyfin.",
+    "rank": 139
+  },
+  {
+    "id": "ghosten",
+    "name": "Ghosten Player",
+    "developer": "GhostenEditor",
+    "tagline": "مشغّل أندرويد مع سحابة وIPTV",
+    "description": "مشغّل فيديو لـ Android TV يدعم السحابة والملفات المحلية وIPTV وEmby/Jellyfin مع كشط الميتاداتا وإدارة الملفات.",
+    "icon": "assets/icons/ghosten.png",
+    "accent": "#f97316",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "السحابة",
+      "IPTV",
+      "Emby / Jellyfin",
+      "إدارة ملفات",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/GhostenEditor/Ghosten-Player",
+      "website": "https://ghosteneditor.github.io/Ghosten-Player"
+    },
+    "note": "مشروع مفتوح المصدر.",
+    "rank": 140
+  },
+  {
+    "id": "kinby",
+    "name": "Kinby",
+    "developer": "kinby-official",
+    "tagline": "عميل Emby لـ Android TV وWindows",
+    "description": "عميل Emby مفتوح المصدر لـ Android TV وWindows، مع واجهة حديثة وتشغيل مباشر ومكتبة ميتاداتا.",
+    "icon": "assets/icons/kinby.png",
+    "accent": "#14b8a6",
+    "platforms": [
+      "androidtv",
+      "windows"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "Emby",
+      "Android TV",
+      "Windows",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/kinby-official/kinby-release"
+    },
+    "note": "يتطلب سيرفر Emby.",
+    "rank": 141
+  },
+  {
+    "id": "cineisle",
+    "name": "CineIsle",
+    "developer": "nu1lkali",
+    "tagline": "عميل Emby لـ Android TV",
+    "description": "عميل Emby مفتوح المصدر لـ Android TV، مع واجهة تلفزيونية وتصفح المكتبة وتشغيل الأفلام والمسلسلات.",
+    "icon": "assets/icons/cineisle.png",
+    "accent": "#06b6d4",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "Emby",
+      "Android TV",
+      "مكتبة وسائط",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/nu1lkali/CineIsle"
+    },
+    "note": "يتطلب سيرفر Emby.",
+    "rank": 142
+  },
+  {
+    "id": "afusekt",
+    "name": "Afusekt",
+    "developer": "AttemptD",
+    "tagline": "عميل Emby مفتوح المصدر لـ Android TV",
+    "description": "عميل Emby مفتوح المصدر لـ Android TV، مع واجهة حديثة وتشغيل مباشر ودعم المكتبة.",
+    "icon": "assets/icons/afusekt.png",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "Emby",
+      "Android TV",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/AttemptD/AfuseKt-release"
+    },
+    "note": "يتطلب سيرفر Emby.",
+    "rank": 143
+  },
+  {
+    "id": "chaichai",
+    "name": "ChaiChai Emby",
+    "developer": "dh374374",
+    "tagline": "عميل Emby عربي لـ Android TV",
+    "description": "عميل Emby مفتوح المصدر لـ Android TV، مع واجهة عربية وتصفح مكتبة وتشغيل مباشر.",
+    "icon": "assets/icons/chaichai.png",
+    "accent": "#f59e0b",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "Emby",
+      "Android TV",
+      "واجهة عربية",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/dh374374/ChaiChaiEmbyTV"
+    },
+    "note": "يتطلب سيرفر Emby.",
+    "rank": 144
+  },
+  {
+    "id": "ddplayer",
+    "name": "ddPlayer",
+    "developer": "ddPlayer",
+    "tagline": "مشغّل فيديو شامل لـ Apple TV",
+    "description": "مشغّل فيديو لـ Apple TV يدعم الملفات المحلية وWebDAV والصوت والصور، مع تحكم بالسرعة واختيار المسارات والترجمات.",
+    "icon": "assets/icons/ddplayer.png",
+    "accent": "#ec4899",
+    "platforms": [
+      "appletv"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "تجريبي",
+    "ratings": [],
+    "features": [
+      "ملفات محلية",
+      "WebDAV",
+      "ترجمات",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "testflight": "https://testflight.apple.com/join/2Rru2su2"
+    },
+    "note": "نسخة تجريبية عبر TestFlight.",
+    "rank": 145
+  },
+  {
+    "id": "harbor",
+    "name": "Harbor",
+    "developer": "envyafish",
+    "tagline": "عميل Emby وJellyfin مفتوح المصدر",
+    "description": "عميل Emby وJellyfin مفتوح المصدر لـ iPhone وiPad وApple TV وAndroid وAndroid TV، مع واجهة حديثة وتشغيل مباشر.",
+    "icon": "assets/icons/harbor.png",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "android",
+      "androidtv"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "Emby / Jellyfin",
+      "Apple TV",
+      "Android TV",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/envyafish/Harbor"
+    },
+    "note": "يتطلب سيرفر Emby أو Jellyfin.",
+    "rank": 146
+  },
+  {
+    "id": "cinetry",
+    "name": "Cinetry",
+    "developer": "gstory0404",
+    "tagline": "مشغّل متعدد المصادر لسطح المكتب",
+    "description": "مشغّل صوت وفيديو لـ Windows وLinux، يدعم Jellyfin وEmby وIPTV وWebDAV وAlist ومصادر متعددة في واجهة واحدة.",
+    "icon": "assets/icons/cinetry.png",
+    "accent": "#6366f1",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "category": "library",
+    "priceType": "free",
+    "priceLabel": "مفتوح المصدر",
+    "ratings": [],
+    "features": [
+      "Jellyfin / Emby",
+      "IPTV",
+      "WebDAV / Alist",
+      "Windows / Linux",
+      "مفتوح المصدر"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/gstory0404/Cinetry",
+      "website": "https://cinetry.gstory.cn"
+    },
+    "note": "مشروع مفتوح المصدر.",
+    "rank": 147
+  }
+]
+);
+
+/* ==========================================================================
+   إثراء الروابط: المواقع الرسمية ومشاريع GitHub للتطبيقات الحالية
+   ========================================================================== */
+(function enrichLinks() {
+  const byId = (id) => PLAYERS.find((p) => p.id === id);
+  const add = (id, links) => {
+    const p = byId(id);
+    if (!p) return;
+    p.links = Object.assign({}, p.links || {}, links);
+  };
+
+  add("vlc", { website: "https://www.videolan.org/vlc/", github: "https://github.com/videolan/vlc" });
+  add("jellyfin", { website: "https://jellyfin.org/", github: "https://github.com/jellyfin/jellyfin" });
+  add("swiftfin", { github: "https://github.com/jellyfin/Swiftfin" });
+  add("kodi", { website: "https://kodi.tv/", github: "https://github.com/xbmc/xbmc" });
+  add("plex", { website: "https://www.plex.tv/" });
+  add("emby", { website: "https://emby.media/" });
+  add("infuse", { website: "https://firecore.com/infuse" });
+  add("nplayer", { website: "https://nplayer.com/" });
+  add("filebar", { website: "https://fileball.app" });
+  add("hamhub", { website: "https://www.hamhub.app" });
+  add("conflux", { website: "https://conflux.one" });
+  add("eplayerx", { website: "https://www.eplayerx.com" });
+  add("silo", { website: "https://silo.media/", github: "https://github.com/Silo-Server/silo-apple" });
+  add("sodalite", { website: "https://sodalite.superuser404.de/", github: "https://github.com/superuser404notfound/Sodalite" });
+  add("plozz", { website: "https://plozz.app/", github: "https://github.com/brandomoore/Plozz" });
+  add("next-player", { github: "https://github.com/anilbeesetti/nextplayer" });
+  add("just-player", { github: "https://github.com/moneytoo/Player" });
+  add("nova", { github: "https://github.com/nova-video-player/aos-AVP" });
+  add("lumentv", { website: "https://lumen-tv.app" });
+  add("ctvplus", { website: "https://ctvplus.app" });
+  const syravo = byId("syravo");
+  if (syravo) {
+    add("syravo", { website: "https://syravo.app", googleplay: "https://play.google.com/store/apps/details?id=xyz.tschuegy.syravo" });
+    if (!syravo.platforms.includes("android")) syravo.platforms.push("android");
+    if (!syravo.platforms.includes("androidtv")) syravo.platforms.push("androidtv");
+  }
+})();

@@ -760,6 +760,9 @@ html[data-theme="dark"] .chip.is-active .chip-count { background: rgba(0, 0, 0, 
 .pbadge.android { color: #16a34a; }
 html[data-theme="dark"] .pbadge.android { color: var(--green); }
 .pbadge.tv { color: var(--brand-2); }
+.pbadge.mac { color: var(--text-2); }
+.pbadge.windows { color: #0284c7; }
+.pbadge.linux { color: #d97706; }
 .pbadge.tf {
   color: #2563eb;
   border-color: color-mix(in srgb, #2563eb 20%, var(--line));
@@ -939,6 +942,9 @@ html[data-theme="dark"] .store-btn.github { background: #161b22; border-color: #
 }
 .footer-meta .icon { width: 13px; height: 13px; color: var(--green); }
 .footer-fine { opacity: .82; }
+.footer-sources { flex-wrap: wrap; }
+.footer-sources a { color: var(--brand-ink); text-decoration: none; font-weight: 600; }
+.footer-sources a:hover { text-decoration: underline; }
 .footer-github {
   display: inline-flex;
   align-items: center;

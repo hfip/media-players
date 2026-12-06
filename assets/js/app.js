@@ -26,14 +26,20 @@ const PLATFORM_ICONS = {
   ipad: "i-ipad",
   android: "i-android",
   androidtv: "i-tv",
-  appletv: "i-apple"
+  appletv: "i-apple",
+  mac: "i-mac",
+  windows: "i-windows",
+  linux: "i-linux"
 };
 const PLATFORM_CLASSES = {
   iphone: "apple",
   ipad: "apple",
   android: "android",
   androidtv: "tv",
-  appletv: "apple"
+  appletv: "apple",
+  mac: "apple",
+  windows: "windows",
+  linux: "linux"
 };
 
 const AR_MONTHS = {
@@ -324,7 +330,9 @@ function updateMeta(list) {
   } else if (state.source !== "all") {
     title = state.source === "testflight"
       ? "مشغلات TestFlight"
-      : state.source === "appstore" ? "مشغلات App Store" : "مشغلات Google Play";
+      : state.source === "github"
+        ? "مشغلات GitHub"
+        : state.source === "appstore" ? "مشغلات App Store" : "مشغلات Google Play";
   }
 
   els.resultsTitle.textContent = title;
@@ -585,9 +593,12 @@ function showToast(message) {
 function populateStats() {
   const count = PLAYERS.length;
   $("#statPlayers").textContent = count;
+  const platformTotal = Object.keys(PLATFORMS).length;
+  const statPlatforms = $("#statPlatforms");
+  if (statPlatforms) statPlatforms.textContent = platformTotal;
   $("#heroDate").textContent = GUIDE_UPDATED;
   $("#footerDate").textContent = GUIDE_UPDATED;
-  $("#resultsSub").textContent = `${playersPhrase(count, "available")} عبر ${pluralPlatforms(5)}`;
+  $("#resultsSub").textContent = `${playersPhrase(count, "available")} عبر ${pluralPlatforms(platformTotal)}`;
 
   $$("[data-count]").forEach((el) => {
     const key = el.dataset.count;
@@ -600,7 +611,8 @@ function populateStats() {
     all: count,
     appstore: PLAYERS.filter((player) => player.links && player.links.appstore).length,
     googleplay: PLAYERS.filter((player) => player.links && player.links.googleplay).length,
-    testflight: PLAYERS.filter((player) => player.links && player.links.testflight).length
+    testflight: PLAYERS.filter((player) => player.links && player.links.testflight).length,
+    github: PLAYERS.filter((player) => player.links && player.links.github).length
   };
   $$("[data-source-count]").forEach((el) => {
     el.textContent = sourceCounts[el.dataset.sourceCount] ?? 0;
