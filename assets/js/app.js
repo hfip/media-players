@@ -252,13 +252,12 @@ function storeButton(player, store, compact = true) {
     : store === "github"
       ? `فتح GitHub ${escapeHTML(player.name)}`
       : `تحميل ${escapeHTML(player.name)} من ${label}`;
-  const smallLabel = store === "website" ? "زيارة" : store === "github" ? "المصدر" : "حمّله من";
   if (compact) {
     return `<a class="store-btn ${store}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${aria}" title="${label}">${icon(iconId)}<span>${label}</span></a>`;
   }
   return `<a class="store-big ${store}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${aria}">
     ${icon(iconId)}
-    <span><small>${smallLabel}</small><b>${label}</b></span>
+    <span><b>${label}</b></span>
   </a>`;
 }
 
@@ -660,6 +659,286 @@ function loadMore() {
   updateGrid();
 }
 
+/* ---------- سحابة الهيرو ثلاثية الأبعاد ---------- */
+
+function initOrbit() {
+  const stage = $("#orbitStage");
+  if (!stage) return;
+
+  const hub = $(".orbit-hub", stage);
+  const toggle = $("#orbitToggle");
+  const toggleIcon = $("#orbitToggleIcon");
+  const toggleLabel = $("#orbitToggleLabel");
+  const orbitHint = $("#orbitHint");
+
+  const ORBIT_IDS = [
+    "infuse", "vlc", "plex", "mx-player", "nplayer", "vidhub", "jellyfin",
+    "tivimate", "senplayer", "filebar", "emby", "kodi", "just-player",
+    "next-player", "nova", "outplayer", "swiftfin", "stremio", "kmplayer",
+    "sparkle-tv"
+  ];
+
+  const players = ORBIT_IDS
+    .map((id) => PLAYERS.find((player) => player.id === id))
+    .filter(Boolean);
+
+  if (!players.length) return;
+
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  const nodes = [];
+  const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = reduceMotionQuery.matches;
+  let autoRotate = !reducedMotion;
+  let rotX = -0.16;
+  let rotY = 0;
+  let velX = 0;
+  let velY = 0;
+  let isDragging = false;
+  let pointerId = null;
+  let lastX = 0;
+  let lastY = 0;
+  let dragDistance = 0;
+  let suppressClick = false;
+  let isHovering = false;
+  let entryStart = 0;
+  let lastFrame = 0;
+  let rafId = 0;
+  let isVisible = true;
+  const entryDuration = 900;
+
+  players.forEach((player, index) => {
+    const y = 1 - (index / (players.length - 1)) * 2;
+    const radiusAtY = Math.sqrt(1 - y * y);
+    const theta = goldenAngle * index;
+    const x = Math.cos(theta) * radiusAtY;
+    const z = Math.sin(theta) * radiusAtY;
+
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "orbit-item";
+    el.dataset.id = player.id;
+    el.title = player.name;
+    el.setAttribute("aria-label", `عرض تفاصيل ${player.name}`);
+    el.style.setProperty("--accent", player.accent || "var(--brand)");
+    el.innerHTML = `<img src="${escapeHTML(player.icon)}" alt="" width="120" height="120" loading="eager" decoding="sync" draggable="false">`;
+    el.addEventListener("click", (event) => {
+      if (suppressClick) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      openModal(player.id, el);
+    });
+
+    stage.appendChild(el);
+    nodes.push({ el, x, y, z });
+  });
+
+  function getRadius() {
+    return Math.min(stage.clientWidth, stage.clientHeight) * 0.36;
+  }
+
+  function syncToggle() {
+    if (!toggle) return;
+    toggle.setAttribute("aria-pressed", autoRotate ? "true" : "false");
+    toggle.setAttribute("aria-label", autoRotate ? "إيقاف الدوران التلقائي" : "تشغيل الدوران التلقائي");
+    toggle.title = autoRotate ? "إيقاف الدوران التلقائي" : "تشغيل الدوران التلقائي";
+    if (toggleLabel) toggleLabel.textContent = autoRotate ? "إيقاف الدوران" : "تشغيل الدوران";
+    if (toggleIcon) toggleIcon.setAttribute("href", autoRotate ? "#i-pause" : "#i-play");
+  }
+
+  function startLoop() {
+    if (rafId || !isVisible || document.hidden) return;
+    lastFrame = 0;
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function stopLoop() {
+    if (!rafId) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    lastFrame = 0;
+  }
+
+  function frame(now) {
+    rafId = 0;
+    if (!lastFrame) lastFrame = now;
+    const delta = Math.min(50, now - lastFrame) / 16.667;
+    lastFrame = now;
+
+    if (!entryStart) entryStart = now;
+    const entryProgress = reducedMotion
+      ? 1
+      : Math.min(1, (now - entryStart) / entryDuration);
+    const spread = 1 - Math.pow(1 - entryProgress, 3);
+
+    if (!isDragging) {
+      rotY += velY * delta;
+      rotX += velX * delta;
+      const friction = Math.pow(0.94, delta);
+      velX *= friction;
+      velY *= friction;
+
+      if (autoRotate && !isHovering && Math.abs(velX) + Math.abs(velY) < 0.0035) {
+        rotY += 0.0034 * delta;
+      }
+    }
+
+    const cosX = Math.cos(rotX);
+    const sinX = Math.sin(rotX);
+    const cosY = Math.cos(rotY);
+    const sinY = Math.sin(rotY);
+    const radius = getRadius() * spread;
+    const entranceScale = 0.34 + 0.66 * spread;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
+      const x1 = node.x * cosY - node.z * sinY;
+      const z1 = node.x * sinY + node.z * cosY;
+      const y2 = node.y * cosX - z1 * sinX;
+      const z2 = node.y * sinX + z1 * cosX;
+
+      const depth = (z2 + 1) * 0.5;
+      const scale = (0.58 + depth * 0.54) * entranceScale;
+      const px = x1 * radius;
+      const py = y2 * radius;
+      const centerDistance = Math.hypot(px, py);
+      const clearStart = radius * 0.31;
+      const clearEnd = radius * 0.55;
+      let centerFade = 1;
+      if (centerDistance < clearEnd) {
+        const t = Math.min(1, Math.max(0, (centerDistance - clearStart) / (clearEnd - clearStart)));
+        centerFade = t * t * (3 - 2 * t);
+      }
+      const opacity = (0.35 + depth * 0.65) * spread * centerFade;
+      const blur = depth < 0.45 ? (0.45 - depth) * 5.2 : 0;
+
+      node.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      node.el.style.opacity = opacity.toFixed(3);
+      node.el.style.zIndex = String(Math.round(depth * 100));
+      node.el.style.filter = blur > 0.12 ? `blur(${blur.toFixed(2)}px)` : "none";
+    }
+
+    if (isVisible && !document.hidden) {
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "mouse") {
+      isHovering = stage.contains(event.target);
+    }
+  }, { passive: true });
+
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+
+    isDragging = true;
+    pointerId = event.pointerId;
+    dragDistance = 0;
+    suppressClick = false;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    velX = 0;
+    velY = 0;
+    stage.classList.add("is-dragging");
+  });
+
+  window.addEventListener("pointermove", (event) => {
+    if (!isDragging || event.pointerId !== pointerId) return;
+
+    const dx = event.clientX - lastX;
+    const dy = event.clientY - lastY;
+    dragDistance += Math.hypot(dx, dy);
+    lastX = event.clientX;
+    lastY = event.clientY;
+
+    const sensitivity = 0.0068;
+    velY = dx * sensitivity;
+    velX = -dy * sensitivity;
+    rotY += velY;
+    rotX += velX;
+  }, { passive: true });
+
+  function endDrag(event) {
+    if (!isDragging || (pointerId !== null && event.pointerId !== pointerId)) return;
+
+    isDragging = false;
+    pointerId = null;
+    stage.classList.remove("is-dragging");
+
+    if (dragDistance > 6) {
+      suppressClick = true;
+      window.setTimeout(() => { suppressClick = false; }, 80);
+    } else {
+      suppressClick = false;
+    }
+  }
+
+  window.addEventListener("pointerup", endDrag, { passive: true });
+  window.addEventListener("pointercancel", endDrag, { passive: true });
+  window.addEventListener("blur", () => {
+    if (!isDragging) return;
+    isDragging = false;
+    pointerId = null;
+    stage.classList.remove("is-dragging");
+  });
+
+  if (hub) {
+    hub.addEventListener("click", (event) => {
+      if (suppressClick) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    });
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", () => {
+      autoRotate = !autoRotate;
+      syncToggle();
+    });
+  }
+
+  function handleReducedMotion(event) {
+    reducedMotion = event.matches;
+    if (reducedMotion) {
+      autoRotate = false;
+      entryStart = 0;
+      syncToggle();
+    }
+  }
+
+  if (typeof reduceMotionQuery.addEventListener === "function") {
+    reduceMotionQuery.addEventListener("change", handleReducedMotion);
+  } else if (typeof reduceMotionQuery.addListener === "function") {
+    reduceMotionQuery.addListener(handleReducedMotion);
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible) startLoop();
+      else stopLoop();
+    }, { rootMargin: "100px" });
+    observer.observe(stage);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopLoop();
+    else if (isVisible) startLoop();
+  });
+
+  if (orbitHint) {
+    orbitHint.textContent = window.matchMedia("(pointer: coarse)").matches
+      ? "اسحب بإصبعك للتدوير · اضغط أيقونة للتفاصيل"
+      : "اسحب بالماوس للتدوير · اضغط أيقونة للتفاصيل";
+  }
+
+  syncToggle();
+  startLoop();
+}
+
 function resetFilters() {
   state.platform = "all";
   state.category = "all";
@@ -783,12 +1062,15 @@ function updateThemeLabel() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   els.themeToggle.setAttribute("aria-label", isDark ? "تبديل الوضع النهاري" : "تبديل الوضع الليلي");
   els.themeToggle.setAttribute("title", isDark ? "تبديل الوضع النهاري" : "تبديل الوضع الليلي");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", isDark ? "#09090B" : "#FBFBFD");
 }
 
 function init() {
   if (!PLAYERS.length || !els.grid) return;
 
   populateStats();
+  initOrbit();
   initialRender();
   bindEvents();
   updateThemeLabel();

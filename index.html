@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
+<meta name="theme-color" content="#FBFBFD">
 <meta name="color-scheme" content="light dark">
 <title>مشغلات — دليل مشغلات الميديا لكل الأجهزة</title>
 <meta name="description" content="دليل عربي محدّث لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV وMac وWindows وLinux وTizen OS، مع المواصفات والمميزات وروابط التحميل الرسمية.">
@@ -32,6 +32,8 @@
       var saved = localStorage.getItem("mp-theme");
       var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "dark" ? "#09090B" : "#FBFBFD");
     } catch (e) {
       document.documentElement.setAttribute("data-theme", "light");
     }
@@ -69,21 +71,23 @@
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.6c0 4.6-3.2 8.3-8 9.9-4.8-1.6-8-5.3-8-9.9V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m8.5 12 2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.4v13.2c0 .8.9 1.3 1.6.9l10.2-6.6c.6-.4.6-1.4 0-1.8L9.6 4.5C8.9 4.1 8 4.6 8 5.4Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.2 1.5 11.7c-1-.3-1-1 .2-1.5L20.6 3c.8-.3 1.5.2 1.3 1.3Z"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="page-glow" aria-hidden="true">
-  <span class="glow glow-1"></span>
-  <span class="glow glow-2"></span>
-  <span class="glow glow-3"></span>
-</div>
-
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
     <a class="brand" href="#top" aria-label="مشغلات — الصفحة الرئيسية">
-      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>
+      <span class="brand-mark brand-mark-logo">
+        <svg class="mp-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+          <path class="mp-ring" d="M52.9 30.2A21 21 0 1 1 34.9 11.2" stroke="currentColor" stroke-width="10.5" stroke-linecap="round"/>
+          <path class="mp-play" d="M26.4 23.8c0-1.9 2-3.1 3.7-2.1l13.7 8.1c1.7 1 1.7 3.4 0 4.4l-13.7 8.1c-1.7 1-3.7-.2-3.7-2.1V23.8z" fill="currentColor"/>
+          <circle class="mp-wave-dot" cx="45.5" cy="18.5" r="3.4" fill="currentColor"/>
+          <path class="mp-wave-arc" d="M46.4 8.5A10 10 0 0 1 55.5 17.6" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+      </span>
       <span class="brand-text">
         <b>مشغلات</b>
         <small>MEDIA PLAYERS</small>
@@ -140,18 +144,24 @@
       </div>
     </div>
 
-    <div class="hero-art" aria-hidden="true">
-      <div class="art-ring ring-a"></div>
-      <div class="art-ring ring-b"></div>
-      <div class="art-glow"></div>
-      <div class="float-icon float-a"><img src="assets/icons/infuse.jpg" alt="" width="96" height="96" loading="eager"></div>
-      <div class="float-icon float-b"><img src="assets/icons/vlc.jpg" alt="" width="88" height="88" loading="eager"></div>
-      <div class="float-icon float-c"><img src="assets/icons/plex.jpg" alt="" width="76" height="76" loading="eager"></div>
-      <div class="float-icon float-d"><img src="assets/icons/jellyfin.jpg" alt="" width="66" height="66" loading="eager"></div>
-      <div class="art-play"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></div>
-      <span class="art-dot dot-a"></span>
-      <span class="art-dot dot-b"></span>
-      <span class="art-dot dot-c"></span>
+    <div class="hero-art">
+      <div class="orbit-stage" id="orbitStage" role="group" aria-label="سحابة تفاعلية لأشهر مشغلات الميديا" aria-describedby="orbitHint">
+        <a class="orbit-hub" href="#players" aria-label="تصفّح كل المشغلات">
+          <svg class="mp-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+            <path class="mp-ring" d="M52.9 30.2A21 21 0 1 1 34.9 11.2" stroke="currentColor" stroke-width="10.5" stroke-linecap="round"/>
+            <path class="mp-play" d="M26.4 23.8c0-1.9 2-3.1 3.7-2.1l13.7 8.1c1.7 1 1.7 3.4 0 4.4l-13.7 8.1c-1.7 1-3.7-.2-3.7-2.1V23.8z" fill="currentColor"/>
+            <circle class="mp-wave-dot" cx="45.5" cy="18.5" r="3.4" fill="currentColor"/>
+            <path class="mp-wave-arc" d="M46.4 8.5A10 10 0 0 1 55.5 17.6" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+      <div class="orbit-footer">
+        <p class="orbit-hint" id="orbitHint">اسحب للتدوير · اضغط أيقونة للتفاصيل</p>
+        <button class="orbit-toggle" id="orbitToggle" type="button" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use id="orbitToggleIcon" href="#i-pause"/></svg>
+          <span id="orbitToggleLabel">إيقاف الدوران</span>
+        </button>
+      </div>
     </div>
   </section>
 
