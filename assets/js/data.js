@@ -6482,6 +6482,45 @@ PLAYERS.push(
   },
   "note": "مشروع مفتوح المصدر.",
   "rank": 320
+},
+{
+  "id": "valley",
+  "name": "VALLEY",
+  "developer": "VALLEY",
+  "tagline": "مكتبتك الترفيهية على كل شاشة",
+  "description": "تطبيق Valley لعرض الأفلام والمسلسلات مع تقييمات IMDb وTMDb وRotten Tomatoes وMetacritic، ومزامنة Trakt وMDBList، على Android وAndroid TV وiPhone وiPad وWindows وmacOS.",
+  "icon": "assets/icons/valley.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "iphone",
+    "ipad",
+    "android",
+    "androidtv",
+    "windows",
+    "mac"
+  ],
+  "category": "library",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "أفلام ومسلسلات",
+    "تقييمات IMDb / TMDb",
+    "Rotten Tomatoes / Metacritic",
+    "Trakt / MDBList",
+    "Android TV",
+    "Windows / macOS",
+    "AltStore"
+  ],
+  "specs": {
+    "minOS": "Android · iOS · Windows · macOS"
+  },
+  "links": {
+    "website": "https://valleyapp.site/",
+    "github": "https://github.com/valleyapp/"
+  },
+  "note": "التطبيق مفتوح المصدر. نسخة iOS متاحة عبر AltStore.",
+  "rank": 321
 }
 ]
 );
