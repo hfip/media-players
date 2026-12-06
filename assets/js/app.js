@@ -669,7 +669,6 @@ function initOrbit() {
   const toggle = $("#orbitToggle");
   const toggleIcon = $("#orbitToggleIcon");
   const toggleLabel = $("#orbitToggleLabel");
-  const orbitHint = $("#orbitHint");
 
   const ORBIT_IDS = [
     "infuse", "vlc", "plex", "mx-player", "nplayer", "vidhub", "jellyfin",
@@ -928,12 +927,6 @@ function initOrbit() {
     if (document.hidden) stopLoop();
     else if (isVisible) startLoop();
   });
-
-  if (orbitHint) {
-    orbitHint.textContent = window.matchMedia("(pointer: coarse)").matches
-      ? "اسحب بإصبعك للتدوير · اضغط أيقونة للتفاصيل"
-      : "اسحب بالماوس للتدوير · اضغط أيقونة للتفاصيل";
-  }
 
   syncToggle();
   startLoop();

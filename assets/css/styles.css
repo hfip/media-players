@@ -30,8 +30,8 @@
   --strong-hover: #27272A;
   --on-strong: #FFFFFF;
 
-  --green: #6E6E73;
-  --green-soft: #F5F5F7;
+  --green: #34C759;
+  --green-soft: #EAF9EE;
   --amber: #6E6E73;
   --amber-soft: #F5F5F7;
   --violet: #6E6E73;
@@ -75,8 +75,8 @@ html[data-theme="dark"] {
   --strong-hover: #E4E4E7;
   --on-strong: #0A0A0A;
 
-  --green: #A1A1AA;
-  --green-soft: #1C1C1F;
+  --green: #30D158;
+  --green-soft: #102416;
   --amber: #A1A1AA;
   --amber-soft: #1C1C1F;
   --violet: #A1A1AA;
@@ -366,8 +366,8 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .eyebrow-dot {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: var(--text);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--text) 22%, transparent);
+  background: var(--green);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 32%, transparent);
   animation: pulse 2.2s ease-out infinite;
 }
 .eyebrow-sep { width: 1px; height: 12px; background: var(--line-strong); }
@@ -488,12 +488,6 @@ html[data-theme="dark"] .icon-sun { display: block; }
   flex-wrap: wrap;
   gap: 7px 12px;
   padding-top: 2px;
-}
-.orbit-hint {
-  margin: 0;
-  color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 500;
 }
 .orbit-toggle {
   display: inline-flex;
@@ -1376,7 +1370,6 @@ body.modal-open { overflow: hidden; }
   .hero-art { --orbit-item-size: 44px; --orbit-hub-size: 82px; }
   .orbit-stage { width: min(100%, 310px); }
   .orbit-footer { gap: 5px 9px; }
-  .orbit-hint { font-size: 9.5px; }
   .orbit-toggle { min-height: 26px; font-size: 9.5px; }
   .card { padding: 15px; }
   .card-icon { width: 54px; height: 54px; border-radius: 16px; }
