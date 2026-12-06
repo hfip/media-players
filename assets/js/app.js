@@ -767,6 +767,7 @@ function initOrbit() {
 
       if (autoRotate && !isHovering && Math.abs(velX) + Math.abs(velY) < 0.0035) {
         rotY += 0.0034 * delta;
+        rotX += 0.00055 * delta;
       }
     }
 
@@ -1024,7 +1025,7 @@ function updateThemeLabel() {
   els.themeToggle.setAttribute("aria-label", isDark ? "تبديل الوضع النهاري" : "تبديل الوضع الليلي");
   els.themeToggle.setAttribute("title", isDark ? "تبديل الوضع النهاري" : "تبديل الوضع الليلي");
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", isDark ? "#09090B" : "#FBFBFD");
+  if (meta) meta.setAttribute("content", isDark ? "#131217" : "#F7F7FA");
 }
 
 function init() {
