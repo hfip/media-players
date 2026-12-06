@@ -934,13 +934,15 @@ PLAYERS.push(
     "name": "Silo Media Player",
     "developer": "Silo Media L.L.C",
     "tagline": "التطبيق الرسمي لسيرفر Silo",
-    "description": "التطبيق الرسمي لـ Silo Server لمشاهدة مكتبتك على iPhone وiPad وApple TV، مع ترجمات وتحميل ومزامنة متابعة وWatch Party.",
+    "description": "التطبيق الرسمي لـ Silo Server لمشاهدة مكتبتك على iPhone وiPad وApple TV وأندرويد وأندرويد TV، مع ترجمات وتحميل ومزامنة متابعة وWatch Party.",
     "icon": "assets/icons/silo.jpg",
     "accent": "#6366f1",
     "platforms": [
       "iphone",
       "ipad",
-      "appletv"
+      "appletv",
+      "android",
+      "androidtv"
     ],
     "category": "library",
     "priceType": "free",
@@ -958,12 +960,14 @@ PLAYERS.push(
       "PiP وAirPlay",
       "تحميل",
       "Watch Party",
-      "Apple TV"
+      "Apple TV",
+      "Android",
+      "Android TV"
     ],
     "specs": {
       "version": "1.2.0",
-      "size": "96 MB",
-      "minOS": "iOS 18+",
+      "size": "96 MB iOS · 44 MB Android",
+      "minOS": "iOS 18+ · Android 7+",
       "age": "4+",
       "updated": "1 ديسمبر 2026"
     },
@@ -5163,7 +5167,7 @@ PLAYERS.push(
   add("hamhub", { website: "https://www.hamhub.app" });
   add("conflux", { website: "https://conflux.one" });
   add("eplayerx", { website: "https://www.eplayerx.com" });
-  add("silo", { website: "https://silo.media/", github: "https://github.com/Silo-Server/silo-apple" });
+  add("silo", { github: "https://github.com/Silo-Server" });
   add("sodalite", { website: "https://sodalite.superuser404.de/", github: "https://github.com/superuser404notfound/Sodalite" });
   add("plozz", { website: "https://plozz.app/", github: "https://github.com/brandomoore/Plozz" });
   add("next-player", { github: "https://github.com/anilbeesetti/nextplayer" });
