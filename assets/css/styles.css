@@ -481,39 +481,6 @@ html[data-theme="dark"] .icon-sun { display: block; }
   box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .36);
 }
 .orbit-item:focus-visible { z-index: 120 !important; }
-.orbit-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 7px 12px;
-  padding-top: 2px;
-}
-.orbit-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
-  color: var(--muted);
-  font-size: 10.5px;
-  font-weight: 600;
-  box-shadow: 0 6px 16px -12px rgba(0, 0, 0, .24);
-  transition: color .18s ease, border-color .18s ease, background .18s ease;
-}
-.orbit-toggle:hover,
-.orbit-toggle:focus-visible {
-  color: var(--brand-ink);
-  border-color: color-mix(in srgb, var(--brand) 30%, var(--line));
-  background: color-mix(in srgb, var(--brand-soft) 58%, var(--surface));
-}
-html[data-theme="dark"] .orbit-toggle:hover,
-html[data-theme="dark"] .orbit-toggle:focus-visible { color: var(--brand-ink); }
-.orbit-toggle .icon { width: 12px; height: 12px; }
-
 /* ===== البحث والفلاتر ===== */
 .explore { margin-top: 18px; scroll-margin-top: 92px; }
 .search-panel {
@@ -1369,8 +1336,6 @@ body.modal-open { overflow: hidden; }
   .hero-stat span { font-size: 10.5px; }
   .hero-art { --orbit-item-size: 44px; --orbit-hub-size: 82px; }
   .orbit-stage { width: min(100%, 310px); }
-  .orbit-footer { gap: 5px 9px; }
-  .orbit-toggle { min-height: 26px; font-size: 9.5px; }
   .card { padding: 15px; }
   .card-icon { width: 54px; height: 54px; border-radius: 16px; }
   .card-icon img { border-radius: 12px; }

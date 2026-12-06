@@ -666,10 +666,6 @@ function initOrbit() {
   if (!stage) return;
 
   const hub = $(".orbit-hub", stage);
-  const toggle = $("#orbitToggle");
-  const toggleIcon = $("#orbitToggleIcon");
-  const toggleLabel = $("#orbitToggleLabel");
-
   const ORBIT_IDS = [
     "infuse", "vlc", "plex", "mx-player", "nplayer", "vidhub", "jellyfin",
     "tivimate", "senplayer", "filebar", "emby", "kodi", "just-player",
@@ -735,15 +731,6 @@ function initOrbit() {
 
   function getRadius() {
     return Math.min(stage.clientWidth, stage.clientHeight) * 0.36;
-  }
-
-  function syncToggle() {
-    if (!toggle) return;
-    toggle.setAttribute("aria-pressed", autoRotate ? "true" : "false");
-    toggle.setAttribute("aria-label", autoRotate ? "إيقاف الدوران التلقائي" : "تشغيل الدوران التلقائي");
-    toggle.title = autoRotate ? "إيقاف الدوران التلقائي" : "تشغيل الدوران التلقائي";
-    if (toggleLabel) toggleLabel.textContent = autoRotate ? "إيقاف الدوران" : "تشغيل الدوران";
-    if (toggleIcon) toggleIcon.setAttribute("href", autoRotate ? "#i-pause" : "#i-play");
   }
 
   function startLoop() {
@@ -892,20 +879,10 @@ function initOrbit() {
     });
   }
 
-  if (toggle) {
-    toggle.addEventListener("click", () => {
-      autoRotate = !autoRotate;
-      syncToggle();
-    });
-  }
-
   function handleReducedMotion(event) {
     reducedMotion = event.matches;
-    if (reducedMotion) {
-      autoRotate = false;
-      entryStart = 0;
-      syncToggle();
-    }
+    autoRotate = !reducedMotion;
+    if (reducedMotion) entryStart = 0;
   }
 
   if (typeof reduceMotionQuery.addEventListener === "function") {
@@ -928,7 +905,6 @@ function initOrbit() {
     else if (isVisible) startLoop();
   });
 
-  syncToggle();
   startLoop();
 }
 
