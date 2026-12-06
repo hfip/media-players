@@ -213,8 +213,6 @@ a { color: inherit; }
   color: var(--muted);
   margin-top: 5px;
 }
-.brand-mark-sm { width: 38px; height: 38px; border-radius: 12px; }
-.brand-mark-sm .icon { width: 17px; height: 17px; }
 .brand-mark .mp-logo { width: 32px; height: 32px; position: relative; z-index: 1; }
 .brand-mark-logo {
   width: 40px;
