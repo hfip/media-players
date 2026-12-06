@@ -1248,12 +1248,13 @@ PLAYERS.push(
     "name": "Themby",
     "developer": "建宏 陈",
     "tagline": "عميل مكتبة وسائط شخصية",
-    "description": "عميل مكتبة وسائط شخصية لـ iPhone وiPad يعرض الأفلام والمسلسلات وتفاصيل الحلقات، مع متابعة المشاهدة والترجمات والتحكم بالتشغيل.",
+    "description": "عميل مكتبة وسائط شخصية لـ iPhone وiPad وأندرويد يعرض الأفلام والمسلسلات وتفاصيل الحلقات، مع متابعة المشاهدة والترجمات والتحكم بالتشغيل.",
     "icon": "assets/icons/themby.jpg",
     "accent": "#8b5cf6",
     "platforms": [
       "iphone",
-      "ipad"
+      "ipad",
+      "android"
     ],
     "category": "library",
     "priceType": "free",
@@ -1263,12 +1264,13 @@ PLAYERS.push(
       "مكتبة شخصية",
       "أفلام ومسلسلات",
       "ترجمات",
-      "متابعة المشاهدة"
+      "متابعة المشاهدة",
+      "Android"
     ],
     "specs": {
       "version": "1.3.3",
-      "size": "82 MB",
-      "minOS": "iOS 18.2+",
+      "size": "82 MB iOS · 48 MB Android",
+      "minOS": "iOS 18.2+ · Android 6+",
       "age": "4+",
       "updated": "23 نوفمبر 2026"
     },
@@ -1276,7 +1278,7 @@ PLAYERS.push(
       "appstore": "https://apps.apple.com/app/id6757106291",
       "testflight": "https://testflight.apple.com/join/zcRStRh9"
     },
-    "note": "يتطلب سيرفر وسائط خاصًا بك.",
+    "note": "يتطلب سيرفر Emby أو Jellyfin خاصًا بك. نسخة أندرويد متاحة عبر GitHub.",
     "rank": 42
   },
   {
@@ -5168,6 +5170,7 @@ PLAYERS.push(
   add("conflux", { website: "https://conflux.one" });
   add("eplayerx", { website: "https://www.eplayerx.com" });
   add("silo", { github: "https://github.com/Silo-Server" });
+  add("themby", { github: "https://github.com/chicring/Themby" });
   add("sodalite", { website: "https://sodalite.superuser404.de/", github: "https://github.com/superuser404notfound/Sodalite" });
   add("plozz", { website: "https://plozz.app/", github: "https://github.com/brandomoore/Plozz" });
   add("next-player", { github: "https://github.com/anilbeesetti/nextplayer" });
