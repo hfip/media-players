@@ -16,6 +16,8 @@ const PLATFORMS = {
   android:  { label: "Android",     short: "Android" },
   androidtv:{ label: "Android TV", short: "Android TV" },
   appletv:  { label: "Apple TV",   short: "Apple TV" },
+  metaquest:{ label: "Meta Quest", short: "Quest" },
+  visionos: { label: "visionOS",   short: "visionOS" },
   mac:      { label: "Mac",        short: "Mac" },
   windows:  { label: "Windows",    short: "Windows" },
   linux:    { label: "Linux",      short: "Linux" },
@@ -410,20 +412,20 @@ const PLAYERS = [
     id: "stremio",
     name: "Stremio",
     developer: "Stremio",
-    tagline: "مركز بث وإضافات لـ Android TV",
-    description: "تطبيق Stremio لـ Android وAndroid TV، يجمع مصادر البث والإضافات في واجهة واحدة مع مكتبة ومتابعة عبر الأجهزة.",
+    tagline: "مركز بث وإضافات لـ Android وQuest",
+    description: "تطبيق Stremio لـ Android وAndroid TV وMeta Quest، يجمع مصادر البث والإضافات في واجهة واحدة مع مكتبة ومتابعة عبر الأجهزة.",
     icon: "assets/icons/stremio.png",
     accent: "#7c3aed",
-    platforms: ["android", "androidtv"],
+    platforms: ["android", "androidtv", "metaquest"],
     category: "library",
     priceType: "free",
     priceLabel: "مجاني",
     ratings: [
       { store: "googleplay", score: 3.92, count: 80874 }
     ],
-    features: ["إضافات", "مكتبة", "متابعة", "Android TV", "ترجمات"],
+    features: ["إضافات", "مكتبة", "متابعة", "Android TV", "Meta Quest", "ترجمات"],
     specs: { age: "13+", updated: "24 نوفمبر 2026" },
-    links: { googleplay: "https://play.google.com/store/apps/details?id=com.stremio.one" },
+    links: { googleplay: "https://play.google.com/store/apps/details?id=com.stremio.one", metaquest: "https://www.meta.com/experiences/stremio/24009388261996890/" },
     note: "أضف مصادر وإضافات قانونية فقط.",
     rank: 18
   },
@@ -5189,7 +5191,1298 @@ PLAYERS.push(
     },
     "note": "يتطلب اشتراك IPTV خاصًا بك. نسخة سطح المكتب من Snappier Server متاحة لـ Windows وmacOS، وبعض الميزات تتطلب Premium.",
     "rank": 281
-  }
+  },
+{
+  "id": "iptv-cinema",
+  "name": "IPTV Cinema",
+  "developer": "مطوّر مستقل",
+  "tagline": "IPTV على شاشة سينما عملاقة",
+  "description": "مشغّل IPTV لـ Meta Quest يحوّل النظارة إلى سينما خاصة، مع M3U وXtream وEPG ودعم 4K HDR وصوت محيطي وملفات SMB.",
+  "icon": "assets/icons/q-iptv-cinema.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "iptv",
+  "priceType": "freemium",
+  "priceLabel": "تجربة 14 يومًا + شراء",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "M3U / Xtream",
+    "EPG",
+    "4K HDR",
+    "صوت محيطي",
+    "SMB / NAS"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/iptv-cinema/2050530262324224/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم اشتراكك أو قوائمك القانونية.",
+  "rank": 282
+},
+{
+  "id": "tvglow",
+  "name": "TVGlow - IPTV & More",
+  "developer": "مطوّر مستقل",
+  "tagline": "IPTV وPlex بأجواء سينما",
+  "description": "مشغّل IPTV ومكتبة وسائط لـ Meta Quest، يدعم M3U وXtream وPlex وJellyfin وEmby، مع خمس غرف سينما وأفلام 3D وشاشة منحنية.",
+  "icon": "assets/icons/q-tvglow.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "iptv",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + Premium",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "M3U / Xtream",
+    "EPG",
+    "Plex / Jellyfin / Emby",
+    "أفلام 3D",
+    "شاشة منحنية"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/tvglow-iptv-more/1322966744242565/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم اشتراكك أو قوائمك القانونية.",
+  "rank": 283
+},
+{
+  "id": "iptv-player-lite",
+  "name": "IPTV Player Lite",
+  "developer": "مطوّر مستقل",
+  "tagline": "مشغّل M3U بسيط لـ Quest",
+  "description": "مشغّل IPTV بسيط لـ Meta Quest يعتمد ملفات M3U المحلية والروابط، مع تصنيفات ومفضلة وبحث وتصدير.",
+  "icon": "assets/icons/q-iptv-player-lite.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "iptv",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "M3U محلي / رابط",
+    "HLS / HTTP",
+    "تصنيفات",
+    "مفضلة",
+    "بحث"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/iptv-player-lite/25751593524535050/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم قوائمك القانونية.",
+  "rank": 284
+},
+{
+  "id": "grand-cinema-pro",
+  "name": "Grand Cinema Pro",
+  "developer": "مطوّر مستقل",
+  "tagline": "سينما ووسائط لـ Quest 3",
+  "description": "مشغّل فيديو وسينما لـ Meta Quest 3/3S، يدعم قوائم M3U وPlex وJellyfin وSMB و3D Blu-ray و27 غرفة سينما.",
+  "icon": "assets/icons/q-grand-cinema-pro.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "iptv",
+  "priceType": "paid",
+  "priceLabel": "مدفوع $6.99",
+  "ratings": [],
+  "features": [
+    "Meta Quest 3 / 3S",
+    "M3U Live TV",
+    "Plex / Jellyfin",
+    "3D Blu-ray / ISO",
+    "SMB / NAS",
+    "27 غرفة"
+  ],
+  "specs": {
+    "minOS": "Meta Quest 3 / 3S"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/grand-cinema-pro-video-player/1412576711943577/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 285
+},
+{
+  "id": "heresphere",
+  "name": "HereSphere VR Video Player",
+  "developer": "مطوّر مستقل",
+  "tagline": "مشغّل VR متقدم",
+  "description": "مشغّل VR متقدم لـ Meta Quest وPCVR، مع SMB وDLNA وترجمات SRT/SSA/ASS وتحكم في الإسقاط المجسم.",
+  "icon": "assets/icons/q-heresphere.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "general",
+  "priceType": "paid",
+  "priceLabel": "مدفوع $29.99",
+  "ratings": [],
+  "features": [
+    "Meta Quest / PCVR",
+    "SMB / DLNA",
+    "ترجمات SRT / SSA / ASS",
+    "إسقاط مجسم",
+    "نوافذ متعددة"
+  ],
+  "specs": {
+    "minOS": "Meta Quest / PCVR"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/heresphere-vr-video-player/6308914842477595/"
+  },
+  "note": "يتوفر عرض تجريبي. لا يوفّر التطبيق محتوى.",
+  "rank": 286
+},
+{
+  "id": "pigasus",
+  "name": "Pigasus VR Media Player",
+  "developer": "مطوّر مستقل",
+  "tagline": "مشغّل VR خفيف",
+  "description": "مشغّل VR لـ Meta Quest يدعم UPnP/DLNA وSMB والملفات المحلية وتشغيل 2D/3D/VR.",
+  "icon": "assets/icons/q-pigasus.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "general",
+  "priceType": "paid",
+  "priceLabel": "مدفوع $6.99",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "UPnP / DLNA",
+    "SMB",
+    "ملفات محلية",
+    "2D / 3D / VR"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/pigasus-vr-media-player/2436667223120459/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 287
+},
+{
+  "id": "deovr",
+  "name": "DeoVR",
+  "developer": "مطوّر مستقل",
+  "tagline": "بث VR180 وVR360",
+  "description": "مشغّل VR لـ Meta Quest وPCVR، يدعم بث VR180/360 بدقة 4K/8K والملفات المحلية وDeoVR Drive والدردشة الصوتية.",
+  "icon": "assets/icons/q-deovr.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "general",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "Meta Quest / PCVR",
+    "VR180 / VR360",
+    "4K / 8K",
+    "ملفات محلية",
+    "DeoVR Drive",
+    "دردشة صوتية"
+  ],
+  "specs": {
+    "minOS": "Meta Quest / PCVR"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/deovr-vr-video-player/25289867110644741/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 288
+},
+{
+  "id": "lumenoir",
+  "name": "Lumenoir",
+  "developer": "مطوّر مستقل",
+  "tagline": "سينما ومكتبة وسائط VR",
+  "description": "سينما ومشغّل وسائط لـ Meta Quest، يدعم Plex وJellyfin وEmby وSilo وNAS و4K HDR و3D وWatch Together.",
+  "icon": "assets/icons/q-lumenoir.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "library",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + Premium",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "Plex / Jellyfin / Emby",
+    "Silo",
+    "NAS / USB",
+    "4K HDR",
+    "Watch Together"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/lumenoir-video-player-cinema-desktop/1552281053325883/"
+  },
+  "note": "يتطلب سيرفر وسائط خاصًا بك.",
+  "rank": 289
+},
+{
+  "id": "depthray",
+  "name": "Depthray 3D Video Player",
+  "developer": "مطوّر مستقل",
+  "tagline": "تحويل 2D إلى 3D على النظارة",
+  "description": "مشغّل VR لـ Meta Quest يحوّل الفيديو ثنائي الأبعاد إلى 3D على النظارة، مع Plex وEmby وJellyfin وSMB وDLNA.",
+  "icon": "assets/icons/q-depthray.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "library",
+  "priceType": "freemium",
+  "priceLabel": "تجربة مجانية + شراء",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "تحويل 2D إلى 3D",
+    "Plex / Emby / Jellyfin",
+    "SMB / DLNA",
+    "YouTube",
+    "بيئات متعددة"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/depthray-3d-video-player/1343679048826072/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 290
+},
+{
+  "id": "koko-vr-theater",
+  "name": "koko VR Theater",
+  "developer": "مطوّر مستقل",
+  "tagline": "سينما VR مع تحويل 3D",
+  "description": "مشغّل سينما VR لـ Meta Quest، يتصل بـ Plex وJellyfin والسيرفرات المحلية، مع تحويل 2D إلى 3D عبر تطبيق مساعد.",
+  "icon": "assets/icons/q-koko-vr-theater.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "library",
+  "priceType": "freemium",
+  "priceLabel": "تجربة مجانية + شراء",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "Plex / Jellyfin",
+    "سيرفر محلي",
+    "تحويل 2D إلى 3D",
+    "رفع الدقة"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/koko-vr-theater/1124509337421248/"
+  },
+  "note": "يتطلب تطبيقًا مساعدًا للسيرفر. لا يوفّر التطبيق محتوى.",
+  "rank": 291
+},
+{
+  "id": "finally-vr",
+  "name": "Finally VR Video Player",
+  "developer": "مطوّر مستقل",
+  "tagline": "فيديوهات VR محلية وشبكية",
+  "description": "مشغّل VR لـ Meta Quest يدعم SMB والملفات المحلية وBlu-ray ISO وفك ترميز 8K وتشغيل VR180/360/SBS/TB.",
+  "icon": "assets/icons/q-finally-vr.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "general",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "SMB",
+    "ملفات محلية",
+    "Blu-ray ISO",
+    "8K",
+    "VR180 / VR360"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/finally-vr-video-player/1150511758154268/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 292
+},
+{
+  "id": "loll-player",
+  "name": "Loll Player",
+  "developer": "مطوّر مستقل",
+  "tagline": "وسائط مختلطة الواقع",
+  "description": "مشغّل وسائط مختلط الواقع لـ Meta Quest، للأفلام والفيديوهات العائلية والصور وملفات 180/360 مع إعادة توسيط بالعين.",
+  "icon": "assets/icons/q-loll-player.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "general",
+  "priceType": "paid",
+  "priceLabel": "مدفوع $8.99",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "أفلام وفيديوهات",
+    "صور",
+    "180° / 360°",
+    "Mixed Reality"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/loll-player/1348561691676020/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 293
+},
+{
+  "id": "bigscreen-beta",
+  "name": "Bigscreen Beta",
+  "developer": "مطوّر مستقل",
+  "tagline": "سينما اجتماعية VR",
+  "description": "سينما اجتماعية VR لـ Meta Quest وPCVR، مع Plex وDLNA وملفات محلية وبث سطح المكتب وقنوات TV وغرف حتى 30 مستخدمًا.",
+  "icon": "assets/icons/q-bigscreen-beta.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "general",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "Meta Quest / PCVR",
+    "Plex / DLNA",
+    "ملفات محلية",
+    "بث سطح المكتب",
+    "قنوات TV",
+    "غرف اجتماعية"
+  ],
+  "specs": {
+    "minOS": "Meta Quest / PCVR"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/bigscreen-beta/2497738113633933/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 294
+},
+{
+  "id": "movie-deck-plex",
+  "name": "Movie Deck for Plex",
+  "developer": "مطوّر مستقل",
+  "tagline": "عميل Plex لـ Meta Quest",
+  "description": "عميل Plex لـ Meta Quest مع DLNA وSMB وملفات محلية وواجهة 2D/3D وشاشة منحنية وسينما افتراضية.",
+  "icon": "assets/icons/q-movie-deck-plex.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "library",
+  "priceType": "paid",
+  "priceLabel": "مدفوع",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "Plex",
+    "DLNA / SMB",
+    "ملفات محلية",
+    "واجهة 2D / 3D",
+    "سينما افتراضية"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/movie-deck-for-plex/6664246617031653/"
+  },
+  "note": "يتطلب سيرفر Plex خاصًا بك.",
+  "rank": 295
+},
+{
+  "id": "fluid-browser",
+  "name": "Fluid Browser + Video Player",
+  "developer": "مطوّر مستقل",
+  "tagline": "متصفح مكاني ومشغّل فيديو",
+  "description": "متصفح مكاني ومشغّل فيديو لـ Meta Quest، مع نوافذ متعددة ودعم السينما والتلفاز والبث الخاص.",
+  "icon": "assets/icons/q-fluid-browser.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "general",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "Meta Quest",
+    "نوافذ متعددة",
+    "مشغّل فيديو",
+    "متصفح",
+    "بث خاص"
+  ],
+  "specs": {
+    "minOS": "Meta Quest"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/fluid-browser-video-player/6946182742093178/"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 296
+},
+{
+  "id": "hotaru",
+  "name": "Hotaru",
+  "developer": "Anthonyy232",
+  "tagline": "عميل Jellyfin لـ Quest",
+  "description": "عميل Jellyfin مفتوح المصدر لـ Meta Quest 3/3S، مع سينما غامرة وفك ترميز عتادي وترجمات ASS/SRT و3D/VR.",
+  "icon": "assets/icons/q-hotaru.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "library",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "Meta Quest 3 / 3S",
+    "Jellyfin",
+    "سينما غامرة",
+    "فك ترميز عتادي",
+    "ترجمات ASS / SRT",
+    "3D / VR"
+  ],
+  "specs": {
+    "minOS": "Meta Quest 3 / 3S"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/hotaru/1500675923122825/",
+    "github": "https://github.com/Anthonyy232/Hotaru"
+  },
+  "note": "مشروع مفتوح المصدر. يتطلب سيرفر Jellyfin خاصًا بك.",
+  "rank": 297
+},
+{
+  "id": "jellyvr",
+  "name": "JellyVR",
+  "developer": "VersaYT",
+  "tagline": "سينما Jellyfin مفتوحة المصدر",
+  "description": "عميل Jellyfin مفتوح المصدر لـ Meta Quest وSteamVR، مبني بـ Godot وmpv لتشغيل الأفلام في مسرح VR.",
+  "icon": "assets/icons/g-jellyvr.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest"
+  ],
+  "category": "library",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "Meta Quest / SteamVR",
+    "Jellyfin",
+    "Godot",
+    "mpv",
+    "مسرح VR"
+  ],
+  "specs": {
+    "minOS": "Meta Quest / SteamVR"
+  },
+  "links": {
+    "github": "https://github.com/VersaYT/JellyVR"
+  },
+  "note": "مشروع مفتوح المصدر. يتطلب سيرفر Jellyfin خاصًا بك.",
+  "rank": 298
+},
+{
+  "id": "avrp",
+  "name": "aframe-vr-player",
+  "developer": "mysterion",
+  "tagline": "مشغّل WebXR مفتوح المصدر",
+  "description": "مشغّل WebXR مفتوح المصدر لـ Meta Quest وVision Pro، لبث فيديوهات VR المحلية من الكمبيوتر عبر متصفح النظارة.",
+  "icon": "assets/icons/g-avrp.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest",
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "WebXR",
+    "Meta Quest / Vision Pro",
+    "بث محلي",
+    "VR Video"
+  ],
+  "specs": {
+    "minOS": "Meta Quest / visionOS"
+  },
+  "links": {
+    "github": "https://github.com/mysterion/aframe-vr-player"
+  },
+  "note": "مشروع مفتوح المصدر. يعمل عبر متصفح WebXR.",
+  "rank": 299
+},
+{
+  "id": "4xvr",
+  "name": "4XVR Video Player",
+  "developer": "Beijing Yileyuan Technology",
+  "tagline": "مشغّل VR متعدد المنصات",
+  "description": "مشغّل VR لـ Meta Quest وVision Pro يشغّل 3D Blu-ray وDVD وPlex وEmby وJellyfin وSMB، مع Dolby Vision وتحويل فوري من 2D إلى 3D.",
+  "icon": "assets/icons/v-4xvr.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest",
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "Meta Quest / Vision Pro",
+    "3D Blu-ray / DVD ISO",
+    "Plex / Emby / Jellyfin",
+    "SMB / WebDAV / DLNA",
+    "Dolby Vision",
+    "تحويل 2D إلى 3D"
+  ],
+  "specs": {
+    "minOS": "Meta Quest / visionOS 26.0+"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/4xvr-video-player/5936567899722707/",
+    "appstore": "https://apps.apple.com/us/app/4xvr-video-player/id6737879659"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 300
+},
+{
+  "id": "skybox",
+  "name": "SKYBOX Media Player",
+  "developer": "SOURCE NEXT GENERATION TECHNOLOGY",
+  "tagline": "مشغّل VR متعدد المنصات",
+  "description": "مشغّل VR لـ Meta Quest وVision Pro وPCVR، يدعم SMB وDLNA وصيغ AV1/MKV و2D/3D وVR180/360 وHDR.",
+  "icon": "assets/icons/v-skybox.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest",
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "paid",
+  "priceLabel": "مدفوع",
+  "ratings": [],
+  "features": [
+    "Meta Quest / Vision Pro / PCVR",
+    "SMB / DLNA / WebDAV",
+    "AV1 / MKV / MP4",
+    "2D / 3D / VR180 / 360",
+    "HDR / Dolby Vision",
+    "بث شاشة PC"
+  ],
+  "specs": {
+    "minOS": "Meta Quest / visionOS 1.0+"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/skybox-vr-video-player/2063931653705427/",
+    "appstore": "https://apps.apple.com/us/app/skybox-media-player/id6499200560"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 301
+},
+{
+  "id": "moon-vr",
+  "name": "Moon Player",
+  "developer": "MOON XR",
+  "tagline": "مشغّل VR وتجربة سينما",
+  "description": "مشغّل VR لـ Meta Quest وVision Pro، يجمع SMB وDLNA وWebDAV مع تشغيل 2D/3D وVR180/360 حتى 12K وتحويل AI.",
+  "icon": "assets/icons/v-moon-vr.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "metaquest",
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "Meta Quest / Vision Pro",
+    "SMB / DLNA / WebDAV",
+    "MoonLink",
+    "2D / 3D / VR180 / 360",
+    "حتى 12K",
+    "تحويل AI إلى 3D"
+  ],
+  "specs": {
+    "minOS": "Meta Quest / visionOS 26.0+"
+  },
+  "links": {
+    "metaquest": "https://www.meta.com/experiences/moon-vr-video-player/4304774742883035/",
+    "appstore": "https://apps.apple.com/us/app/moon-player-ai-enhanced-3d/id6475702609"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدام مصادرك القانونية.",
+  "rank": 302
+},
+{
+  "id": "pixelstream",
+  "name": "PixelStream Player & IPTV",
+  "developer": "Ian Magallan Bosch",
+  "tagline": "IPTV ووسائط على Vision Pro",
+  "description": "مشغّل IPTV ووسائط لـ visionOS، يدعم M3U وXtream وEPG والملفات المحلية MKV/MP4 ونوافذ متعددة.",
+  "icon": "assets/icons/v-pixelstream.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "iptv",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "M3U / Xtream",
+    "EPG",
+    "ملفات MKV / MP4",
+    "نوافذ متعددة"
+  ],
+  "specs": {
+    "version": "1.22.0",
+    "size": "122 MB",
+    "minOS": "visionOS 1.1+",
+    "age": "4+",
+    "updated": "28 أكتوبر 2025"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/gb/app/pixelstream-player-iptv/id6478835604"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 303
+},
+{
+  "id": "cineultra",
+  "name": "CineUltra: Immersive Cinema",
+  "developer": "Zijie Zhang",
+  "tagline": "سينما غامرة لـ Vision Pro",
+  "description": "سينما غامرة لـ visionOS، تجمع Plex وEmby وSMB وWebDAV والسحابة، مع 3D Blu-ray وDolby Vision وتحويل AI إلى 3D.",
+  "icon": "assets/icons/v-cineultra.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "library",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "Plex / Emby",
+    "SMB / WebDAV",
+    "3D Blu-ray",
+    "Dolby Vision / HDR10",
+    "تحويل AI إلى 3D"
+  ],
+  "specs": {
+    "version": "1.6.12",
+    "size": "404 MB",
+    "minOS": "visionOS 2.0+",
+    "age": "4+",
+    "updated": "30 نوفمبر 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/us/app/cineultra-immersive-cinema/id6478853637"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 304
+},
+{
+  "id": "screenlit",
+  "name": "Screenlit",
+  "developer": "Jason Norris",
+  "tagline": "مشغّل وسائط لـ Vision Pro",
+  "description": "مشغّل وسائط لـ visionOS يدعم Plex وJellyfin وEmby والملفات المحلية و3D وVR180/360 وتحويل AI إلى 3D.",
+  "icon": "assets/icons/v-screenlit.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "library",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "Plex / Jellyfin / Emby",
+    "ملفات محلية",
+    "2D / 3D",
+    "VR180 / 360",
+    "تحويل AI إلى 3D"
+  ],
+  "specs": {
+    "version": "2.1.6",
+    "size": "330 MB",
+    "minOS": "visionOS 2.0+",
+    "age": "4+",
+    "updated": "13 سبتمبر 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/us/app/screenlit/id6499478407"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 305
+},
+{
+  "id": "reality-player",
+  "name": "Reality Player",
+  "developer": "Kenneth Kao",
+  "tagline": "مشغّل وسائط مكاني",
+  "description": "مشغّل وسائط لـ visionOS، يدعم SMB وDLNA وiCloud والبث HLS والملفات المحلية و2D/3D/VR180/360/Spatial حتى 8K.",
+  "icon": "assets/icons/v-reality-player.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "paid",
+  "priceLabel": "مدفوع $8.99",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "SMB / DLNA",
+    "iCloud / HLS",
+    "2D / 3D / VR",
+    "Spatial",
+    "حتى 8K"
+  ],
+  "specs": {
+    "version": "2.8",
+    "size": "11 MB",
+    "minOS": "visionOS 1.1+",
+    "age": "4+",
+    "updated": "22 أكتوبر 2025"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/us/app/reality-player/id6449855042"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 306
+},
+{
+  "id": "vision-player",
+  "name": "Vision Player: play any stream",
+  "developer": "Nguyen Quang Chien",
+  "tagline": "بث أي مصدر على Vision Pro",
+  "description": "مشغّل بث لـ visionOS، يدعم NAS/SMB وRTMP وRTSP وHLS وDASH وصيغ MKV/MP4/AVI/TS وفك ترميز H.264/HEVC.",
+  "icon": "assets/icons/v-vision-player.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "NAS / SMB",
+    "RTMP / RTSP / HLS / DASH",
+    "MKV / MP4 / AVI / TS",
+    "H.264 / HEVC",
+    "HDR"
+  ],
+  "specs": {
+    "version": "1.0.5",
+    "size": "27 MB",
+    "minOS": "visionOS 1.0+",
+    "age": "17+",
+    "updated": "24 مايو 2024"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/us/app/vision-player-play-any-stream/id6478643221"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 307
+},
+{
+  "id": "vision-player-pro",
+  "name": "Vision Player Pro",
+  "developer": "Ahmed DALHI",
+  "tagline": "مشغّل 3D و8K",
+  "description": "مشغّل مزدوج المحرك لـ visionOS، يدعم MKV وMP4 وHLS وAV1 وVP9 وMPEG-2 و3D وVR و8K.",
+  "icon": "assets/icons/v-vision-player-pro.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "MKV / MP4 / HLS",
+    "AV1 / VP9 / MPEG-2",
+    "3D / VR",
+    "8K"
+  ],
+  "specs": {
+    "version": "26.1.17",
+    "size": "356 MB",
+    "minOS": "visionOS 26.0+",
+    "age": "4+",
+    "updated": "24 نوفمبر 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/ae/app/vision-player-pro-3d-vr-8k/id6788151396?l=ar"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 308
+},
+{
+  "id": "holo-3d-player",
+  "name": "Holo 3D Player",
+  "developer": "Gary Wu",
+  "tagline": "مشغّل 3D وVR",
+  "description": "مشغّل فيديو لـ visionOS، يدعم 2D و3D SBS/OU وVR180/360 والإسقاط متساوي المستطيلات والملفات المحلية والمتصفح.",
+  "icon": "assets/icons/v-holo-3d-player.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "2D / 3D SBS / OU",
+    "VR180 / VR360",
+    "Fisheye",
+    "ملفات محلية",
+    "متصفح"
+  ],
+  "specs": {
+    "version": "1.0",
+    "size": "9 MB",
+    "minOS": "visionOS 26.0+",
+    "age": "17+",
+    "updated": "12 يناير 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/us/app/holo-3d-player/id6755970315"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 309
+},
+{
+  "id": "openimmersive",
+  "name": "OpenImmersive",
+  "developer": "Acute Immersive LLC",
+  "tagline": "مشغّل وسائط مفتوح المصدر",
+  "description": "مشغّل وسائط مفتوح المصدر لـ visionOS، يدعم MV-HEVC وAIVU وSBS/OU و180/360/Spatial وHLS والملفات المحلية.",
+  "icon": "assets/icons/v-openimmersive.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "MV-HEVC / AIVU",
+    "SBS / OU",
+    "180 / 360 / Spatial",
+    "HLS",
+    "ملفات محلية"
+  ],
+  "specs": {
+    "version": "1.6.3",
+    "size": "7 MB",
+    "minOS": "visionOS 26.0+",
+    "age": "4+",
+    "updated": "5 أكتوبر 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/us/app/openimmersive/id6737087083",
+    "github": "https://github.com/acuteimmersive/openimmersive"
+  },
+  "note": "مشروع مفتوح المصدر.",
+  "rank": 310
+},
+{
+  "id": "suite-browser",
+  "name": "Suite Browser",
+  "developer": "Steven Kleinveld",
+  "tagline": "Jellyfin وبث على Vision Pro",
+  "description": "عميل Jellyfin ومتصفح بث لـ visionOS، يجمع Netflix وPrime Video مع تحويل AI إلى 3D واختيار مقاعد السينما.",
+  "icon": "assets/icons/v-suite-browser.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "library",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "Jellyfin",
+    "Netflix / Prime Video",
+    "تحويل AI إلى 3D",
+    "مقاعد سينما"
+  ],
+  "specs": {
+    "version": "11.0",
+    "size": "520 MB",
+    "minOS": "visionOS 26.0+",
+    "age": "17+",
+    "updated": "3 ديسمبر 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/us/app/suite-browser/id6759840843"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 311
+},
+{
+  "id": "theater-cinema",
+  "name": "Theater: Cinema & Events",
+  "developer": "Sandwich Vision",
+  "tagline": "سينما وأحداث غامرة",
+  "description": "سينما وأحداث لـ visionOS، مع بيئات سينما غامرة وYouTube وفيديو Apple الغامر وSharePlay والبث المباشر.",
+  "icon": "assets/icons/v-theater-cinema.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "بيئات سينما",
+    "YouTube",
+    "Apple Immersive Video",
+    "SharePlay",
+    "بث مباشر"
+  ],
+  "specs": {
+    "version": "4.4.3",
+    "size": "1.1 GB",
+    "minOS": "visionOS 2.0+",
+    "age": "17+",
+    "updated": "24 نوفمبر 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/gb/app/theater-cinema-events/id6502666560"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 312
+},
+{
+  "id": "supercut",
+  "name": "Supercut – Streaming Hub",
+  "developer": "Christian Privitelli",
+  "tagline": "مركز بث لـ Vision Pro",
+  "description": "مركز بث لـ visionOS مع مشغّل مخصص لـ Netflix وPrime Video وبيئة سينما ودعم Dolby Atmos.",
+  "icon": "assets/icons/v-supercut.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "paid",
+  "priceLabel": "مدفوع",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "Netflix / Prime Video",
+    "بيئة سينما",
+    "Dolby Atmos"
+  ],
+  "specs": {
+    "version": "1.2.10",
+    "size": "9 MB",
+    "minOS": "visionOS 1.0+",
+    "age": "17+",
+    "updated": "6 مايو 2025"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/ae/app/supercut-streaming-hub/id6478435954"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 313
+},
+{
+  "id": "ultra-stream",
+  "name": "Ultra Stream+",
+  "developer": "OwlSight Technology, LLC",
+  "tagline": "سينما خاصة لـ Vision Pro",
+  "description": "مركز سينما خاصة لـ visionOS يدعم Netflix وHBO Max وPrime Video وParamount+ وPeacock وDIRECTV.",
+  "icon": "assets/icons/v-ultra-stream.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "freemium",
+  "priceLabel": "مجاني + مشتريات",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "Netflix / HBO Max",
+    "Prime Video / Paramount+",
+    "Peacock / DIRECTV",
+    "سينما خاصة"
+  ],
+  "specs": {
+    "version": "1.2",
+    "size": "2.0 GB",
+    "minOS": "visionOS 26.0+",
+    "age": "17+",
+    "updated": "13 نوفمبر 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/sg/app/ultra-stream/id6767636097"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 314
+},
+{
+  "id": "television-future-tv",
+  "name": "Television: The Future of TV",
+  "developer": "Sandwich Vision",
+  "tagline": "تلفاز ثلاثي الأبعاد",
+  "description": "تجربة تلفاز لـ visionOS تعرض أجهزة TV ثلاثية الأبعاد داخل غرفتك لبث الفيديو والخدمات.",
+  "icon": "assets/icons/v-television-future-tv.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "paid",
+  "priceLabel": "مدفوع",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "أجهزة TV ثلاثية الأبعاد",
+    "بث فيديو",
+    "وضع مكاني"
+  ],
+  "specs": {
+    "version": "1.9.1",
+    "size": "452 MB",
+    "minOS": "visionOS 2.0+",
+    "age": "17+",
+    "updated": "16 نوفمبر 2025"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/ae/app/television-the-future-of-tv/id6475739340"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 315
+},
+{
+  "id": "pikap",
+  "name": "pikap: Vinyl Record Player",
+  "developer": "BERK MERVAN ERENCI",
+  "tagline": "فينيل مكاني مع Apple Music",
+  "description": "مشغّل أسطوانات فينيل مكاني لـ visionOS، متكامل مع مكتبة Apple Music لتجربة استماع غامرة.",
+  "icon": "assets/icons/v-pikap.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "paid",
+  "priceLabel": "مدفوع $8.99",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "أسطوانة فينيل مكانية",
+    "Apple Music",
+    "تجربة استماع"
+  ],
+  "specs": {
+    "version": "1.1",
+    "size": "581 MB",
+    "minOS": "visionOS 26.2+",
+    "age": "4+",
+    "updated": "10 نوفمبر 2026"
+  },
+  "links": {
+    "appstore": "https://apps.apple.com/us/app/pikap-vinyl-record-player/id6792810459"
+  },
+  "note": "لا يوفّر التطبيق محتوى؛ استخدم مصادرك القانونية.",
+  "rank": 316
+},
+{
+  "id": "visionstream",
+  "name": "VisionStream",
+  "developer": "hsingh134",
+  "tagline": "بث VR مفتوح المصدر",
+  "description": "مشغّل بث مفتوح المصدر لـ visionOS، يدعم VR180/VR360 والفيديو المسطح وMP4 وHLS والتنزيل دون اتصال.",
+  "icon": "assets/icons/g-visionstream.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "VR180 / VR360",
+    "MP4 / HLS",
+    "تنزيل دون اتصال",
+    "مفتوح المصدر"
+  ],
+  "specs": {
+    "minOS": "visionOS"
+  },
+  "links": {
+    "github": "https://github.com/hsingh134/VisionStream"
+  },
+  "note": "مشروع مفتوح المصدر.",
+  "rank": 317
+},
+{
+  "id": "nutshellplayer",
+  "name": "NutshellPlayer",
+  "developer": "halftan",
+  "tagline": "مشغّل VR180 مفتوح المصدر",
+  "description": "مشغّل VR180 مفتوح المصدر لـ visionOS، مبني بـ Swift وMetal لتشغيل فيديو H.264/HEVC والصور.",
+  "icon": "assets/icons/g-nutshellplayer.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "VR180",
+    "H.264 / HEVC",
+    "Swift / Metal",
+    "مفتوح المصدر"
+  ],
+  "specs": {
+    "minOS": "visionOS"
+  },
+  "links": {
+    "github": "https://github.com/halftan/NutshellPlayer"
+  },
+  "note": "مشروع مفتوح المصدر.",
+  "rank": 318
+},
+{
+  "id": "spatialplayer",
+  "name": "SpatialPlayer",
+  "developer": "Mike Swanson",
+  "tagline": "فيديو مكاني مفتوح المصدر",
+  "description": "مشغّل فيديو مكاني مفتوح المصدر لـ visionOS، يدعم MV-HEVC والفيديو الغامر حتى 12K 360° وملفات iCloud.",
+  "icon": "assets/icons/g-spatialplayer.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "general",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "MV-HEVC",
+    "فيديو غامر",
+    "حتى 12K 360°",
+    "iCloud",
+    "مفتوح المصدر"
+  ],
+  "specs": {
+    "minOS": "visionOS"
+  },
+  "links": {
+    "github": "https://github.com/mikeswanson/SpatialPlayer"
+  },
+  "note": "مشروع مفتوح المصدر.",
+  "rank": 319
+},
+{
+  "id": "eyezo-visionos",
+  "name": "EyeZo-visionOS",
+  "developer": "anders94",
+  "tagline": "عميل بث مفتوح المصدر",
+  "description": "عميل بث فيديو مفتوح المصدر لـ visionOS يتصل بخوادم EyeZo البعيدة لعرض الفيديو.",
+  "icon": "assets/icons/g-eyezo-visionos.jpg",
+  "accent": "#1D1C22",
+  "platforms": [
+    "visionos"
+  ],
+  "category": "library",
+  "priceType": "free",
+  "priceLabel": "مجاني",
+  "ratings": [],
+  "features": [
+    "visionOS",
+    "بث فيديو",
+    "خوادم EyeZo",
+    "مفتوح المصدر"
+  ],
+  "specs": {
+    "minOS": "visionOS"
+  },
+  "links": {
+    "github": "https://github.com/anders94/eyezo-visionos"
+  },
+  "note": "مشروع مفتوح المصدر.",
+  "rank": 320
+}
 ]
 );
 

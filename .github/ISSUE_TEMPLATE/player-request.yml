@@ -49,6 +49,8 @@ body:
         - Android
         - Android TV
         - Apple TV
+        - Meta Quest
+        - visionOS
         - Mac
         - Windows
         - Linux

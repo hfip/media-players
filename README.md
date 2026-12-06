@@ -19,8 +19,8 @@
 </p>
 
 <p align="center">
-  <img alt="عدد المشغلات" src="https://img.shields.io/badge/Apps-280%2B-1D1C22?style=flat-square">
-  <img alt="عدد المنصات" src="https://img.shields.io/badge/Platforms-9-8E8BD6?style=flat-square">
+  <img alt="عدد المشغلات" src="https://img.shields.io/badge/Apps-319-1D1C22?style=flat-square">
+  <img alt="عدد المنصات" src="https://img.shields.io/badge/Platforms-11-8E8BD6?style=flat-square">
   <img alt="اللغة" src="https://img.shields.io/badge/Language-Arabic-7B78C4?style=flat-square">
   <img alt="روابط رسمية" src="https://img.shields.io/badge/Links-100%25-2A2932?style=flat-square">
 </p>
@@ -31,7 +31,7 @@
 
 **مشغلات** موقع عربي ثابت يجمع مشغلات الوسائط في مكان واحد، ويساعد المستخدم على المقارنة بينها قبل التحميل. لا يستضيف الموقع أي محتوى أو قوائم بث، بل يعرض معلومات تعريفية وروابط رسمية للمتاجر والمواقع الرسمية.
 
-يعرض الموقع حاليًا **280 مشغلًا** موزعة على **9 منصات**، مع بيانات المواصفات والمميزات والتقييمات المتاحة، وواجهة عربية تدعم الوضع الفاتح والداكن.
+يعرض الموقع حاليًا **319 مشغلًا** موزعة على **11 منصة**، مع بيانات المواصفات والمميزات والتقييمات المتاحة، وواجهة عربية تدعم الوضع الفاتح والداكن.
 
 ## الموقع
 
@@ -42,7 +42,7 @@ https://hfip.github.io/media-players/
 
 | الميزة | التفاصيل |
 | --- | --- |
-| دليل شامل | 280 مشغلًا على 9 منصات |
+| دليل شامل | 319 مشغلًا على 11 منصة |
 | تصفح سريع | عرض 50 مشغلًا في الصفحة مع زر «عرض المزيد» |
 | فلاتر متقدمة | المنصة، النوع، السعر، ومصدر التحميل |
 | بحث فوري | البحث في الأسماء والوصف والمميزات |
@@ -53,7 +53,7 @@ https://hfip.github.io/media-players/
 
 ## المنصات المدعومة
 
-`iPhone` · `iPad` · `Android` · `Android TV` · `Apple TV` · `Mac` · `Windows` · `Linux` · `Tizen OS`
+`iPhone` · `iPad` · `Android` · `Android TV` · `Apple TV` · `Meta Quest` · `visionOS` · `Mac` · `Windows` · `Linux` · `Tizen OS`
 
 ## معاينة
 

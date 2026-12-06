@@ -829,6 +829,8 @@ html[data-theme="dark"] .chip.is-active .chip-count {
 .pbadge.apple,
 .pbadge.android,
 .pbadge.tv,
+.pbadge.quest,
+.pbadge.vision,
 .pbadge.mac,
 .pbadge.windows,
 .pbadge.linux,
@@ -896,6 +898,7 @@ html[data-theme="dark"] .chip.is-active .chip-count {
 .store-btn.appstore { background: var(--strong); border-color: var(--strong); color: var(--on-strong); }
 .store-btn.appstore:hover { background: var(--strong-hover); }
 .store-btn.googleplay,
+.store-btn.metaquest,
 .store-btn.testflight,
 .store-btn.website,
 .store-btn.github { background: var(--surface-2); border-color: var(--line); color: var(--text-2); }
@@ -1162,7 +1165,7 @@ html[data-theme="dark"] .chip.is-active .chip-count {
 
 .detail-platforms {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 6px;
   margin-top: 20px;
 }
@@ -1268,6 +1271,7 @@ html[data-theme="dark"] .platform-tile.is-supported {
 .store-big b { display: block; font-size: 12px; font-weight: 700; line-height: 1.25; }
 .store-big.appstore { background: var(--strong); color: var(--on-strong); box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .5); }
 .store-big.googleplay,
+.store-big.metaquest,
 .store-big.testflight,
 .store-big.website,
 .store-big.github { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
@@ -1396,7 +1400,7 @@ html[data-theme="dark"] .modal-panel {
   .hero-stat { padding-inline: 18px; }
   .detail { padding: 4px 20px 22px; }
   .modal-panel { width: calc(100% - 20px); margin: 3vh auto; max-height: 94vh; border-radius: 22px; }
-  .detail-platforms { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .detail-platforms { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .feature-checks { grid-template-columns: 1fr; }
 }
 

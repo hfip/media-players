@@ -1,7 +1,7 @@
 {
   "name": "مشغلات — دليل مشغلات الميديا",
   "short_name": "مشغلات",
-  "description": "دليل عربي لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV.",
+  "description": "دليل عربي لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV وMeta Quest وvisionOS.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",

@@ -11,6 +11,7 @@ const STORE_NAMES = {
   appstore: "App Store",
   googleplay: "Google Play",
   testflight: "TestFlight",
+  metaquest: "Meta Horizon",
   website: "الموقع",
   github: "GitHub"
 };
@@ -18,6 +19,7 @@ const STORE_ICONS = {
   appstore: "i-apple",
   googleplay: "i-googleplay",
   testflight: "i-testflight",
+  metaquest: "i-quest",
   website: "i-external",
   github: "i-github"
 };
@@ -27,6 +29,8 @@ const PLATFORM_ICONS = {
   android: "i-android",
   androidtv: "i-tv",
   appletv: "i-apple",
+  metaquest: "i-quest",
+  visionos: "i-vision",
   mac: "i-mac",
   windows: "i-windows",
   linux: "i-linux",
@@ -38,6 +42,8 @@ const PLATFORM_CLASSES = {
   android: "android",
   androidtv: "tv",
   appletv: "apple",
+  metaquest: "quest",
+  visionos: "vision",
   mac: "apple",
   windows: "windows",
   linux: "linux",
@@ -128,7 +134,8 @@ function playersPhrase(n, kind = "available") {
 function pluralPlatforms(n) {
   if (n === 1) return "منصة واحدة";
   if (n === 2) return "منصتين";
-  return `${n} منصات`;
+  if (n <= 10) return `${n} منصات`;
+  return `${n} منصة`;
 }
 
 function icon(id, cls = "") {
@@ -182,6 +189,12 @@ function searchHaystack(player) {
   }
   if (player.links && (player.links.website || player.links.github)) {
     parts.push("website github موقع مفتوح المصدر");
+  }
+  if (player.platforms.includes("metaquest")) {
+    parts.push("meta quest vr نظارة واقع افتراضي");
+  }
+  if (player.platforms.includes("visionos")) {
+    parts.push("visionos vision pro ابل فيجن");
   }
 
   return normalize(parts.join(" "));
@@ -265,6 +278,7 @@ function cardStores(player) {
   const stores = [];
   if (player.links.appstore) stores.push("appstore");
   if (player.links.googleplay) stores.push("googleplay");
+  if (player.links.metaquest) stores.push("metaquest");
   if (player.links.testflight) stores.push("testflight");
   if (player.links.website) stores.push("website");
   if (player.links.github) stores.push("github");
@@ -499,6 +513,7 @@ function detailHTML(player) {
   const downloads = [
     storeButton(player, "appstore", false),
     storeButton(player, "googleplay", false),
+    storeButton(player, "metaquest", false),
     storeButton(player, "testflight", false),
     storeButton(player, "website", false),
     storeButton(player, "github", false)
@@ -633,6 +648,7 @@ function populateStats() {
     all: count,
     appstore: PLAYERS.filter((player) => player.links && player.links.appstore).length,
     googleplay: PLAYERS.filter((player) => player.links && player.links.googleplay).length,
+    metaquest: PLAYERS.filter((player) => player.links && player.links.metaquest).length,
     testflight: PLAYERS.filter((player) => player.links && player.links.testflight).length,
     github: PLAYERS.filter((player) => player.links && player.links.github).length
   };
