@@ -5177,3 +5177,1612 @@ PLAYERS.push(
     if (!syravo.platforms.includes("androidtv")) syravo.platforms.push("androidtv");
   }
 })();
+
+/* ==========================================================================
+   الدفعة الخامسة — تطبيقات IPTV متعددة المنصات من قائمة awesome-iptv
+   ========================================================================== */
+
+PLAYERS.push(
+...[
+  {
+    "id": "b5-xplayer",
+    "name": "XPlayer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-xplayer.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/TNT-Likely/xplayer"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 148
+  },
+  {
+    "id": "b5-legato",
+    "name": "Legato",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، Linux، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-legato.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "linux",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://legato.tv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 149
+  },
+  {
+    "id": "b5-opus-iptv-player",
+    "name": "Opus IPTV Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-opus-iptv-player.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://opusmediaplayer.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 151
+  },
+  {
+    "id": "b5-moviepex",
+    "name": "Moviepex",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، Linux، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-moviepex.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "linux",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://moviepex.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 152
+  },
+  {
+    "id": "b5-iptv-smarters-pro",
+    "name": "IPTV Smarters Pro",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-iptv-smarters-pro.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://getiptvsmarters.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 153
+  },
+  {
+    "id": "b5-hotplayer",
+    "name": "HotPlayer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-hotplayer.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://hotplayer.app/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 154
+  },
+  {
+    "id": "b5-tvlok",
+    "name": "TVLok",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-tvlok.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://tvlok.com"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 155
+  },
+  {
+    "id": "b5-streamly",
+    "name": "Streamly",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Mac، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-streamly.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "androidtv",
+      "mac",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://streamly-app.github.io/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 156
+  },
+  {
+    "id": "b5-playova",
+    "name": "Playova",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، Linux، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-playova.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "linux",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://playova.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 157
+  },
+  {
+    "id": "b5-extreme-infinitv",
+    "name": "Extreme InfiniTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-extreme-infinitv.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/infinitel8p/Extreme-InfiniTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 158
+  },
+  {
+    "id": "b5-termv",
+    "name": "termv",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-termv.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Roshan-R/termv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 159
+  },
+  {
+    "id": "b5-sbtltv",
+    "name": "sbtlTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-sbtltv.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/thesubtleties/sbtlTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 160
+  },
+  {
+    "id": "b5-cli-tv",
+    "name": "cli-tv",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-cli-tv.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/webwurst9000/cli-tv/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 161
+  },
+  {
+    "id": "b5-wivo",
+    "name": "Wivo",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-wivo.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "mac",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Mac",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/app/apple-store/id6793856280?pt=118364008&ct=awesome-iptv&mt=8"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 162
+  },
+  {
+    "id": "b5-vizi-player",
+    "name": "Vizi Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-vizi-player.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "androidtv",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://viziplayer.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 163
+  },
+  {
+    "id": "b5-vespertv",
+    "name": "VesperTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-vespertv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/NoXqc/VesperTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 164
+  },
+  {
+    "id": "b5-tvhplayer",
+    "name": "TVHplayer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-tvhplayer.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/mfat/tvhplayer"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 165
+  },
+  {
+    "id": "b5-superplayer",
+    "name": "SuperPlayer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-superplayer.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "mac",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Mac",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/app/apple-store/id6786057037"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 166
+  },
+  {
+    "id": "b5-streamlucid",
+    "name": "StreamLucid",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-streamlucid.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "mac",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Mac",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://streamlucid.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 167
+  },
+  {
+    "id": "b5-shallowtv",
+    "name": "ShallowTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-shallowtv.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "mac",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Mac",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://shallowtv.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 168
+  },
+  {
+    "id": "b5-qitv",
+    "name": "QiTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-qitv.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/ozankaraali/QiTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 169
+  },
+  {
+    "id": "b5-qmplay2",
+    "name": "QMPlay2",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-qmplay2.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/zaps166/QMPlay2"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 170
+  },
+  {
+    "id": "b5-progtv",
+    "name": "ProgTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، Windows، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-progtv.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "androidtv",
+      "windows",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://www.progdvb.com/progtva.html"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 171
+  },
+  {
+    "id": "b5-movena-iptv-player",
+    "name": "Movena IPTV Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-movena-iptv-player.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/movena-app/movena"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 172
+  },
+  {
+    "id": "b5-modeltv",
+    "name": "ModelTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-modeltv.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "androidtv",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://modeltv.app/en/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 173
+  },
+  {
+    "id": "b5-megacubo",
+    "name": "Megacubo",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-megacubo.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/EdenwareApps/Megacubo"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 174
+  },
+  {
+    "id": "b5-iptvnator",
+    "name": "IPTVnator",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-iptvnator.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/4gray/iptvnator"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 175
+  },
+  {
+    "id": "b5-iptvx",
+    "name": "IPTVX",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-iptvx.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "androidtv",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://iptvx.app/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 176
+  },
+  {
+    "id": "b5-herakleo",
+    "name": "Herakleo",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-herakleo.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/crstian19/herakleo"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 177
+  },
+  {
+    "id": "b5-fred-tv",
+    "name": "Fred TV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-fred-tv.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Fredolx/open-tv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 178
+  },
+  {
+    "id": "b5-doubo",
+    "name": "Doubo",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-doubo.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "windows",
+      "mac",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://doubo.tv/en/iptv-player/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 179
+  },
+  {
+    "id": "b5-community-iptv-player",
+    "name": "Community IPTV Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-community-iptv-player.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/orel56000/CommunityIPTVPlayer"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 180
+  },
+  {
+    "id": "b5-better-iptv",
+    "name": "Better-IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-better-iptv.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/mewset/better-iptv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 181
+  },
+  {
+    "id": "b5-authoiptv",
+    "name": "AuthoIPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Mac، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-authoiptv.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/glitport/AuthoIPTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 182
+  },
+  {
+    "id": "b5-aina-iptv",
+    "name": "Aina IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-aina-iptv.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "androidtv",
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://ainaiptv.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 183
+  },
+  {
+    "id": "b5-ziptv",
+    "name": "ZipTv",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-ziptv.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "androidtv",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Android TV",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://www.ziptv.app/en/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 184
+  },
+  {
+    "id": "b5-wizju",
+    "name": "Wizju",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-wizju.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "mac",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Mac",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://wizju.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 185
+  },
+  {
+    "id": "b5-velko",
+    "name": "Velko",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-velko.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://velko.tv/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 186
+  },
+  {
+    "id": "b5-tivepg",
+    "name": "TivEPG",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-tivepg.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://tivepg.com"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 187
+  },
+  {
+    "id": "b5-tilfaz",
+    "name": "Tilfaz",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-tilfaz.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://tilfaz.app/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 188
+  },
+  {
+    "id": "b5-tv-set",
+    "name": "TV Set",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-tv-set.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/de/app/tv-set/id1660197316"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 189
+  },
+  {
+    "id": "b5-stream-recorder",
+    "name": "Stream-Recorder",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-stream-recorder.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/sc44/Stream-Recorder"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 190
+  },
+  {
+    "id": "b5-popko-iptv",
+    "name": "Popko IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-popko-iptv.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://popkoiptv.com/en/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 191
+  },
+  {
+    "id": "b5-lindenhaus-player",
+    "name": "Lindenhaus Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-lindenhaus-player.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "windows",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://lindenhaus-apps.github.io/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 192
+  },
+  {
+    "id": "b5-iptv-player-live",
+    "name": "IPTV Player Live",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-iptv-player-live.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://iptv-live.zanapps.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 193
+  },
+  {
+    "id": "b5-iptv-controller-pro",
+    "name": "IPTV Controller Pro",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Linux، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-iptv-controller-pro.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "windows",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Windows",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/tanmay1117/Iptv-on-mpv-"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 194
+  },
+  {
+    "id": "b5-flex-iptv",
+    "name": "Flex IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، Apple TV، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-flex-iptv.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/ae/app/flex-iptv/id1182930255?platform=iphone"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 195
+  },
+  {
+    "id": "b5-another-iptv-player",
+    "name": "Another IPTV Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-another-iptv-player.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "mac",
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "Mac",
+      "iPhone"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://another-iptv-player.com/en/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 196
+  },
+  {
+    "id": "b5-playr",
+    "name": "playr",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، مع قوائم M3U وXtream ودليل برامج وواجهة حديثة.",
+    "icon": "assets/icons/b5-playr.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "متعدد المنصات",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/us/app/playr-iptv-player/id6449495747"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 197
+  }
+]
+);
