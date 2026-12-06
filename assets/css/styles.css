@@ -942,26 +942,6 @@ html[data-theme="dark"] .store-btn.github { background: #161b22; border-color: #
 }
 .footer-meta .icon { width: 13px; height: 13px; color: var(--green); }
 .footer-fine { opacity: .82; }
-.footer-sign { font-size: 11.5px; line-height: 1.7; }
-.footer-sign b { color: var(--text-2); font-weight: 700; }
-.tg-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin-inline-start: 3px;
-  border-radius: 8px;
-  color: var(--muted);
-  text-decoration: none;
-  vertical-align: middle;
-  transition: color .18s ease, background .18s ease;
-}
-.tg-link .icon { width: 13.5px; height: 13.5px; }
-.tg-link:hover, .tg-link:focus-visible {
-  color: var(--green);
-  background: color-mix(in srgb, var(--green) 13%, transparent);
-}
 .footer-sources { flex-wrap: wrap; }
 .footer-sources a { color: var(--brand-ink); text-decoration: none; font-weight: 600; }
 .footer-sources a:hover { text-decoration: underline; }
