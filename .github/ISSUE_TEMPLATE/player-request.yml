@@ -49,6 +49,10 @@ body:
         - Android
         - Android TV
         - Apple TV
+        - Mac
+        - Windows
+        - Linux
+        - Tizen OS
     validations:
       required: true
   - type: dropdown
@@ -87,4 +91,6 @@ body:
       label: تأكيد
       options:
         - label: أؤكد أن الروابط المرفقة رسمية وأن المشغل قانوني.
+          required: true
+        - label: أؤكد أن أي صورة أو أيقونة مرفقة مملوكة للمشغل أو لدي إذن باستخدامها.
           required: true

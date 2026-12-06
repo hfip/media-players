@@ -1,0 +1,71 @@
+name: الإبلاغ عن حقوق صورة أو شعار
+description: أبلغ عن صورة أو شعار أو أيقونة تملك حقوقها
+title: "[حقوق صورة]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكرًا لتواصلك. نرجو تقديم معلومات واضحة تساعدنا على مراجعة الطلب بسرعة.
+        يمكنك أيضًا التواصل مباشرة عبر تيليجرام: [@Abdulluh_X](https://t.me/Abdulluh_X)
+
+  - type: input
+    id: app-name
+    attributes:
+      label: اسم التطبيق أو الصفحة
+      placeholder: "مثال: Infuse"
+    validations:
+      required: true
+
+  - type: input
+    id: image-url
+    attributes:
+      label: رابط الصورة أو الشعار في الموقع
+      placeholder: https://hfip.github.io/media-players/assets/icons/...
+    validations:
+      required: true
+
+  - type: textarea
+    id: ownership-proof
+    attributes:
+      label: إثبات الملكية
+      description: أضف رابطًا رسميًا أو مستندًا يوضح ملكيتك للعمل.
+      placeholder: رابط الموقع الرسمي، صفحة العلامة التجارية، أو أي مستند مناسب.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: requested-action
+    attributes:
+      label: الإجراء المطلوب
+      options:
+        - إزالة الصورة أو الشعار
+        - استبدال الصورة أو الشعار
+        - تصحيح بيانات أو رابط
+        - أخرى
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: تفاصيل إضافية
+      placeholder: أي معلومات تساعدنا على فهم الطلب.
+
+  - type: input
+    id: contact
+    attributes:
+      label: وسيلة التواصل
+      description: بريد إلكتروني أو حساب تيليجرام للرد عليك.
+      placeholder: example@email.com أو @username
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: تأكيد
+      options:
+        - label: أؤكد أن المعلومات المقدمة صحيحة، وأنني مالك الحقوق أو مفوّض بالتصرف نيابة عن المالك.
+          required: true
+        - label: أوافق على أن يُعرض هذا البلاغ بشكل عام في صفحة المشكلات.
+          required: true
