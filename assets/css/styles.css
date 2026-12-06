@@ -839,7 +839,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .store-btn:hover { transform: translateY(-1px); border-color: var(--line-strong); background: var(--surface); }
 .store-btn.appstore { background: var(--strong); border-color: var(--strong); color: var(--on-strong); }
 .store-btn.appstore:hover { background: var(--strong-hover); }
-.store-btn.play,
+.store-btn.googleplay,
 .store-btn.testflight,
 .store-btn.website,
 .store-btn.github { background: var(--surface-2); border-color: var(--line); color: var(--text-2); }
@@ -1207,7 +1207,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .store-big .icon { width: 22px; height: 22px; flex: none; }
 .store-big b { display: block; font-size: 12px; font-weight: 700; line-height: 1.25; }
 .store-big.appstore { background: var(--strong); color: var(--on-strong); box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .5); }
-.store-big.play,
+.store-big.googleplay,
 .store-big.testflight,
 .store-big.website,
 .store-big.github { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
