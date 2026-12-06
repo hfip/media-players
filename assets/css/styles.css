@@ -841,6 +841,47 @@ html[data-theme="dark"] .store-btn.play { background: #0c2417; border-color: #1b
 html[data-theme="dark"] .store-btn.testflight { background: #0b1b36; border-color: #1e3a5f; color: #93c5fd; }
 html[data-theme="dark"] .store-btn.github { background: #161b22; border-color: #30363d; color: #e6edf3; }
 
+/* ===== عرض المزيد ===== */
+.load-more-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 30px 0 6px;
+}
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 220px;
+  height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--card-shadow);
+  transition: transform .18s var(--ease), border-color .18s ease, box-shadow .18s ease;
+}
+.load-more-btn:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: var(--card-shadow-hover); }
+.load-more-btn:active { transform: scale(.98); }
+.load-more-count {
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.load-more-hint { margin: 0; color: var(--muted); font-size: 10.5px; }
+
 /* ===== الحالة الفارغة ===== */
 .empty-state {
   margin-top: 8px;

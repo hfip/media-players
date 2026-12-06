@@ -49,13 +49,15 @@ const AR_MONTHS = {
   "يوليو": 6, "أغسطس": 7, "سبتمبر": 8, "أكتوبر": 9, "نوفمبر": 10, "ديسمبر": 11
 };
 
+const PAGE_SIZE = 50;
 const state = {
   platform: "all",
   category: "all",
   price: "all",
   source: "all",
   q: "",
-  sort: "featured"
+  sort: "featured",
+  shown: PAGE_SIZE
 };
 
 const els = {
@@ -64,6 +66,10 @@ const els = {
   resultsTitle: $("#resultsTitle"),
   resultsSub: $("#resultsSub"),
   clearFilters: $("#clearFilters"),
+  loadMoreWrap: $("#loadMoreWrap"),
+  loadMoreBtn: $("#loadMoreBtn"),
+  loadMoreCount: $("#loadMoreCount"),
+  loadMoreHint: $("#loadMoreHint"),
   search: $("#searchInput"),
   clearSearch: $("#clearSearch"),
   sort: $("#sortSelect"),
@@ -317,6 +323,7 @@ function createCard(player, index) {
 
 function updateMeta(list) {
   const count = list.length;
+  const shown = Math.min(state.shown, count);
   const platformCount = new Set(list.flatMap((player) => player.platforms)).size;
   const hasFilter = state.platform !== "all" || state.category !== "all" || state.price !== "all" || state.source !== "all" || !!state.q;
 
@@ -348,10 +355,23 @@ function updateMeta(list) {
     els.resultsSub.textContent = `${playersPhrase(count, "available")} عبر ${pluralPlatforms(platformCount)}`;
   }
   if (els.clearFilters) els.clearFilters.hidden = !hasFilter;
+
+  if (els.loadMoreWrap) {
+    const hasMore = count > shown;
+    els.loadMoreWrap.hidden = !hasMore;
+    if (hasMore) {
+      const remaining = count - shown;
+      const next = Math.min(PAGE_SIZE, remaining);
+      els.loadMoreCount.textContent = `${shown} / ${count}`;
+      els.loadMoreHint.textContent = `تم عرض ${shown} من ${count} مشغلًا — المتبقي ${remaining}`;
+      els.loadMoreBtn.setAttribute("aria-label", `عرض ${next} مشغلًا إضافيًا`);
+    }
+  }
 }
 
 function applyGrid() {
-  const list = getVisiblePlayers();
+  const all = getVisiblePlayers();
+  const list = all.slice(0, state.shown);
   const visibleIds = new Set(list.map((player) => player.id));
   const existing = new Map($$(".card", els.grid).map((card) => [card.dataset.id, card]));
 
@@ -400,7 +420,7 @@ function applyGrid() {
 
   els.grid.hidden = list.length === 0;
   els.empty.hidden = list.length > 0;
-  updateMeta(list);
+  updateMeta(all);
 }
 
 function updateGrid({ animate = true } = {}) {
@@ -411,7 +431,8 @@ function updateGrid({ animate = true } = {}) {
     return;
   }
 
-  const list = getVisiblePlayers();
+  const all = getVisiblePlayers();
+  const list = all.slice(0, state.shown);
   const visibleIds = new Set(list.map((player) => player.id));
   const current = $$(".card", els.grid);
   let hasLeaving = false;
@@ -622,13 +643,21 @@ function populateStats() {
 }
 
 function initialRender() {
-  const list = getVisiblePlayers();
+  const all = getVisiblePlayers();
+  const list = all.slice(0, state.shown);
   list.forEach((player, index) => {
     const card = createCard(player, index);
     card.classList.add("is-entering");
     els.grid.appendChild(card);
   });
-  updateMeta(list);
+  updateMeta(all);
+}
+
+function loadMore() {
+  const all = getVisiblePlayers();
+  if (state.shown >= all.length) return;
+  state.shown = Math.min(state.shown + PAGE_SIZE, all.length);
+  updateGrid();
 }
 
 function resetFilters() {
@@ -638,6 +667,7 @@ function resetFilters() {
   state.source = "all";
   state.q = "";
   state.sort = "featured";
+  state.shown = PAGE_SIZE;
 
   els.search.value = "";
   els.clearSearch.hidden = true;
@@ -656,6 +686,7 @@ function bindEvents() {
     chip.addEventListener("click", () => {
       const group = chip.dataset.filter;
       state[group] = chip.dataset.value;
+      state.shown = PAGE_SIZE;
       setActiveChip(group, chip.dataset.value);
       updateGrid();
     });
@@ -665,13 +696,17 @@ function bindEvents() {
     state.q = els.search.value.trim();
     els.clearSearch.hidden = !state.q;
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => updateGrid(), 180);
+    searchTimer = setTimeout(() => {
+      state.shown = PAGE_SIZE;
+      updateGrid();
+    }, 180);
   });
 
   els.search.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && els.search.value) {
       els.search.value = "";
       state.q = "";
+      state.shown = PAGE_SIZE;
       els.clearSearch.hidden = true;
       updateGrid();
     }
@@ -680,6 +715,7 @@ function bindEvents() {
   els.clearSearch.addEventListener("click", () => {
     els.search.value = "";
     state.q = "";
+    state.shown = PAGE_SIZE;
     els.clearSearch.hidden = true;
     els.search.focus();
     updateGrid();
@@ -687,11 +723,13 @@ function bindEvents() {
 
   els.sort.addEventListener("change", () => {
     state.sort = els.sort.value;
+    state.shown = PAGE_SIZE;
     updateGrid();
   });
 
   $("#resetFilters").addEventListener("click", resetFilters);
   if (els.clearFilters) els.clearFilters.addEventListener("click", resetFilters);
+  if (els.loadMoreBtn) els.loadMoreBtn.addEventListener("click", loadMore);
 
   els.grid.addEventListener("click", (event) => {
     if (event.target.closest("a")) return;
