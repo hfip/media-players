@@ -29,7 +29,8 @@ const PLATFORM_ICONS = {
   appletv: "i-apple",
   mac: "i-mac",
   windows: "i-windows",
-  linux: "i-linux"
+  linux: "i-linux",
+  tizen: "i-tv"
 };
 const PLATFORM_CLASSES = {
   iphone: "apple",
@@ -39,7 +40,8 @@ const PLATFORM_CLASSES = {
   appletv: "apple",
   mac: "apple",
   windows: "windows",
-  linux: "linux"
+  linux: "linux",
+  tizen: "tizen"
 };
 
 const AR_MONTHS = {

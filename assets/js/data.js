@@ -18,7 +18,8 @@ const PLATFORMS = {
   appletv:  { label: "Apple TV",   short: "Apple TV" },
   mac:      { label: "Mac",        short: "Mac" },
   windows:  { label: "Windows",    short: "Windows" },
-  linux:    { label: "Linux",      short: "Linux" }
+  linux:    { label: "Linux",      short: "Linux" },
+  tizen:    { label: "Tizen OS",   short: "Tizen" }
 };
 
 const CATEGORIES = {
@@ -6786,3 +6787,2447 @@ PLAYERS.push(
   }
 ]
 );
+
+/* ==========================================================================
+   الدفعة السادسة — بقية تطبيقات awesome-iptv
+   ========================================================================== */
+
+PLAYERS.push(
+...[
+  {
+    "id": "b6-zapitch",
+    "name": "Zapitch",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-zapitch.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/asndiallo/zapitch"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 196
+  },
+  {
+    "id": "b6-nexstream",
+    "name": "Nexstream",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-nexstream.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://nexstream-iptv.web.app/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 197
+  },
+  {
+    "id": "b6-electron-iptv",
+    "name": "Electron IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-electron-iptv.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://electron.nativia.co/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 198
+  },
+  {
+    "id": "b6-zirotv",
+    "name": "ZiroTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، Mac، Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-zirotv.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "linux",
+      "mac",
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://zirotv.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 199
+  },
+  {
+    "id": "b6-broadcast-atlas-couch-potato-edition",
+    "name": "Broadcast Atlas Couch Potato Edition",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-broadcast-atlas-couch-potato-edition.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://broadcastatlas.com/shield"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 200
+  },
+  {
+    "id": "b6-recliner",
+    "name": "Recliner",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-recliner.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://recliner.tv/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 201
+  },
+  {
+    "id": "b6-myteev",
+    "name": "MyTeeV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-myteev.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://myteev.com/devices.html"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 202
+  },
+  {
+    "id": "b6-gridline",
+    "name": "Gridline",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-gridline.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://gridlinetv.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 203
+  },
+  {
+    "id": "b6-xuper-tv",
+    "name": "Xuper TV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-xuper-tv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://xupertvz.co/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 204
+  },
+  {
+    "id": "b6-cyberstream",
+    "name": "Cyberstream",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-cyberstream.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/pickywawa/cyberstream"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 205
+  },
+  {
+    "id": "b6-daktv",
+    "name": "DAKTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-daktv.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://daktvapp.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 206
+  },
+  {
+    "id": "b6-skmate-iptv",
+    "name": "SkMate IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-skmate-iptv.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/swensi17/skmate-iptv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 207
+  },
+  {
+    "id": "b6-klipa",
+    "name": "Klipa",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-klipa.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "linux",
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://klipa.tv/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 208
+  },
+  {
+    "id": "b6-styleiptv",
+    "name": "StyleIPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-styleiptv.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://sustuso76.github.io/StyleIPTV/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 209
+  },
+  {
+    "id": "b6-smurftv",
+    "name": "SmurfTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-smurftv.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "mac",
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Mac",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://movies.smurfiez.com"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 210
+  },
+  {
+    "id": "b6-tiviate",
+    "name": "Tiviate",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-tiviate.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Amitk2108/tiviate"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 211
+  },
+  {
+    "id": "b6-easy-ip-tv",
+    "name": "Easy IP TV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Tizen OS، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-easy-ip-tv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "tizen",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Tizen OS",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://easy-ip.tv/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 212
+  },
+  {
+    "id": "b6-smart-iptv-player-pro-m3u-live",
+    "name": "Smart IPTV Player Pro M3U Live",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-smart-iptv-player-pro-m3u-live.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://redstoneapps.site/about-smart-ip-tv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 213
+  },
+  {
+    "id": "b6-tvirl",
+    "name": "TVirl",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-tvirl.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=by.stari4ek.tvirl"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 214
+  },
+  {
+    "id": "b6-kgtv-player",
+    "name": "KgTv Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-kgtv-player.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://kgvplayer.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 215
+  },
+  {
+    "id": "b6-gx-iptv-player-pro",
+    "name": "GX IPTV Player Pro",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-gx-iptv-player-pro.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://tmnb.nl/gx-iptv-player/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 216
+  },
+  {
+    "id": "b6-scorebox",
+    "name": "ScoreBox",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Apple TV، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-scorebox.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "appletv",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Apple TV",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://scoreboxiptv.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 217
+  },
+  {
+    "id": "b6-vuleo",
+    "name": "Vuleo",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، Mac، Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-vuleo.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "linux",
+      "mac",
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://vuleo.tv/player.html"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 218
+  },
+  {
+    "id": "b6-octosplayer",
+    "name": "OctosPlayer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Tizen OS، Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-octosplayer.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "tizen",
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Tizen OS",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://octosplayer.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 219
+  },
+  {
+    "id": "b6-m3u-iptv",
+    "name": "M3U IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Tizen OS، Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-m3u-iptv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "tizen",
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Tizen OS",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://m3u-ip.tv/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 220
+  },
+  {
+    "id": "b6-nightmare-tv",
+    "name": "Nightmare TV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-nightmare-tv.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "mac",
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Mac",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://nightmaretv.net/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 221
+  },
+  {
+    "id": "b6-musktv",
+    "name": "MuskTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-musktv.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://www.streamusk.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 222
+  },
+  {
+    "id": "b6-tvio-player",
+    "name": "TViO Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-tvio-player.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://tvio.app"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 223
+  },
+  {
+    "id": "b6-imd-tv",
+    "name": "IMD TV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-imd-tv.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://majorleeevil.github.io/imd-tv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 224
+  },
+  {
+    "id": "b6-cocoflix",
+    "name": "CoCoFlix",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-cocoflix.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://cocoflixz.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 225
+  },
+  {
+    "id": "b6-ipflix-pro-player",
+    "name": "IPFlix Pro Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-ipflix-pro-player.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://ipflixpro.com"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 226
+  },
+  {
+    "id": "b6-itrend-player",
+    "name": "iTrend Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-itrend-player.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "mac",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Mac",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://player.itrend24.de/en/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 227
+  },
+  {
+    "id": "b6-smartone-iptv",
+    "name": "SmartOne IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Tizen OS، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-smartone-iptv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "tizen",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Tizen OS",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://smartone-iptv.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 228
+  },
+  {
+    "id": "b6-arkhitv",
+    "name": "ArkhiTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-arkhitv.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://arkhi.tv/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 229
+  },
+  {
+    "id": "b6-nimbus",
+    "name": "Nimbus",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-nimbus.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/lucasclgibson/nimbus"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 230
+  },
+  {
+    "id": "b6-sloth-player",
+    "name": "Sloth Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-sloth-player.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.slothplayer.app"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 231
+  },
+  {
+    "id": "b6-newtv-player",
+    "name": "NewTV Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-newtv-player.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "windows",
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://newtvplayer.com"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 232
+  },
+  {
+    "id": "b6-dangoplayer",
+    "name": "DangoPlayer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-dangoplayer.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.brunochanrio.dangoplayeruni"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 233
+  },
+  {
+    "id": "b6-forge-tv",
+    "name": "Forge TV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-forge-tv.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://forgetv.app/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 234
+  },
+  {
+    "id": "b6-waveo",
+    "name": "Waveo",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-waveo.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://www.waveo.tv/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 235
+  },
+  {
+    "id": "b6-owntv",
+    "name": "OwnTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-owntv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/ahXN00/OwnTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 236
+  },
+  {
+    "id": "b6-mama-tv",
+    "name": "Mama Tv",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-mama-tv.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.dev.mama_tv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 238
+  },
+  {
+    "id": "b6-streamvault-iptv",
+    "name": "StreamVault IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-streamvault-iptv.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Davidona/StreamVault-IPTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 239
+  },
+  {
+    "id": "b6-smart-player",
+    "name": "Smart Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-smart-player.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=com.mehmedmert.mediaplayer.mobile"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 240
+  },
+  {
+    "id": "b6-firevision-iptv",
+    "name": "FireVision IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Android TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-firevision-iptv.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/akshaynikhare/FireVisionIPTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 241
+  },
+  {
+    "id": "b6-world-media",
+    "name": "World Media",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-world-media.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/aivrar/Open-Media-Explorer"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 242
+  },
+  {
+    "id": "b6-tiviiptvplayer",
+    "name": "TiviIPTVPlayer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-tiviiptvplayer.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/uponatime2019/TiviIPTVPlayer"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 243
+  },
+  {
+    "id": "b6-phosphor",
+    "name": "Phosphor",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-phosphor.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/TPZZ759/phosphor"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 244
+  },
+  {
+    "id": "b6-deck-tv",
+    "name": "Deck TV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-deck-tv.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/mwongr/deck-tv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 245
+  },
+  {
+    "id": "b6-ynotv",
+    "name": "ynoTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-ynotv.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/tbeezy/ynotv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 246
+  },
+  {
+    "id": "b6-blazin-iptv-player",
+    "name": "Blazin IPTV Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-blazin-iptv-player.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://windowsiptv.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 247
+  },
+  {
+    "id": "b6-supercambr",
+    "name": "SupercamBR",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-supercambr.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://supercambr.com.br/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 248
+  },
+  {
+    "id": "b6-dopeiptv",
+    "name": "dopeIPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، Mac، Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-dopeiptv.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "linux",
+      "mac",
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://dopeiptv.org/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 249
+  },
+  {
+    "id": "b6-mr-streamer",
+    "name": "Mr. Streamer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، Mac، Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-mr-streamer.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "linux",
+      "mac",
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://mrstreamer.app/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 250
+  },
+  {
+    "id": "b6-onlinem3u",
+    "name": "OnlineM3U",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، Mac، Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-onlinem3u.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "linux",
+      "mac",
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://onlinem3u.com"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 251
+  },
+  {
+    "id": "b6-panavidia-pro",
+    "name": "Panavidia Pro",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-panavidia-pro.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "mac",
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Mac",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://panavidiatechlabsltd.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 252
+  },
+  {
+    "id": "b6-lotus-engine",
+    "name": "Lotus Engine",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-lotus-engine.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/hieu-TQS/MediaLedInterface"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 253
+  },
+  {
+    "id": "b6-andytv",
+    "name": "AndyTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-andytv.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/aherrick/AndyTV"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 254
+  },
+  {
+    "id": "b6-mac-stalker-iptv-player-by-my-1",
+    "name": "MAC & Stalker IPTV Player by MY-1",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-mac-stalker-iptv-player-by-my-1.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Cyogenus/IPTV-MAC-STALKER-PLAYER-BY-MY-1"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 255
+  },
+  {
+    "id": "b6-xtream-iptv-player-by-my-1",
+    "name": "Xtream IPTV Player by MY-1",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-xtream-iptv-player-by-my-1.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Cyogenus/XTREME-IPTV-PLAYER-by-MY-1"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 256
+  },
+  {
+    "id": "b6-simpletv",
+    "name": "SimpleTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Windows، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-simpletv.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "http://plst.rf.gd/?i=1"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 257
+  },
+  {
+    "id": "b6-zoom-player",
+    "name": "Zoom Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل وسائط متعدد المنصات",
+    "description": "مشغّل وسائط يدعم Windows، مع دعم صيغ متعددة وترجمات.",
+    "icon": "assets/icons/b6-zoom-player.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "windows"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "مشغّل وسائط",
+      "ترجمات",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://www.inmatrix.com/zplayer/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص.",
+    "rank": 258
+  },
+  {
+    "id": "b6-mpc-hc",
+    "name": "MPC-HC",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل وسائط متعدد المنصات",
+    "description": "مشغّل وسائط يدعم Windows، مع دعم صيغ متعددة وترجمات.",
+    "icon": "assets/icons/b6-mpc-hc.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "windows"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "مشغّل وسائط",
+      "ترجمات",
+      "Windows"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/clsid2/mpc-hc"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص.",
+    "rank": 259
+  },
+  {
+    "id": "b6-elmedia-video-player",
+    "name": "Elmedia Video Player",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل وسائط متعدد المنصات",
+    "description": "مشغّل وسائط يدعم Mac، مع دعم صيغ متعددة وترجمات.",
+    "icon": "assets/icons/b6-elmedia-video-player.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "mac"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "مشغّل وسائط",
+      "ترجمات",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://www.elmedia-video-player.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص.",
+    "rank": 260
+  },
+  {
+    "id": "b6-aero-iptv",
+    "name": "Aero IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-aero-iptv.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "mac"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://aeroplay.tv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 261
+  },
+  {
+    "id": "b6-tsvitch",
+    "name": "TsVitch",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-tsvitch.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "mac"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/giovannimirulla/TsVitch"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 262
+  },
+  {
+    "id": "b6-iptvmac",
+    "name": "IPTVMac",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Mac، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-iptvmac.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "mac"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Goelir/IPTVMac"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 263
+  },
+  {
+    "id": "b6-iina",
+    "name": "IINA",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل وسائط متعدد المنصات",
+    "description": "مشغّل وسائط يدعم Mac، مع دعم صيغ متعددة وترجمات.",
+    "icon": "assets/icons/b6-iina.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "mac"
+    ],
+    "category": "general",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "مشغّل وسائط",
+      "ترجمات",
+      "Mac"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://iina.io/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص.",
+    "rank": 264
+  },
+  {
+    "id": "b6-yuki-iptv",
+    "name": "yuki-iptv",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-yuki-iptv.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/itachi-re/yuki-iptv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 265
+  },
+  {
+    "id": "b6-bing-r",
+    "name": "Bing-r",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-bing-r.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/vireshwali/Bing-r"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 266
+  },
+  {
+    "id": "b6-pytermv",
+    "name": "pytermv",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-pytermv.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/Ahmed-Zamouche/pytermv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 267
+  },
+  {
+    "id": "b6-iptv-desktop",
+    "name": "IPTV Desktop",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-iptv-desktop.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/0x0is1/iptv-desktop"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 268
+  },
+  {
+    "id": "b6-freetuxtv",
+    "name": "FreetuxTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-freetuxtv.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/freetuxtv/freetuxtv"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 269
+  },
+  {
+    "id": "b6-hypnotix",
+    "name": "Hypnotix",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Linux، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-hypnotix.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/linuxmint/hypnotix"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 270
+  },
+  {
+    "id": "b6-flayer",
+    "name": "Flayer",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-flayer.jpg",
+    "accent": "#06b6d4",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://www.flayer.tr/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 271
+  },
+  {
+    "id": "b6-vela-xtream",
+    "name": "Vela Xtream",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-vela-xtream.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/app/id6799030809"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 272
+  },
+  {
+    "id": "b6-tvpods",
+    "name": "TVPods",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-tvpods.jpg",
+    "accent": "#8b5cf6",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://tvpods.wwdc.work/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 273
+  },
+  {
+    "id": "b6-pulsar-iptv",
+    "name": "Pulsar IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-pulsar-iptv.jpg",
+    "accent": "#14b8a6",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/es/app/pulsar-iptv/id6772932662"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 274
+  },
+  {
+    "id": "b6-iptv-streams",
+    "name": "IPTV Streams",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم iPhone، iPad، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-iptv-streams.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "iphone",
+      "ipad"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "iPhone",
+      "iPad"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/de/app/iptv-streams/id6746856713"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 275
+  },
+  {
+    "id": "b6-iplaytv",
+    "name": "iPlayTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Apple TV، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-iplaytv.jpg",
+    "accent": "#ef4444",
+    "platforms": [
+      "appletv"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Apple TV"
+    ],
+    "specs": {},
+    "links": {
+      "appstore": "https://apps.apple.com/us/app/iplaytv/id1072226801"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 276
+  },
+  {
+    "id": "b6-ss-iptv",
+    "name": "SS IPTV",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Tizen OS، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-ss-iptv.jpg",
+    "accent": "#22c55e",
+    "platforms": [
+      "tizen"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Tizen OS"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://ss-iptv.com/"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 277
+  },
+  {
+    "id": "b6-tvapp",
+    "name": "TVapp",
+    "developer": "مطوّر مستقل",
+    "tagline": "مشغّل IPTV متعدد المنصات",
+    "description": "مشغّل IPTV يدعم Tizen OS، مع قوائم M3U وXtream وواجهة حديثة.",
+    "icon": "assets/icons/b6-tvapp.jpg",
+    "accent": "#a855f7",
+    "platforms": [
+      "tizen"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "Tizen OS"
+    ],
+    "specs": {},
+    "links": {
+      "github": "https://github.com/KaashDev/TVapp"
+    },
+    "note": "راجع الموقع الرسمي للسعر والترخيص. لا يوفّر التطبيق محتوى.",
+    "rank": 278
+  },
+  {
+    "id": "hashtag-iptv",
+    "name": "#IPTV",
+    "developer": "Hashtag IPTV",
+    "tagline": "مشغّل IPTV لسطح المكتب",
+    "description": "مشغّل IPTV لـ Windows وmacOS وLinux، مع قوائم M3U وXtream وواجهة سطح مكتب.",
+    "icon": "assets/icons/hashtag-iptv.jpg",
+    "accent": "#0ea5e9",
+    "platforms": [
+      "windows",
+      "mac",
+      "linux"
+    ],
+    "category": "iptv",
+    "priceType": "free",
+    "priceLabel": "مجاني",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "Windows / Mac",
+      "Linux"
+    ],
+    "specs": {},
+    "links": {
+      "website": "https://www.hashtagiptv.com"
+    },
+    "note": "لا يوفّر التطبيق محتوى.",
+    "rank": 279
+  },
+  {
+    "id": "iptv-pro-android",
+    "name": "IPTV Pro (Android TV)",
+    "developer": "IPTV Remote",
+    "tagline": "مشغّل M3U احترافي لـ Android TV",
+    "description": "مشغّل IPTV لـ Android TV، مع دعم قوائم M3U والبث المباشر وواجهة مخصصة للتلفاز.",
+    "icon": "assets/icons/iptv-pro-android.jpg",
+    "accent": "#f97316",
+    "platforms": [
+      "androidtv"
+    ],
+    "category": "iptv",
+    "priceType": "paid",
+    "priceLabel": "مدفوع",
+    "ratings": [],
+    "features": [
+      "IPTV",
+      "M3U",
+      "Android TV"
+    ],
+    "specs": {},
+    "links": {
+      "googleplay": "https://play.google.com/store/apps/details?id=ru.iptvremote.android.iptv.pro"
+    },
+    "note": "نسخة مدفوعة. لا يوفّر التطبيق محتوى.",
+    "rank": 280
+  }
+]
+);
+
+/* ==========================================================================
+   مطابقة دعم المنصات الإضافية للتطبيقات الموجودة من ملف awesome-iptv
+   ========================================================================== */
+(function enrichCsvPlatforms() {
+  const byId = (id) => PLAYERS.find((p) => p.id === id);
+  const addPlats = (id, plats) => {
+    const p = byId(id);
+    if (!p) return;
+    plats.forEach((x) => { if (!p.platforms.includes(x)) p.platforms.push(x); });
+  };
+  const addLinks = (id, links) => {
+    const p = byId(id);
+    if (!p) return;
+    p.links = Object.assign({}, p.links || {}, links);
+  };
+
+  addPlats("lume", ["androidtv", "mac"]);
+  addLinks("lume", { website: "https://getlume.org/" });
+  addPlats("vlc", ["mac", "windows", "linux"]);
+  addPlats("kodi", ["windows", "mac", "linux"]);
+  addPlats("jellyfin", ["windows", "mac", "linux", "tizen"]);
+  addPlats("bigplay", ["androidtv"]);
+  addLinks("bigplay", { website: "https://bigplayhd.com" });
+  addPlats("tivimate", []);
+  addLinks("tivimate", { website: "https://tivimate.com/" });
+  addPlats("tuvora-media", ["androidtv", "windows", "mac", "linux"]);
+  addLinks("tuvora-media", { website: "https://tuvora.co" });
+  addLinks("uhf", { website: "https://getuhf.com/" });
+})();

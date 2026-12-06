@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f766e">
 <meta name="color-scheme" content="light dark">
 <title>مشغلات — دليل مشغلات الميديا لكل الأجهزة</title>
-<meta name="description" content="دليل عربي محدّث لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV وMac وWindows وLinux، مع المواصفات والمميزات وروابط التحميل الرسمية.">
+<meta name="description" content="دليل عربي محدّث لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV وMac وWindows وLinux وTizen OS، مع المواصفات والمميزات وروابط التحميل الرسمية.">
 <meta name="author" content="Media Players Guide">
 <link rel="canonical" href="https://hfip.github.io/media-players/">
 <meta property="og:type" content="website">
@@ -69,6 +69,7 @@
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.6c0 4.6-3.2 8.3-8 9.9-4.8-1.6-8-5.3-8-9.9V6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="m8.5 12 2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.4v13.2c0 .8.9 1.3 1.6.9l10.2-6.6c.6-.4.6-1.4 0-1.8L9.6 4.5C8.9 4.1 8 4.6 8 5.4Z"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.2 1.5 11.7c-1-.3-1-1 .2-1.5L20.6 3c.8-.3 1.5.2 1.3 1.3Z"/></symbol>
   <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
@@ -112,7 +113,7 @@
         <span>روابط رسمية 100%</span>
       </div>
       <h1>كل مشغلات الميديا<br><span class="gradient-text">في مكان واحد.</span></h1>
-      <p class="hero-sub">دليلك لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV وMac وWindows وLinux — قارن المواصفات والمميزات، وحمّل من المتاجر الرسمية.</p>
+      <p class="hero-sub">دليلك لأفضل مشغلات الوسائط على iPhone وiPad وAndroid وAndroid TV وApple TV وMac وWindows وLinux وTizen OS — قارن المواصفات والمميزات، وحمّل من المتاجر الرسمية.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#players">
           <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>
@@ -125,11 +126,11 @@
       </div>
       <div class="hero-stats" aria-label="إحصائيات الدليل">
         <div class="hero-stat">
-          <b id="statPlayers">195</b>
+          <b id="statPlayers">279</b>
           <span>مشغّلًا</span>
         </div>
         <div class="hero-stat">
-          <b id="statPlatforms">8</b>
+          <b id="statPlatforms">9</b>
           <span>منصات</span>
         </div>
         <div class="hero-stat">
@@ -178,6 +179,7 @@
             <button class="chip" type="button" data-filter="platform" data-value="mac"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-mac"/></svg> Mac <span class="chip-count" data-count="mac"></span></button>
             <button class="chip" type="button" data-filter="platform" data-value="windows"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-windows"/></svg> Windows <span class="chip-count" data-count="windows"></span></button>
             <button class="chip" type="button" data-filter="platform" data-value="linux"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-linux"/></svg> Linux <span class="chip-count" data-count="linux"></span></button>
+            <button class="chip" type="button" data-filter="platform" data-value="tizen"><svg class="icon chip-icon" aria-hidden="true"><use href="#i-tv"/></svg> Tizen OS <span class="chip-count" data-count="tizen"></span></button>
           </div>
         </div>
 
@@ -219,7 +221,7 @@
     <div class="results-head">
       <div class="results-title-wrap">
         <h2 id="resultsTitle">كل المشغلات</h2>
-        <p id="resultsSub" aria-live="polite">195 مشغلًا متاحًا عبر 8 منصات</p>
+        <p id="resultsSub" aria-live="polite">279 مشغلًا متاحًا عبر 9 منصات</p>
       </div>
       <div class="results-actions">
         <button class="clear-filters" id="clearFilters" type="button" hidden>
@@ -284,7 +286,7 @@
       <p><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> جميع الروابط تؤدي إلى المتاجر الرسمية.</p>
       <p>آخر تحديث للدليل: <span id="footerDate">6 ديسمبر 2026</span></p>
       <p class="footer-fine">الأسعار والتقييمات قد تتغير. الأسماء والعلامات التجارية ملك لأصحابها.</p>
-      <p class="footer-sources">مصادر إضافية: <a href="https://github.com/iptv-org/awesome-iptv" target="_blank" rel="noopener">awesome-iptv</a> · <a href="https://github.com/Generator/Awesome-Android-TV-FOSS-Apps" target="_blank" rel="noopener">Awesome Android TV FOSS</a></p>
+      <p class="footer-sign">إعداد وتنسيق: <b>عبدالله</b> <span class="ltr">@Abdulluh_X</span> <a class="tg-link" href="https://t.me/Abdulluh_X" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" aria-label="تواصل مع عبدالله على تليجرام" title="تواصل مع عبدالله على تليجرام"><svg class="icon" aria-hidden="true"><use href="#i-telegram"/></svg></a></p>
     </div>
     <a class="footer-github" href="https://github.com/hfip/media-players" target="_blank" rel="noopener" aria-label="المستودع على GitHub">
       <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
