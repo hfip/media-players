@@ -788,16 +788,8 @@ function initOrbit() {
       const scale = (0.58 + depth * 0.54) * entranceScale;
       const px = x1 * radius;
       const py = y2 * radius;
-      const centerDistance = Math.hypot(px, py);
-      const clearStart = radius * 0.31;
-      const clearEnd = radius * 0.55;
-      let centerFade = 1;
-      if (centerDistance < clearEnd) {
-        const t = Math.min(1, Math.max(0, (centerDistance - clearStart) / (clearEnd - clearStart)));
-        centerFade = t * t * (3 - 2 * t);
-      }
-      const opacity = (0.35 + depth * 0.65) * spread * centerFade;
-      const blur = depth < 0.45 ? (0.45 - depth) * 5.2 : 0;
+      const opacity = (0.35 + depth * 0.65) * spread;
+      const blur = depth < 0.55 ? Math.pow((0.55 - depth) / 0.55, 1.25) * 5.5 : 0;
 
       node.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
       node.el.style.opacity = opacity.toFixed(3);

@@ -441,7 +441,7 @@ html[data-theme="dark"] .icon-sun { display: block; }
   place-items: center;
   background: none;
   color: var(--brand);
-  z-index: 120;
+  z-index: 50;
   text-decoration: none;
 }
 .orbit-hub .mp-logo {
@@ -454,11 +454,11 @@ html[data-theme="dark"] .icon-sun { display: block; }
   width: var(--orbit-item-size);
   height: var(--orbit-item-size);
   margin: calc(var(--orbit-item-size) / -2) 0 0 calc(var(--orbit-item-size) / -2);
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  background: var(--surface);
-  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, .28);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
   will-change: transform, opacity;
   backface-visibility: hidden;
@@ -472,11 +472,6 @@ html[data-theme="dark"] .icon-sun { display: block; }
   object-fit: cover;
   pointer-events: none;
   -webkit-user-drag: none;
-}
-.orbit-item:hover,
-.orbit-item:focus-visible {
-  border-color: var(--line-strong);
-  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .36);
 }
 .orbit-item:focus-visible { z-index: 120 !important; }
 /* ===== البحث والفلاتر ===== */
