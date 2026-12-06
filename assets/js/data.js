@@ -5142,6 +5142,53 @@ PLAYERS.push(
     },
     "note": "مشروع مفتوح المصدر.",
     "rank": 147
+  },
+  {
+    "id": "snappier",
+    "name": "Snappier IPTV",
+    "developer": "Sarah Bainbridge",
+    "tagline": "مشغّل IPTV قوي لآبل وسطح المكتب",
+    "description": "مشغّل IPTV لـ iPhone وiPad وApple TV وMac، يعرض القنوات والأفلام والمسلسلات مع EPG وتسجيل وتنزيل ومزامنة، ويدعم سطح المكتب على Windows وmacOS عبر تطبيق Snappier Server المرافق.",
+    "icon": "assets/icons/snappier.jpg",
+    "accent": "#e11d48",
+    "platforms": [
+      "iphone",
+      "ipad",
+      "appletv",
+      "mac",
+      "windows"
+    ],
+    "category": "iptv",
+    "priceType": "freemium",
+    "priceLabel": "مجاني + Premium",
+    "ratings": [
+      {
+        "store": "appstore",
+        "score": 4.31,
+        "count": 167
+      }
+    ],
+    "features": [
+      "IPTV",
+      "M3U / Xtream",
+      "EPG",
+      "تسجيل وتنزيل",
+      "Plex / Emby / Jellyfin",
+      "Windows وMac"
+    ],
+    "specs": {
+      "version": "5.7.4",
+      "size": "213 MB",
+      "minOS": "iOS 18.6+ · macOS 15.6+",
+      "age": "4+",
+      "updated": "3 نوفمبر 2026"
+    },
+    "links": {
+      "appstore": "https://apps.apple.com/app/id1579702567",
+      "website": "https://snappierserver.app/"
+    },
+    "note": "يتطلب اشتراك IPTV خاصًا بك. نسخة سطح المكتب من Snappier Server متاحة لـ Windows وmacOS، وبعض الميزات تتطلب Premium.",
+    "rank": 281
   }
 ]
 );
