@@ -302,22 +302,177 @@ html[data-theme="dark"] .mp-grad-d { stop-color: #B7B4F0; }
 
 .header-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
 
-.icon-btn {
-  width: 42px; height: 42px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text-2);
+/* ===== مفتاح الوضع الداكن المتوهج ===== */
+.glow-toggle {
+  --w: 76px;
+  --h: 42px;
+  --pad: 4px;
+  --rad: 15px;
+  --knob-rad: 11px;
+  --icon-size: 18px;
+  --knob: calc(var(--h) - var(--pad) * 2);
+  --travel: calc(var(--w) - var(--knob) - var(--pad) * 2);
+  --tg-track-bg: #E4E4EA;
+  --tg-track-shadow:
+    8px 8px 18px rgba(25, 24, 32, .12),
+    -8px -8px 18px rgba(255, 255, 255, .92),
+    inset 4px 4px 9px rgba(25, 24, 32, .10),
+    inset -4px -4px 9px rgba(255, 255, 255, .85);
+  --tg-knob-bg: #FAFAFD;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  padding: var(--pad);
+  border: 0;
+  border-radius: var(--rad);
+  background: var(--tg-track-bg);
+  box-shadow: var(--tg-track-shadow);
+  cursor: pointer;
+  outline: none;
+  direction: ltr;
+  flex-shrink: 0;
+  transition: background-color 480ms ease, box-shadow 480ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme="dark"] .glow-toggle {
+  --tg-track-bg: #191922;
+  --tg-track-shadow:
+    8px 8px 20px rgba(0, 0, 0, .76),
+    -6px -6px 16px rgba(255, 255, 255, .03),
+    inset 5px 5px 12px rgba(0, 0, 0, .84),
+    inset -3px -3px 9px rgba(255, 255, 255, .04);
+  --tg-knob-bg: #1F1F2B;
+}
+.glow-toggle::before,
+.glow-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: calc(var(--rad) + 8px);
+  pointer-events: none;
+  transition: opacity 520ms cubic-bezier(.22, 1, .36, 1);
+}
+.glow-toggle::before {
+  background: radial-gradient(circle at 80% 22%, rgba(255, 198, 56, .36), rgba(255, 165, 38, 0) 60%);
+  opacity: 1;
+}
+.glow-toggle::after {
+  background: radial-gradient(circle at 20% 82%, rgba(126, 152, 255, .42), rgba(105, 118, 255, 0) 60%);
+  opacity: 0;
+}
+html[data-theme="dark"] .glow-toggle::before { opacity: 0; }
+html[data-theme="dark"] .glow-toggle::after { opacity: 1; }
+.glow-toggle:focus-visible {
+  outline: 2px solid #8E8BD6;
+  outline-offset: 4px;
+}
+.glow-knob {
+  position: relative;
   display: grid;
   place-items: center;
-  box-shadow: var(--card-shadow);
-  transition: transform .2s var(--ease), border-color .2s ease, background .2s ease;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: var(--knob-rad);
+  background: var(--tg-knob-bg);
+  transform: translate3d(var(--travel), 0, 0) scale(1);
+  transition:
+    transform 520ms cubic-bezier(.34, 1.44, .64, 1),
+    background-color 460ms ease;
+  overflow: hidden;
+  will-change: transform;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .14);
 }
-.icon-btn:hover { transform: translateY(-1px); border-color: var(--line-strong); }
-.icon-btn .icon { width: 19px; height: 19px; }
-.icon-sun { display: none; }
-html[data-theme="dark"] .icon-moon { display: none; }
-html[data-theme="dark"] .icon-sun { display: block; }
+.glow-toggle:active .glow-knob {
+  transform: translate3d(var(--travel), 0, 0) scale(.93);
+  transition-duration: 120ms;
+}
+html[data-theme="dark"] .glow-knob {
+  transform: translate3d(0, 0, 0) scale(1);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .6);
+}
+html[data-theme="dark"] .glow-toggle:active .glow-knob {
+  transform: translate3d(0, 0, 0) scale(.93);
+  transition-duration: 120ms;
+}
+.knob-glow-sun,
+.knob-glow-moon {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 480ms cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity;
+}
+.knob-glow-sun {
+  background: radial-gradient(circle at 92% 8%, rgba(255, 228, 110, .98) 0%, rgba(255, 178, 48, .48) 38%, rgba(255, 178, 48, 0) 74%);
+  box-shadow:
+    inset -2px 2px 3px rgba(255, 238, 146, .96),
+    inset -5px 5px 11px rgba(255, 166, 40, .44);
+  opacity: 1;
+}
+.knob-glow-moon {
+  background: radial-gradient(circle at 8% 92%, rgba(206, 222, 255, .98) 0%, rgba(114, 138, 255, .56) 40%, rgba(92, 102, 235, 0) 74%);
+  box-shadow:
+    inset 2px -2px 3px rgba(220, 232, 255, .96),
+    inset 5px -5px 11px rgba(108, 128, 255, .52);
+  opacity: 0;
+}
+html[data-theme="dark"] .knob-glow-sun { opacity: 0; }
+html[data-theme="dark"] .knob-glow-moon { opacity: 1; }
+.icon-sun,
+.icon-moon {
+  position: absolute;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  will-change: transform, opacity;
+}
+.icon-sun {
+  color: #24232A;
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition:
+    opacity 220ms ease 110ms,
+    transform 460ms cubic-bezier(.34, 1.35, .64, 1);
+}
+.icon-moon {
+  color: #EEF3FF;
+  opacity: 0;
+  transform: scale(.45) rotate(-95deg);
+  filter: drop-shadow(0 0 6px rgba(154, 176, 255, .9));
+  transition:
+    opacity 200ms ease 0ms,
+    transform 460ms cubic-bezier(.34, 1.35, .64, 1);
+}
+html[data-theme="dark"] .icon-sun {
+  opacity: 0;
+  transform: scale(.45) rotate(95deg);
+  transition:
+    opacity 200ms ease 0ms,
+    transform 460ms cubic-bezier(.34, 1.35, .64, 1);
+}
+html[data-theme="dark"] .icon-moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition:
+    opacity 240ms ease 120ms,
+    transform 480ms cubic-bezier(.34, 1.35, .64, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-toggle,
+  .glow-toggle::before,
+  .glow-toggle::after,
+  .glow-knob,
+  .knob-glow-sun,
+  .knob-glow-moon,
+  .icon-sun,
+  .icon-moon {
+    transition-duration: 120ms !important;
+    transition-delay: 0ms !important;
+  }
+  .glow-knob, .icon-sun, .icon-moon { transition-timing-function: ease !important; }
+  html[data-theme="dark"] .icon-sun,
+  .icon-moon { transform: scale(1) rotate(0deg) !important; }
+}
 
 /* ===== أزرار ===== */
 .btn {

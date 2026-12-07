@@ -109,9 +109,31 @@
       <a class="nav-link nav-link-hide" href="#add">أضف مشغّلًا</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
-        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <button class="glow-toggle is-compact" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="التبديل إلى الوضع الداكن" title="تبديل المظهر">
+        <span class="glow-knob">
+          <span class="knob-glow-sun" aria-hidden="true"></span>
+          <span class="knob-glow-moon" aria-hidden="true"></span>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="9.5" cy="9.5" r="1.25"/><circle cx="12" cy="9.5" r="1.25"/><circle cx="14.5" cy="9.5" r="1.25"/>
+            <circle cx="9.5" cy="12" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="14.5" cy="12" r="1.25"/>
+            <circle cx="9.5" cy="14.5" r="1.25"/><circle cx="12" cy="14.5" r="1.25"/><circle cx="14.5" cy="14.5" r="1.25"/>
+            <circle cx="12" cy="4.2" r="1.1"/><circle cx="12" cy="19.8" r="1.1"/>
+            <circle cx="4.2" cy="12" r="1.1"/><circle cx="19.8" cy="12" r="1.1"/>
+            <circle cx="6.4" cy="6.4" r="1.05"/><circle cx="17.6" cy="6.4" r="1.05"/>
+            <circle cx="6.4" cy="17.6" r="1.05"/><circle cx="17.6" cy="17.6" r="1.05"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="11" cy="6.5" r="1.2"/><circle cx="8.5" cy="8" r="1.25"/>
+            <circle cx="7.2" cy="10.5" r="1.25"/><circle cx="7.2" cy="13.5" r="1.25"/>
+            <circle cx="8.5" cy="16" r="1.25"/><circle cx="11" cy="17.5" r="1.2"/>
+            <circle cx="13.5" cy="17.2" r="1.1"/>
+            <circle cx="9.8" cy="10.5" r="1.05" opacity="0.7"/>
+            <circle cx="9.8" cy="13.5" r="1.05" opacity="0.7"/>
+            <circle cx="11.5" cy="15.2" r="0.95" opacity="0.65"/>
+            <circle cx="16.8" cy="7.5" r="0.95"/><circle cx="18.3" cy="11.4" r="0.8" opacity="0.8"/>
+            <circle cx="15.3" cy="11.2" r="0.7" opacity="0.6"/>
+          </svg>
+        </span>
       </button>
     </div>
   </div>

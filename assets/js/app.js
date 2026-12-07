@@ -90,6 +90,7 @@ let gridTimer = null;
 let searchTimer = null;
 let lastFocused = null;
 let toastTimer = null;
+let audioCtx = null;
 
 /* ---------- أدوات ---------- */
 
@@ -1023,6 +1024,7 @@ function bindEvents() {
     root.setAttribute("data-theme", next);
     try { localStorage.setItem("mp-theme", next); } catch (e) {}
     updateThemeLabel();
+    playTactileClick(next === "dark");
   });
 
   let ticking = false;
@@ -1036,10 +1038,35 @@ function bindEvents() {
   }, { passive: true });
 }
 
+function playTactileClick(toDark) {
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    const startFreq = toDark ? 420 : 560;
+    const endFreq = toDark ? 140 : 210;
+    osc.frequency.setValueAtTime(startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.045);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.11, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.06);
+  } catch (e) {}
+}
+
 function updateThemeLabel() {
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  els.themeToggle.setAttribute("aria-label", isDark ? "تبديل الوضع النهاري" : "تبديل الوضع الليلي");
-  els.themeToggle.setAttribute("title", isDark ? "تبديل الوضع النهاري" : "تبديل الوضع الليلي");
+  els.themeToggle.setAttribute("aria-checked", isDark ? "true" : "false");
+  els.themeToggle.setAttribute("aria-label", isDark ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن");
+  els.themeToggle.setAttribute("title", isDark ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن");
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", isDark ? "#131217" : "#F7F7FA");
 }
