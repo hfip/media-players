@@ -93,6 +93,7 @@ let searchTimer = null;
 let lastFocused = null;
 let toastTimer = null;
 let audioCtx = null;
+let activeCardGlow = null;
 
 /* ---------- أدوات ---------- */
 
@@ -332,10 +333,115 @@ function createCard(player, index) {
     </div>
   `;
 
+  setupCardGlow(article);
   return article;
 }
 
 /* ---------- تحديث النتائج ---------- */
+
+function setupCardGlow(card) {
+  let canvas = null;
+  let ctx = null;
+  let rafId = 0;
+  let active = false;
+  let W = 0;
+  let H = 92;
+  let pointerX = 0.5;
+  const blobs = [
+    { rgb: [139, 92, 246], base: 0.20, radius: 105, freq: 0.78, phase: 0.2 },
+    { rgb: [96, 165, 250], base: 0.48, radius: 120, freq: 0.62, phase: 1.8 },
+    { rgb: [244, 114, 182], base: 0.78, radius: 95, freq: 0.86, phase: 3.4 }
+  ];
+
+  function resize() {
+    if (!canvas || !ctx) return;
+    const rect = card.getBoundingClientRect();
+    W = Math.max(220, rect.width);
+    H = Math.max(72, canvas.getBoundingClientRect().height || 92);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function ensureCanvas() {
+    if (canvas) return;
+    canvas = document.createElement("canvas");
+    canvas.className = "card-glow";
+    canvas.setAttribute("aria-hidden", "true");
+    card.prepend(canvas);
+    ctx = canvas.getContext("2d");
+    resize();
+  }
+
+  function draw(now, isStatic = false) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, W, H);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    ctx.globalCompositeOperation = isDark ? "screen" : "source-over";
+    const t = now * 0.0042;
+    for (let i = 0; i < blobs.length; i++) {
+      const b = blobs[i];
+      const drift = Math.sin(t * b.freq + b.phase) * 0.14 + Math.cos(t * b.freq * 0.52 + b.phase) * 0.05;
+      const pull = (pointerX - 0.5) * 0.18;
+      const x = Math.max(-0.1, Math.min(1.1, b.base + drift + pull)) * W;
+      const y = H + b.radius * 0.46;
+      const alpha = (isDark ? 0.27 : 0.20) * (0.90 + (isStatic ? 0 : 0.10 * Math.sin(t * 0.8 + i)));
+      const grad = ctx.createRadialGradient(x, y, 0, x, y, b.radius);
+      grad.addColorStop(0, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${alpha.toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${(alpha * 0.32).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, b.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function tick(now) {
+    if (!active || !card.isConnected) {
+      rafId = 0;
+      if (!card.isConnected) glow.stop();
+      return;
+    }
+    draw(now, false);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  const glow = {
+    stop() {
+      active = false;
+      card.classList.remove("is-glowing");
+      if (activeCardGlow === glow) activeCardGlow = null;
+    }
+  };
+
+  function start() {
+    if (activeCardGlow && activeCardGlow !== glow) activeCardGlow.stop();
+    ensureCanvas();
+    active = true;
+    activeCardGlow = glow;
+    card.classList.add("is-glowing");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      draw(performance.now(), true);
+      return;
+    }
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  card.addEventListener("pointerenter", start);
+  card.addEventListener("pointerleave", glow.stop);
+  card.addEventListener("focusin", start);
+  card.addEventListener("focusout", (event) => {
+    if (!card.contains(event.relatedTarget)) glow.stop();
+  });
+  card.addEventListener("pointermove", (event) => {
+    const rect = card.getBoundingClientRect();
+    pointerX = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  }, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(card);
+}
 
 function updateMeta(list) {
   const count = list.length;
