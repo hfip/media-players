@@ -78,6 +78,7 @@ const els = {
   loadMoreHint: $("#loadMoreHint"),
   search: $("#searchInput"),
   searchShell: $("#searchShell"),
+  searchGlow: $("#searchGlow"),
   searchCanvas: $("#searchDissolve"),
   searchPlaceholder: $("#searchPlaceholder"),
   searchLiveCount: $("#searchLiveCount"),
@@ -101,6 +102,7 @@ let activeCardGlow = null;
 let searchRafId = 0;
 let searchParticles = [];
 let searchLoadingTimer = null;
+let searchGlowState = null;
 
 /* ---------- أدوات ---------- */
 
@@ -470,12 +472,23 @@ function triggerSearchLoading() {
   clearTimeout(searchLoadingTimer);
   if (els.search.value.trim().length > 0) {
     els.searchShell.classList.add("is-loading");
+    startSearchGlow();
     searchLoadingTimer = setTimeout(() => {
       els.searchShell.classList.remove("is-loading");
+      stopSearchGlow();
     }, 1100);
   } else {
     els.searchShell.classList.remove("is-loading");
+    stopSearchGlow();
   }
+}
+
+function startSearchGlow() {
+  if (searchGlowState) searchGlowState.start();
+}
+
+function stopSearchGlow() {
+  if (searchGlowState) searchGlowState.stop();
 }
 
 function stopSearchParticles() {
@@ -606,6 +619,7 @@ function clearSearch() {
   syncSearchUI();
   if (els.searchShell) els.searchShell.classList.remove("is-loading");
   clearTimeout(searchLoadingTimer);
+  stopSearchGlow();
   updateGrid();
   updateSearchBadge(getVisiblePlayers().length);
   spawnSearchDissolve(snapshot);
@@ -1405,6 +1419,111 @@ function initParticleCards() {
   });
 }
 
+/* ---------- توهج مربع البحث ---------- */
+
+function initSearchGlow() {
+  const canvas = els.searchGlow;
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = reduceQuery.matches;
+  let W = 0;
+  let H = 56;
+  let rafId = 0;
+  let active = false;
+
+  // نفس لوحة ألوان توهج بطاقة الإضافة، لكن مراكزها أسفل الحقل
+  const BLOBS = [
+    { rgb: [139, 92, 246], baseX: 0.16, freq: 0.72, phase: 0.0, radius: 96 },
+    { rgb: [96, 165, 250], baseX: 0.40, freq: 0.58, phase: 1.7, radius: 106 },
+    { rgb: [45, 212, 191], baseX: 0.64, freq: 0.65, phase: 3.1, radius: 92 },
+    { rgb: [244, 114, 182], baseX: 0.86, freq: 0.78, phase: 4.6, radius: 86 }
+  ];
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(240, rect.width);
+    H = Math.max(44, rect.height || 56);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function draw(now, isStatic = false) {
+    ctx.clearRect(0, 0, W, H);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    ctx.globalCompositeOperation = isDark ? "screen" : "source-over";
+    const t = now * 0.0032;
+
+    for (let i = 0; i < BLOBS.length; i++) {
+      const b = BLOBS[i];
+      const drift = Math.sin(t * b.freq + b.phase) * 0.10 + Math.cos(t * b.freq * 0.52 + b.phase) * 0.04;
+      const cx = (b.baseX + drift) * W;
+      const radius = b.radius * (0.96 + 0.08 * Math.sin(t * 0.7 + b.phase));
+      const cy = H + radius * 0.37;
+      const alpha = (isDark ? 0.44 : 0.30) * (0.88 + (isStatic ? 0 : 0.12 * Math.sin(t * 0.9 + b.phase)));
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      grad.addColorStop(0, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${alpha.toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${(alpha * 0.32).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function tick(now) {
+    if (!active) {
+      rafId = 0;
+      return;
+    }
+    draw(now, false);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    active = true;
+    resize();
+    canvas.style.opacity = "1";
+    if (reducedMotion) {
+      draw(performance.now(), true);
+      return;
+    }
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    active = false;
+    canvas.style.opacity = "0";
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener("resize", resize, { passive: true });
+  resize();
+
+  reduceQuery.addEventListener("change", () => {
+    reducedMotion = reduceQuery.matches;
+    if (!active) return;
+    if (reducedMotion) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      draw(performance.now(), true);
+      canvas.style.opacity = "1";
+    } else {
+      start();
+    }
+  });
+
+  searchGlowState = { start, stop };
+}
+
 /* ---------- توهج بطاقة إضافة مشغل ---------- */
 
 function initGlowCard() {
@@ -1526,6 +1645,7 @@ function resetFilters() {
   syncSearchUI();
   if (els.searchShell) els.searchShell.classList.remove("is-loading");
   clearTimeout(searchLoadingTimer);
+  stopSearchGlow();
   stopSearchParticles();
   els.sort.value = "featured";
 
@@ -1694,6 +1814,7 @@ function init() {
   initOrbit();
   initParticleCards();
   initGlowCard();
+  initSearchGlow();
   initialRender();
   bindEvents();
   syncSearchUI();
