@@ -83,7 +83,9 @@ const els = {
   modalContent: $("#modalContent"),
   toast: $("#toast"),
   header: $("#siteHeader"),
-  themeToggle: $("#themeToggle")
+  themeToggle: $("#themeToggle"),
+  scrollJump: $("#scrollJump"),
+  scrollJumpIcon: $("#scrollJumpIcon")
 };
 
 let gridTimer = null;
@@ -938,6 +940,21 @@ function resetFilters() {
   updateGrid();
 }
 
+function isAtPageBottom() {
+  return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 90;
+}
+
+function updateScrollJump() {
+  if (!els.scrollJump) return;
+  const atBottom = isAtPageBottom();
+  const label = atBottom ? "الانتقال إلى أعلى الصفحة" : "الانتقال إلى آخر الصفحة";
+  els.scrollJump.setAttribute("aria-label", label);
+  els.scrollJump.title = atBottom ? "أعلى الصفحة" : "آخر الصفحة";
+  if (els.scrollJumpIcon) {
+    els.scrollJumpIcon.setAttribute("href", atBottom ? "#i-chevron-up" : "#i-chevron-down");
+  }
+}
+
 function bindEvents() {
   $$(".chip").forEach((chip) => {
     chip.setAttribute("aria-pressed", chip.classList.contains("is-active") ? "true" : "false");
@@ -1018,6 +1035,16 @@ function bindEvents() {
     }
   });
 
+  if (els.scrollJump) {
+    els.scrollJump.addEventListener("click", () => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const behavior = reduce ? "auto" : "smooth";
+      const top = isAtPageBottom() ? 0 : document.documentElement.scrollHeight;
+      window.scrollTo({ top, behavior });
+    });
+    window.addEventListener("resize", updateScrollJump, { passive: true });
+  }
+
   els.themeToggle.addEventListener("click", () => {
     const root = document.documentElement;
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -1033,6 +1060,7 @@ function bindEvents() {
     ticking = true;
     requestAnimationFrame(() => {
       els.header.classList.toggle("is-scrolled", window.scrollY > 8);
+      updateScrollJump();
       ticking = false;
     });
   }, { passive: true });
@@ -1079,6 +1107,7 @@ function init() {
   initialRender();
   bindEvents();
   updateThemeLabel();
+  updateScrollJump();
   els.header.classList.toggle("is-scrolled", window.scrollY > 8);
 }
 

@@ -1240,6 +1240,34 @@ html[data-theme="dark"] .chip.is-active .chip-count {
 .footer-github:hover { color: var(--text); border-color: var(--line-strong); transform: translateY(-1px); }
 .footer-github .icon { width: 15px; height: 15px; }
 
+/* ===== زر الانتقال أعلى/آخر الصفحة ===== */
+.scroll-jump {
+  position: fixed;
+  left: 18px;
+  bottom: 86px;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  color: var(--text-2);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform .18s var(--ease), border-color .18s ease, background .18s ease, color .18s ease;
+}
+.scroll-jump:hover,
+.scroll-jump:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.scroll-jump .icon { width: 18px; height: 18px; }
+
 /* ===== المودال ===== */
 .modal { position: fixed; inset: 0; z-index: 100; display: none; }
 .modal.is-open { display: block; }
@@ -1522,6 +1550,10 @@ html[data-theme="dark"] .modal-panel {
   .footer-github { display: none; }
 }
 
+@media (max-width: 1050px) {
+  .scroll-jump { bottom: 18px; }
+}
+
 @media (max-width: 900px) {
   .header-nav { display: none; }
   .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 40px; }
@@ -1560,6 +1592,7 @@ html[data-theme="dark"] .modal-panel {
 }
 
 @media (max-width: 520px) {
+  .scroll-jump { left: 12px; bottom: 12px; width: 42px; height: 42px; }
   .hero h1 { font-size: 2.25rem; }
   .hero-actions .btn { flex: 1 1 100%; }
   .hero-stats { margin-top: 26px; }
