@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>معاينة بطاقات التطبيقات — مشغلات</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("mp-theme");
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  })();
+</script>
+<style>
+  .preview-page { padding-bottom: 70px; }
+  .preview-top { border-bottom: 1px solid var(--line); background: var(--header-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 30; }
+  .preview-top-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; }
+  .preview-kicker { display: inline-flex; align-items: center; gap: 6px; color: var(--brand-ink); background: var(--brand-soft); border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line)); border-radius: 999px; padding: 4px 10px; font-size: 10px; font-weight: 700; }
+  .preview-title h1 { margin: 8px 0 3px; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.25; letter-spacing: -.02em; }
+  .preview-title p { margin: 0; color: var(--muted); font-size: 13px; }
+  .preview-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .preview-section { padding-top: 46px; }
+  .preview-section-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+  .preview-badge { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--brand-soft); color: var(--brand-ink); font-family: var(--font-en); font-weight: 800; font-size: 14px; border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line)); }
+  .preview-section-head h2 { margin: 0; font-size: 20px; }
+  .preview-section-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+  .preview-grid { margin-top: 0; }
+  .preview-grid .card { cursor: pointer; }
+  .preview-grid .card:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 4px; }
+  .preview-grid .card:active { transform: translateY(-1px) scale(.995); }
+  .preview-section--a .card::before { display: none; }
+  .preview-section--a .card::after {
+    content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 2px; border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #8B5CF6, #60A5FA, #2DD4BF, #F472B6, transparent);
+    opacity: .55; pointer-events: none; z-index: 1; transition: opacity .25s ease;
+  }
+  .preview-section--a .card:hover::after { opacity: .95; }
+  .preview-section--b .card { isolation: isolate; }
+  .preview-section--b .card::before { display: none; }
+  .preview-section--b .card::after {
+    content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 2px; border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #8B5CF6, #60A5FA, #2DD4BF, #F472B6, transparent);
+    opacity: .16; pointer-events: none; z-index: 1; transition: opacity .25s ease;
+  }
+  .preview-section--b .card:hover::after,
+  .preview-section--b .card:focus-visible::after { opacity: .95; }
+  .preview-glow { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 88px; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease; }
+  .preview-section--b .card:hover .preview-glow,
+  .preview-section--b .card:focus-visible .preview-glow { opacity: 1; }
+  .preview-section--b .card > :not(.preview-glow) { position: relative; z-index: 1; }
+  .preview-note { margin: 12px 0 0; color: var(--muted-2); font-size: 11px; text-align: center; }
+  @media (max-width: 720px) {
+    .preview-top-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .preview-actions { width: 100%; }
+    .preview-actions .btn { flex: 1; }
+  }
+</style>
+</head>
+<body class="preview-page">
+<header class="preview-top">
+  <div class="container preview-top-inner">
+    <div class="preview-title">
+      <span class="preview-kicker">معاينة قبل الاعتماد</span>
+      <h1>بطاقات التطبيقات — نموذجان</h1>
+      <p>نفس بيانات الموقع الأصلية. جرّب الوضع الفاتح والداكن، واضغط أي بطاقة لفتح نافذة التفاصيل.</p>
+    </div>
+    <div class="preview-actions">
+      <a class="btn btn-ghost" href="./">العودة للموقع</a>
+      <button class="btn btn-primary" id="previewTheme" type="button">الوضع الداكن</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="preview-section preview-section--a">
+    <div class="preview-section-head">
+      <span class="preview-badge">A</span>
+      <div>
+        <h2>زجاج موحد + خط توهج ثابت</h2>
+        <p>الأنصح: نفس زجاج بطاقة «عندك مشغّل جديد؟» مع خط تدرج ثابت خفيف أسفل البطاقة. لا حركة إضافية سوى رفع البطاقة عند المرور.</p>
+      </div>
+    </div>
+    <div class="grid preview-grid" id="gridA"></div>
+  </section>
+
+  <section class="preview-section preview-section--b">
+    <div class="preview-section-head">
+      <span class="preview-badge">B</span>
+      <div>
+        <h2>زجاج + توهج حي عند المرور فقط</h2>
+        <p>يعمل التوهج الحي فقط على البطاقة التي تمر عليها، ويتوقف فور مغادرتها. لا يعمل Canvas على 50 بطاقة في وقت واحد.</p>
+      </div>
+    </div>
+    <div class="grid preview-grid" id="gridB"></div>
+  </section>
+
+  <p class="preview-note">هذه صفحة معاينة مؤقتة غير مرتبطة بقائمة الموقع الرئيسية.</p>
+</main>
+
+<div class="modal" id="previewModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle" tabindex="-1">
+    <button class="modal-close" type="button" data-close aria-label="إغلاق التفاصيل">×</button>
+    <div id="previewModalBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script>
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const STORE_LABELS = {
+    appstore: "App Store",
+    googleplay: "Google Play",
+    metaquest: "Meta Horizon",
+    testflight: "TestFlight",
+    website: "الموقع",
+    github: "GitHub"
+  };
+  const STORE_ORDER = ["appstore", "googleplay", "metaquest", "testflight", "website", "github"];
+  const PREVIEW_IDS = ["infuse", "plex", "stremio"];
+  const players = PREVIEW_IDS.map((id) => PLAYERS.find((p) => p.id === id)).filter(Boolean);
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  }
+
+  function ratingHTML(player) {
+    const r = player.ratings && player.ratings[0];
+    if (!r) return '<span class="rating rating-none"><small>بدون تقييم</small></span>';
+    return `<span class="rating"><b>${Number(r.score).toFixed(1)}</b><small>${STORE_LABELS[r.store] || ""}</small></span>`;
+  }
+
+  function cardHTML(player, withCanvas) {
+    const badges = player.platforms.map((key) => `<span class="pbadge">${esc(PLATFORMS[key].label)}</span>`).join("");
+    const tags = player.features.slice(0, 3).map((f) => `<span class="feature-tag">${esc(f)}</span>`).join("") +
+      (player.features.length > 3 ? `<span class="feature-more">+${player.features.length - 3}</span>` : "");
+    const stores = STORE_ORDER.filter((s) => player.links && player.links[s]).slice(0, 2)
+      .map((s) => `<a class="store-btn ${s}" href="${player.links[s]}" target="_blank" rel="noopener noreferrer">${STORE_LABELS[s]}</a>`).join("");
+    return `
+      <article class="card" data-id="${player.id}" tabindex="0" role="button" aria-label="عرض تفاصيل ${esc(player.name)}">
+        ${withCanvas ? '<canvas class="preview-glow" aria-hidden="true"></canvas>' : ""}
+        <div class="card-head">
+          <div class="card-icon"><img src="${player.icon}" alt="" width="60" height="60" loading="lazy"></div>
+          <div class="card-title"><h3>${esc(player.name)}</h3><p>${esc(player.developer)}</p></div>
+          <span class="price-pill price-${player.priceType}">${esc(player.priceLabel)}</span>
+        </div>
+        <p class="card-tagline">${esc(player.tagline)}</p>
+        <div class="platform-badges">${badges}</div>
+        <div class="feature-list">${tags}</div>
+        <div class="card-foot">${ratingHTML(player)}<div class="store-links">${stores}</div></div>
+      </article>`;
+  }
+
+  function render() {
+    $("#gridA").innerHTML = players.map((p) => cardHTML(p, false)).join("");
+    $("#gridB").innerHTML = players.map((p) => cardHTML(p, true)).join("");
+  }
+  render();
+
+  const modal = $("#previewModal");
+  const modalBody = $("#previewModalBody");
+  let lastFocused = null;
+
+  function detailHTML(player) {
+    const platforms = Object.keys(PLATFORMS).map((key) => `
+      <div class="platform-tile ${player.platforms.includes(key) ? "is-supported" : ""}">${esc(PLATFORMS[key].label)}</div>
+    `).join("");
+    const downloads = STORE_ORDER.filter((s) => player.links && player.links[s]).map((s) => `
+      <a class="store-big ${s}" href="${player.links[s]}" target="_blank" rel="noopener noreferrer"><span><b>${STORE_LABELS[s]}</b></span></a>
+    `).join("");
+    return `
+      <div class="detail">
+        <div class="detail-hero">
+          <div class="detail-icon"><img src="${player.icon}" alt="" width="92" height="92"></div>
+          <div class="detail-title">
+            <h2 id="previewModalTitle">${esc(player.name)}</h2>
+            <p>${esc(player.developer)}</p>
+            <div class="detail-badges"><span class="detail-badge">${esc(player.priceLabel)}</span><span class="detail-badge">${esc(player.category === "iptv" ? "IPTV" : player.category === "library" ? "مكتبة وسائط" : "مشغّل عام")}</span></div>
+          </div>
+        </div>
+        <p class="detail-tagline">${esc(player.tagline)}</p>
+        <p class="detail-desc">${esc(player.description)}</p>
+        <div class="detail-platforms">${platforms}</div>
+        ${player.note ? `<div class="detail-note">${esc(player.note)}</div>` : ""}
+        <div class="detail-downloads">${downloads}</div>
+        <p class="detail-footer-note">روابط رسمية من المتاجر. قد تختلف الأسعار والتقييمات حسب الدولة.</p>
+      </div>`;
+  }
+
+  function openDetails(id, trigger) {
+    const player = PLAYERS.find((p) => p.id === id);
+    if (!player) return;
+    lastFocused = trigger || document.activeElement;
+    modalBody.innerHTML = detailHTML(player);
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => { const close = $(".modal-close", modal); if (close) close.focus(); });
+  }
+
+  function closeDetails() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".preview-grid .card a")) return;
+    const card = event.target.closest(".preview-grid .card");
+    if (card) { openDetails(card.dataset.id, card); return; }
+    if (event.target.closest("[data-close]")) closeDetails();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) closeDetails();
+    if ((event.key === "Enter" || event.key === " ") && event.target.closest(".preview-grid .card")) {
+      event.preventDefault();
+      const card = event.target.closest(".preview-grid .card");
+      openDetails(card.dataset.id, card);
+    }
+  });
+
+  function initCardsGlow() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    $$(".preview-section--b .card").forEach((card) => {
+      const canvas = $(".preview-glow", card);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      let active = false;
+      let raf = 0;
+      let W = 0, H = 88, dpr = 1;
+      const blobs = [
+        { rgb: [139, 92, 246], x: 0.22, freq: 0.7, phase: 0, r: 90 },
+        { rgb: [96, 165, 250], x: 0.52, freq: 0.6, phase: 1.8, r: 105 },
+        { rgb: [244, 114, 182], x: 0.78, freq: 0.8, phase: 3.2, r: 85 }
+      ];
+
+      function resize() {
+        const rect = card.getBoundingClientRect();
+        W = Math.max(220, rect.width);
+        H = Math.max(88, canvas.getBoundingClientRect().height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function tick(now) {
+        if (!active) { raf = 0; return; }
+        const t = now * 0.0022;
+        ctx.clearRect(0, 0, W, H);
+        for (const b of blobs) {
+          const x = (b.x + Math.sin(t * b.freq + b.phase) * 0.12) * W;
+          const y = H + b.r * 0.42;
+          const ideal = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+          ideal.addColorStop(0, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, .20)`);
+          ideal.addColorStop(1, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, 0)`);
+          ctx.fillStyle = ideal;
+          ctx.beginPath();
+          ctx.arc(x, y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(tick);
+      }
+
+      function start() {
+        active = true;
+        if (!W) resize();
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+      function stop() { active = false; }
+
+      card.addEventListener("pointerenter", start);
+      card.addEventListener("focusin", start);
+      card.addEventListener("pointerleave", stop);
+      card.addEventListener("focusout", stop);
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+    });
+  }
+  initCardsGlow();
+
+  const themeBtn = $("#previewTheme");
+  function syncThemeButton() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.textContent = dark ? "الوضع الفاتح" : "الوضع الداكن";
+  }
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("mp-theme", next); } catch (e) {}
+    syncThemeButton();
+  });
+  syncThemeButton();
+</script>
+</body>
+</html>
