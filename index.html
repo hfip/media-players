@@ -322,16 +322,31 @@
   </section>
 
   <section class="container add-section" id="add">
-    <div class="add-card">
-      <div class="add-icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></div>
-      <div class="add-copy">
-        <h2>عندك مشغّل جديد؟</h2>
-        <p>أرسل رابط المتجر وسنراجعه ونضيفه للدليل في التحديث القادم — مع الأيقونة والمنصات والمميزات.</p>
-      </div>
-      <a class="btn btn-primary" href="https://github.com/hfip/media-players/issues/new?template=player-request.yml" target="_blank" rel="noopener">
-        أرسل مشغّلًا
-        <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg>
-      </a>
+    <div class="glow-card-shell">
+      <section class="glow-card" id="glowCard" aria-label="عندك مشغّل جديد؟">
+        <canvas class="living-glow-canvas" id="glowCanvas" aria-hidden="true"></canvas>
+        <div class="living-edge-line" aria-hidden="true"></div>
+        <div class="reduced-glow-line" aria-hidden="true"></div>
+
+        <div class="card-content">
+          <div class="card-top">
+            <div class="plus-box" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></div>
+            <div class="card-copy">
+              <h2>عندك مشغّل جديد؟</h2>
+              <p>أرسل رابط المتجر وسنراجعه ونضيفه للدليل في التحديث القادم — مع الأيقونة والمنصات والمميزات.</p>
+            </div>
+          </div>
+
+          <a class="cta-btn" id="ctaBtn" href="https://github.com/hfip/media-players/issues/new?template=player-request.yml" target="_blank" rel="noopener">
+            <span>أرسل مشغّلًا</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </section>
     </div>
   </section>
 </main>

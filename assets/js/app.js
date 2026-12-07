@@ -1128,6 +1128,114 @@ function initParticleCards() {
   });
 }
 
+/* ---------- توهج بطاقة إضافة مشغل ---------- */
+
+function initGlowCard() {
+  const card = $("#glowCard");
+  const canvas = $("#glowCanvas");
+  const cta = $("#ctaBtn");
+  if (!card || !canvas || !cta) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = reduceQuery.matches;
+  let W = 560;
+  let H = 150;
+  let visible = true;
+  let rafId = 0;
+
+  const BLOBS = [
+    { rgb: [139, 92, 246], baseX: 0.20, freq: 0.72, phase: 0.0, radius: 130 },
+    { rgb: [96, 165, 250], baseX: 0.44, freq: 0.58, phase: 1.7, radius: 140 },
+    { rgb: [45, 212, 191], baseX: 0.66, freq: 0.65, phase: 3.1, radius: 125 },
+    { rgb: [244, 114, 182], baseX: 0.84, freq: 0.78, phase: 4.6, radius: 120 }
+  ];
+  const energy = { val: 0.28, vel: 0, target: 0.28 };
+  const pointer = { nx: 0.5, active: false, smoothX: 0.5 };
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(220, rect.width);
+    H = Math.max(120, rect.height);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener("resize", resize, { passive: true });
+  resize();
+
+  function onMove(event) {
+    const rect = card.getBoundingClientRect();
+    pointer.nx = Math.max(0.05, Math.min(0.95, (event.clientX - rect.left) / rect.width));
+    pointer.active = true;
+    energy.target = 0.85;
+  }
+
+  card.addEventListener("pointerenter", onMove, { passive: true });
+  card.addEventListener("pointermove", onMove, { passive: true });
+  card.addEventListener("pointerleave", () => {
+    pointer.active = false;
+    energy.target = 0.28;
+  });
+  cta.addEventListener("pointerenter", () => { energy.target = 1.15; });
+  cta.addEventListener("pointerleave", () => { energy.target = pointer.active ? 0.85 : 0.28; });
+
+  function tick(now) {
+    if (!visible || reducedMotion) {
+      rafId = 0;
+      return;
+    }
+    const t = now * 0.001;
+    const breath = 0.08 * Math.sin(t * 2.1) + 0.04 * Math.sin(t * 3.7);
+    const goal = energy.target + breath;
+    energy.vel = (energy.vel + (goal - energy.val) * 0.07) * 0.82;
+    energy.val = Math.max(0.12, energy.val + energy.vel);
+
+    const targetX = pointer.active ? pointer.nx : 0.5;
+    pointer.smoothX += (targetX - pointer.smoothX) * 0.06;
+    ctx.clearRect(0, 0, W, H);
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    ctx.globalCompositeOperation = isDark ? "screen" : "source-over";
+
+    for (let i = 0; i < BLOBS.length; i++) {
+      const b = BLOBS[i];
+      const drift = Math.sin(t * b.freq + b.phase) * 0.11 + Math.cos(t * b.freq * 0.5 + b.phase) * 0.05;
+      const pull = pointer.active ? (pointer.smoothX - b.baseX) * 0.24 : 0;
+      const cx = (b.baseX + drift + pull) * W;
+      const radius = b.radius * (0.72 + energy.val * 0.42);
+      const cy = H + radius * (0.48 - energy.val * 0.24);
+      const alpha = (isDark ? 0.34 : 0.22) * (0.65 + energy.val * 0.55);
+      const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+      grad.addColorStop(0, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${alpha.toFixed(3)})`);
+      grad.addColorStop(0.55, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${(alpha * 0.35).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, 0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (!reducedMotion && visible && !rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+    }, { threshold: 0.05 }).observe(card);
+  }
+  reduceQuery.addEventListener("change", start);
+  start();
+}
+
 function resetFilters() {
   state.platform = "all";
   state.category = "all";
@@ -1313,6 +1421,7 @@ function init() {
   populateStats();
   initOrbit();
   initParticleCards();
+  initGlowCard();
   initialRender();
   bindEvents();
   updateThemeLabel();
