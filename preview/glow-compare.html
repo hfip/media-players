@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>مقارنة توهج البطاقات — مشغلات</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("mp-theme");
+      var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  })();
+</script>
+<style>
+  .glow-compare-page { padding-bottom: 70px; }
+  .glow-compare-top { border-bottom: 1px solid var(--line); background: var(--header-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 30; }
+  .glow-compare-top .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 0; }
+  .glow-compare-kicker { display: inline-flex; align-items: center; gap: 6px; color: var(--brand-ink); background: var(--brand-soft); border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line)); border-radius: 999px; padding: 4px 10px; font-size: 10px; font-weight: 700; }
+  .glow-compare-title h1 { margin: 8px 0 3px; font-size: clamp(24px, 3.2vw, 38px); line-height: 1.25; letter-spacing: -.02em; }
+  .glow-compare-title p { margin: 0; color: var(--muted); font-size: 13px; }
+  .glow-compare-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .glow-demo-section { padding-top: 48px; }
+  .glow-demo-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+  .glow-demo-badge { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--brand-soft); color: var(--brand-ink); font-family: var(--font-en); font-weight: 800; font-size: 14px; border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line)); }
+  .glow-demo-head h2 { margin: 0; font-size: 20px; }
+  .glow-demo-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .glow-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 18px; align-items: start; }
+  .glow-pair-label { margin: 0 0 8px; color: var(--muted); font-size: 10.5px; font-weight: 700; }
+  .glow-pair > div > .card { width: 100%; }
+  .glow-pair .glow-card-shell { width: 100%; margin: 0; }
+  .glow-pair .glow-card { width: 100%; }
+  .glow-compare-note { margin: 30px 0 0; color: var(--muted-2); font-size: 11px; text-align: center; }
+  @media (max-width: 900px) {
+    .glow-compare-top .container { align-items: flex-start; flex-direction: column; }
+    .glow-compare-actions { width: 100%; }
+    .glow-compare-actions .btn { flex: 1; }
+    .glow-pair { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="glow-compare-page">
+<header class="glow-compare-top">
+  <div class="container">
+    <div class="glow-compare-title">
+      <span class="glow-compare-kicker">معاينة قبل الاعتماد</span>
+      <h1>توهج البطاقات — نسختان</h1>
+      <p>مرّر على بطاقة التطبيق، وحرّك المؤشر فوق بطاقة الإضافة. جرّب الفاتح والداكن.</p>
+    </div>
+    <div class="glow-compare-actions">
+      <a class="btn btn-ghost" href="./">العودة للموقع</a>
+      <button class="btn btn-primary" id="glowTheme" type="button">الوضع الداكن</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="glow-demo-section">
+    <div class="glow-demo-head">
+      <span class="glow-demo-badge">A</span>
+      <div>
+        <h2>توحيد الألوان والسرعة</h2>
+        <p>نفس لوحة الألوان الأربعة ونفس سرعة الحركة في البطاقتين، بدون تتبع للمؤشر. بطاقة التطبيق تتوهج عند المرور فقط، وبطاقة الإضافة تتنفس دائمًا.</p>
+      </div>
+    </div>
+    <div class="glow-pair">
+      <div>
+        <p class="glow-pair-label">بطاقة التطبيق — عند المرور</p>
+        <div id="appA"></div>
+      </div>
+      <div>
+        <p class="glow-pair-label">بطاقة الإضافة — توهج دائم</p>
+        <div class="glow-card-shell">
+          <section class="glow-card">
+            <canvas class="living-glow-canvas" aria-hidden="true"></canvas>
+            <div class="living-edge-line" aria-hidden="true"></div>
+            <div class="reduced-glow-line" aria-hidden="true"></div>
+            <div class="card-content">
+              <div class="card-top">
+                <div class="plus-box" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+                <div class="card-copy">
+                  <h2>عندك مشغّل جديد؟</h2>
+                  <p>أرسل رابط المتجر وسنراجعه ونضيفه للدليل في التحديث القادم — مع الأيقونة والمنصات والمميزات.</p>
+                </div>
+              </div>
+              <a class="cta-btn" href="https://github.com/hfip/media-players/issues/new?template=player-request.yml" target="_blank" rel="noopener">أرسل مشغّلًا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="glow-demo-section">
+    <div class="glow-demo-head">
+      <span class="glow-demo-badge">B</span>
+      <div>
+        <h2>توهج يتبع المؤشر</h2>
+        <p>نفس الألوان والسرعة، لكن التوهج ينجذب نحو موضع المؤشر داخل البطاقة. بطاقة التطبيق عند المرور، وبطاقة الإضافة طوال الوقت.</p>
+      </div>
+    </div>
+    <div class="glow-pair">
+      <div>
+        <p class="glow-pair-label">بطاقة التطبيق — عند المرور</p>
+        <div id="appB"></div>
+      </div>
+      <div>
+        <p class="glow-pair-label">بطاقة الإضافة — توهج دائم</p>
+        <div class="glow-card-shell">
+          <section class="glow-card">
+            <canvas class="living-glow-canvas" aria-hidden="true"></canvas>
+            <div class="living-edge-line" aria-hidden="true"></div>
+            <div class="reduced-glow-line" aria-hidden="true"></div>
+            <div class="card-content">
+              <div class="card-top">
+                <div class="plus-box" aria-hidden="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+                <div class="card-copy">
+                  <h2>عندك مشغّل جديد؟</h2>
+                  <p>أرسل رابط المتجر وسنراجعه ونضيفه للدليل في التحديث القادم — مع الأيقونة والمنصات والمميزات.</p>
+                </div>
+              </div>
+              <a class="cta-btn" href="https://github.com/hfip/media-players/issues/new?template=player-request.yml" target="_blank" rel="noopener">أرسل مشغّلًا <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="glow-compare-note">هذه صفحة معاينة مؤقتة غير مرتبطة بالموقع الرئيسي. النموذج A لا يتبع المؤشر، والنموذج B يتبعه.</p>
+</main>
+
+<script src="assets/js/data.js"></script>
+<script>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const player = PLAYERS.find((p) => p.id === "infuse") || PLAYERS[0];
+    const badge = player.platforms.map((k) => PLATFORMS[k].label).map((x) => `<span class="pbadge">${x}</span>`).join("");
+    const tags = player.features.slice(0, 3).map((x) => `<span class="feature-tag">${x}</span>`).join("");
+    const stores = [["appstore", "App Store"], ["website", "الموقع"]].filter(([k]) => player.links[k]).map(([k, label]) => `<a class="store-btn ${k}" href="${player.links[k]}" target="_blank" rel="noopener noreferrer">${label}</a>`).join("");
+    const card = `
+      <article class="card" data-glow-app tabindex="0" role="button" aria-label="عرض تفاصيل ${player.name}">
+        <canvas class="card-glow" aria-hidden="true"></canvas>
+        <div class="card-head"><div class="card-icon"><img src="${player.icon}" alt="" width="60" height="60"></div><div class="card-title"><h3>${player.name}</h3><p>${player.developer}</p></div><span class="price-pill price-${player.priceType}">${player.priceLabel}</span></div>
+        <p class="card-tagline">${player.tagline}</p>
+        <div class="platform-badges">${badge}</div>
+        <div class="feature-list">${tags}</div>
+        <div class="card-foot"><span class="rating"><b>4.7</b><small>App Store</small></span><div class="store-links">${stores}</div></div>
+      </article>`;
+    $("#appA").innerHTML = card;
+    $("#appB").innerHTML = card;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const BLOBS = [
+      { rgb: [139, 92, 246], base: 0.18, radius: 1.0, freq: 0.72, phase: 0.1 },
+      { rgb: [96, 165, 250], base: 0.43, radius: 1.06, freq: 0.58, phase: 1.7 },
+      { rgb: [45, 212, 191], base: 0.66, radius: 0.94, freq: 0.65, phase: 3.1 },
+      { rgb: [244, 114, 182], base: 0.84, radius: 0.9, freq: 0.78, phase: 4.6 }
+    ];
+
+    function setup(host, canvas, opts) {
+      if (!host || !canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      let W = 0, H = opts.height, raf = 0, active = opts.always, pointer = 0.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      function resize() {
+        const r = host.getBoundingClientRect();
+        W = Math.max(200, r.width);
+        H = Math.max(opts.minHeight || 72, canvas.getBoundingClientRect().height || opts.height);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function draw(now, still = false) {
+        ctx.clearRect(0, 0, W, H);
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        ctx.globalCompositeOperation = dark ? "screen" : "source-over";
+        const t = now * 0.0042;
+        for (const b of BLOBS) {
+          const drift = Math.sin(t * b.freq + b.phase) * 0.14 + Math.cos(t * b.freq * 0.52 + b.phase) * 0.05;
+          const pull = opts.follow ? (pointer - 0.5) * 0.46 : 0;
+          const x = Math.max(-0.1, Math.min(1.1, b.base + drift + pull)) * W;
+          const radius = (opts.app ? 78 : 130) * b.radius;
+          const y = H + radius * 0.46;
+          const alpha = (dark ? 0.27 : 0.20) * (0.9 + (still ? 0 : 0.08 * Math.sin(t * 0.8)));
+          const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+          grad.addColorStop(0, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${alpha.toFixed(3)})`);
+          grad.addColorStop(0.55, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, ${(alpha * 0.3).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${b.rgb[0]}, ${b.rgb[1]}, ${b.rgb[2]}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
+      function tick(now) {
+        if (!active || !host.isConnected) { raf = 0; return; }
+        draw(now);
+        raf = requestAnimationFrame(tick);
+      }
+      function start() {
+        if (reduce.matches) { draw(performance.now(), true); return; }
+        active = true;
+        if (!raf) { resize(); raf = requestAnimationFrame(tick); }
+      }
+      function stop() { active = false; }
+      if (opts.always) {
+        if ("IntersectionObserver" in window) new IntersectionObserver((entries) => {
+          if (entries[0].isIntersecting) start(); else stop();
+        }, { threshold: 0.05 }).observe(host);
+        else start();
+      } else {
+        host.addEventListener("pointerenter", () => { host.classList.add("is-glowing"); start(); });
+        host.addEventListener("focusin", () => { host.classList.add("is-glowing"); start(); });
+        host.addEventListener("pointerleave", () => { host.classList.remove("is-glowing"); stop(); });
+        host.addEventListener("focusout", (e) => { if (!host.contains(e.relatedTarget)) { host.classList.remove("is-glowing"); stop(); } });
+      }
+      host.addEventListener("pointermove", (e) => {
+        const r = host.getBoundingClientRect();
+        pointer = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      }, { passive: true });
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+      if (opts.always) start(); else resize();
+      return { draw, start, stop };
+    }
+
+    // A: no cursor follow
+    setup($("#appA [data-glow-app]"), $("#appA .card-glow"), { height: 92, minHeight: 72, app: true, follow: false });
+    setup($("#appA .glow-card"), $("#appA .living-glow-canvas"), { height: 150, minHeight: 120, app: false, follow: false, always: true });
+    // B: follows cursor
+    setup($("#appB [data-glow-app]"), $("#appB .card-glow"), { height: 92, minHeight: 72, app: true, follow: true });
+    setup($("#appB .glow-card"), $("#appB .living-glow-canvas"), { height: 150, minHeight: 120, app: false, follow: true, always: true });
+
+    const themeBtn = $("#glowTheme");
+    function sync() { themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "الوضع الفاتح" : "الوضع الداكن"; }
+    themeBtn.addEventListener("click", () => {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("mp-theme", next); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>
