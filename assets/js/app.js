@@ -920,6 +920,214 @@ function initOrbit() {
   startLoop();
 }
 
+/* ---------- بطاقات المميزات بالجسيمات ---------- */
+
+function initParticleCards() {
+  const cards = $$("[data-particle-card]");
+  if (!cards.length) return;
+
+  const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reducedMotion = reduceQuery.matches;
+
+  cards.forEach((card) => {
+    const mode = card.dataset.particleCard;
+    const canvas = card.querySelector("canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const W = 228;
+    const H = 176;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.scale(dpr, dpr);
+
+    const COUNT = 14;
+    const K = 0.08;
+    const DAMPING = 0.85;
+    const ATTRACTION = 60;
+    const mouse = { x: -999, y: -999, active: false };
+    let visible = true;
+    let rafId = 0;
+    let lastShuffle = performance.now();
+
+    function makeTargets() {
+      const pts = [];
+      if (mode === "grid") {
+        const slots = [];
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            slots.push({ x: 46 + c * 45, y: 34 + r * 36 });
+          }
+        }
+        for (let i = slots.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [slots[i], slots[j]] = [slots[j], slots[i]];
+        }
+        for (let i = 0; i < COUNT; i++) pts.push(slots[i]);
+      } else if (mode === "network") {
+        for (let i = 0; i < COUNT; i++) {
+          const angle = (i / COUNT) * Math.PI * 2 + (Math.random() - 0.5) * 0.6;
+          const dist = 22 + Math.random() * 58;
+          pts.push({
+            x: W * 0.5 + Math.cos(angle) * dist * 1.25,
+            y: H * 0.52 + Math.sin(angle) * dist * 0.85
+          });
+        }
+      } else {
+        for (let i = 0; i < COUNT; i++) {
+          pts.push({
+            x: 34 + Math.random() * (W - 68),
+            y: 26 + Math.random() * (H - 52)
+          });
+        }
+      }
+      return pts;
+    }
+
+    const initial = makeTargets();
+    const dots = initial.map((pt, i) => ({
+      x: pt.x, y: pt.y, tx: pt.x, ty: pt.y, vx: 0, vy: 0,
+      r: mode === "grid" ? 3.5 + (i % 4) * 1.3 : 3 + Math.random() * 5.2,
+      isRing: mode === "network" && i % 3 === 0,
+      phase: Math.random() * Math.PI * 2,
+      bright: 0,
+      baseAlpha: mode === "grid" ? 0.35 + (i % 3) * 0.28 : 0.55 + Math.random() * 0.4
+    }));
+
+    function shuffleTargets() {
+      const next = makeTargets();
+      dots.forEach((d, i) => {
+        d.tx = next[i].x;
+        d.ty = next[i].y;
+      });
+    }
+
+    function updatePointer(event) {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = (event.clientX - rect.left) * (W / rect.width);
+      mouse.y = (event.clientY - rect.top) * (H / rect.height);
+      mouse.active = true;
+    }
+
+    card.addEventListener("pointermove", updatePointer, { passive: true });
+    card.addEventListener("pointerenter", updatePointer, { passive: true });
+    card.addEventListener("pointerleave", () => { mouse.active = false; });
+    card.addEventListener("pointercancel", () => { mouse.active = false; });
+
+    function drawFrame(now, isStatic = false) {
+      ctx.clearRect(0, 0, W, H);
+      const t = now * 0.001;
+
+      if (!isStatic && now - lastShuffle > 2000) {
+        shuffleTargets();
+        lastShuffle = now;
+      }
+
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        if (!isStatic) {
+          let goalX = d.tx;
+          let goalY = d.ty;
+          let targetBright = 0;
+          if (mouse.active) {
+            const dx = mouse.x - d.x;
+            const dy = mouse.y - d.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < ATTRACTION) {
+              const pull = 1 - dist / ATTRACTION;
+              goalX = d.x + dx * (0.45 * pull);
+              goalY = d.y + dy * (0.45 * pull);
+              targetBright = pull;
+            }
+          }
+          d.vx = (d.vx + (goalX - d.x) * K) * DAMPING;
+          d.vy = (d.vy + (goalY - d.y) * K) * DAMPING;
+          d.x += d.vx;
+          d.y += d.vy;
+          d.bright += (targetBright - d.bright) * 0.16;
+        }
+      }
+
+      if (mode === "network") {
+        for (let i = 0; i < dots.length; i++) {
+          for (let j = i + 1; j < dots.length; j++) {
+            const dist = Math.hypot(dots[i].x - dots[j].x, dots[i].y - dots[j].y);
+            if (dist < 76) {
+              const alpha = (1 - dist / 76) * (0.32 + (dots[i].bright + dots[j].bright) * 0.25);
+              ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(dots[i].x, dots[i].y);
+              ctx.lineTo(dots[j].x, dots[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        const twinkle = mode === "grid" && !isStatic ? 0.72 + 0.28 * Math.sin(t * 2.6 + d.phase) : 1;
+        const alpha = Math.min(1, d.baseAlpha * twinkle + d.bright * 0.55);
+        const radius = d.r * (1 + d.bright * 0.22);
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, radius, 0, Math.PI * 2);
+        if (mode === "grid") {
+          ctx.fillStyle = i % 2 === 0
+            ? `rgba(255, 255, 255, ${alpha.toFixed(3)})`
+            : `rgba(176, 175, 206, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        } else if (mode === "network") {
+          if (d.isRing) {
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+            ctx.fill();
+          }
+        } else {
+          ctx.fillStyle = `rgba(123, 120, 196, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+    }
+
+    function tick(now) {
+      if (!visible || reducedMotion) {
+        rafId = 0;
+        return;
+      }
+      drawFrame(now, false);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function start() {
+      if (reducedMotion) {
+        drawFrame(performance.now(), true);
+        return;
+      }
+      if (!rafId && visible) rafId = requestAnimationFrame(tick);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+    }, { threshold: 0.05 });
+    io.observe(card);
+
+    reduceQuery.addEventListener("change", () => {
+      reducedMotion = reduceQuery.matches;
+      if (reducedMotion) drawFrame(performance.now(), true);
+      else start();
+    });
+
+    start();
+  });
+}
+
 function resetFilters() {
   state.platform = "all";
   state.category = "all";
@@ -1104,6 +1312,7 @@ function init() {
 
   populateStats();
   initOrbit();
+  initParticleCards();
   initialRender();
   bindEvents();
   updateThemeLabel();
