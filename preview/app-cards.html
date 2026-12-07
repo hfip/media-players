@@ -43,7 +43,15 @@
     opacity: .55; pointer-events: none; z-index: 1; transition: opacity .25s ease;
   }
   .preview-section--a .card:hover::after { opacity: .95; }
-  .preview-section--b .card { isolation: isolate; }
+  .preview-section--b .card {
+    isolation: isolate;
+    background: #FFFFFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html[data-theme="dark"] .preview-section--b .card {
+    background: #1D1C22;
+  }
   .preview-section--b .card::before { display: none; }
   .preview-section--b .card::after {
     content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 2px; border-radius: 999px;
@@ -95,8 +103,8 @@
     <div class="preview-section-head">
       <span class="preview-badge">B</span>
       <div>
-        <h2>زجاج + توهج حي عند المرور فقط</h2>
-        <p>يعمل التوهج الحي فقط على البطاقة التي تمر عليها، ويتوقف فور مغادرتها. لا يعمل Canvas على 50 بطاقة في وقت واحد.</p>
+        <h2>بدون زجاج + توهج حي عند المرور فقط</h2>
+        <p>خلفية صلبة مثل بطاقات الموقع الأصلية، مع توهج حي فقط على البطاقة التي تمر عليها. يتوقف فور مغادرتها، ولا يعمل Canvas على 50 بطاقة في وقت واحد.</p>
       </div>
     </div>
     <div class="grid preview-grid" id="gridB"></div>
