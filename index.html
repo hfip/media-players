@@ -209,11 +209,19 @@
 
   <section class="container explore" id="explore">
     <div class="search-panel">
-      <div class="search-field">
+      <div class="search-field" id="searchShell">
+        <div class="loading-sweep" aria-hidden="true"></div>
+        <div class="clear-pulse" aria-hidden="true"></div>
+        <canvas class="dissolve-canvas" id="searchDissolve" aria-hidden="true"></canvas>
         <svg class="icon search-icon" aria-hidden="true"><use href="#i-search"/></svg>
-        <input id="searchInput" type="search" placeholder="ابحث عن مشغل أو ميزة…" title="جرّب: 4K، IPTV، SMB، ترجمة" autocomplete="off" spellcheck="false" aria-label="بحث في المشغلات">
-        <button class="clear-search" id="clearSearch" type="button" aria-label="مسح البحث" hidden>
-          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        <div class="input-wrap">
+          <input id="searchInput" type="search" placeholder="" title="جرّب: 4K، IPTV، SMB، ترجمة" autocomplete="off" spellcheck="false" aria-label="بحث في المشغلات">
+          <span class="custom-placeholder" id="searchPlaceholder">ابحث بين 320+ مشغّل ميديا...</span>
+        </div>
+        <span class="live-badge" id="searchLiveCount" aria-live="polite">320 مشغّل</span>
+        <button class="clear-btn" id="clearSearch" type="button" aria-label="مسح البحث">
+          <span class="spinner-ring" aria-hidden="true"></span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
         <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </div>

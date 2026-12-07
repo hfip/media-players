@@ -77,6 +77,10 @@ const els = {
   loadMoreCount: $("#loadMoreCount"),
   loadMoreHint: $("#loadMoreHint"),
   search: $("#searchInput"),
+  searchShell: $("#searchShell"),
+  searchCanvas: $("#searchDissolve"),
+  searchPlaceholder: $("#searchPlaceholder"),
+  searchLiveCount: $("#searchLiveCount"),
   clearSearch: $("#clearSearch"),
   sort: $("#sortSelect"),
   modal: $("#modal"),
@@ -94,6 +98,9 @@ let lastFocused = null;
 let toastTimer = null;
 let audioCtx = null;
 let activeCardGlow = null;
+let searchRafId = 0;
+let searchParticles = [];
+let searchLoadingTimer = null;
 
 /* ---------- أدوات ---------- */
 
@@ -443,6 +450,168 @@ function setupCardGlow(card) {
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(card);
 }
 
+function updateSearchBadge(count) {
+  if (!els.searchLiveCount) return;
+  const hasFilter = !!state.q || state.platform !== "all" || state.category !== "all" || state.price !== "all" || state.source !== "all";
+  els.searchLiveCount.textContent = hasFilter ? `${count} نتيجة` : `${PLAYERS.length} مشغّل`;
+}
+
+function syncSearchUI() {
+  const hasValue = !!els.search.value.length;
+  if (els.clearSearch) {
+    els.clearSearch.classList.toggle("is-visible", hasValue);
+    els.clearSearch.tabIndex = hasValue ? 0 : -1;
+  }
+  if (els.searchPlaceholder) els.searchPlaceholder.classList.toggle("is-hidden", hasValue);
+}
+
+function triggerSearchLoading() {
+  if (!els.searchShell) return;
+  clearTimeout(searchLoadingTimer);
+  if (els.search.value.trim().length > 0) {
+    els.searchShell.classList.add("is-loading");
+    searchLoadingTimer = setTimeout(() => {
+      els.searchShell.classList.remove("is-loading");
+    }, 1100);
+  } else {
+    els.searchShell.classList.remove("is-loading");
+  }
+}
+
+function stopSearchParticles() {
+  if (searchRafId) {
+    cancelAnimationFrame(searchRafId);
+    searchRafId = 0;
+  }
+  searchParticles = [];
+  if (els.searchCanvas) {
+    const ctx = els.searchCanvas.getContext("2d");
+    if (ctx) ctx.clearRect(0, 0, els.searchCanvas.width, els.searchCanvas.height);
+  }
+}
+
+function spawnSearchDissolve(text) {
+  stopSearchParticles();
+  if (!text || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const shell = els.searchShell;
+  const input = els.search;
+  const canvas = els.searchCanvas;
+  if (!shell || !input || !canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const shellRect = shell.getBoundingClientRect();
+  const inputRect = input.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = Math.round(shellRect.width);
+  const H = Math.round(shellRect.height);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const off = document.createElement("canvas");
+  off.width = W;
+  off.height = H;
+  const octx = off.getContext("2d", { willReadFrequently: true });
+  const cs = getComputedStyle(input);
+  octx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  octx.fillStyle = "#ffffff";
+  octx.textBaseline = "middle";
+  octx.direction = "rtl";
+  octx.textAlign = "right";
+
+  const textRightX = inputRect.right - shellRect.left;
+  const textCenterY = (inputRect.top - shellRect.top) + inputRect.height * 0.5;
+  octx.fillText(text, textRightX, textCenterY, inputRect.width);
+
+  const imgData = octx.getImageData(0, 0, W, H).data;
+  const rawPoints = [];
+  for (let y = 0; y < H; y += 2) {
+    for (let x = 0; x < W; x += 2) {
+      if (imgData[(y * W + x) * 4 + 3] > 70) rawPoints.push({ x, y });
+    }
+  }
+
+  const step = Math.max(1, Math.floor(rawPoints.length / 560));
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  for (let i = 0; i < rawPoints.length; i += step) {
+    const pt = rawPoints[i];
+    const delay = Math.random() * 60;
+    const speedUp = 1.1 + Math.random() * 1.9;
+    searchParticles.push({
+      x: pt.x,
+      y: pt.y,
+      vx: (Math.random() - 0.32) * 1.4,
+      vy: -speedUp,
+      r: 1 + Math.random() * 1.6,
+      delay,
+      life: 0,
+      maxLife: 640,
+      turbPhase: Math.random() * Math.PI * 2,
+      isDark
+    });
+  }
+
+  shell.classList.remove("is-pulsing");
+  void shell.offsetWidth;
+  shell.classList.add("is-pulsing");
+
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(32, now - last);
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    let alive = 0;
+    for (let i = 0; i < searchParticles.length; i++) {
+      const p = searchParticles[i];
+      if (p.delay > 0) {
+        p.delay -= dt;
+        alive++;
+        ctx.fillStyle = p.isDark ? "rgba(236,236,244,0.85)" : "rgba(29,28,34,0.85)";
+        ctx.fillRect(p.x, p.y, p.r, p.r);
+        continue;
+      }
+      p.life += dt;
+      if (p.life >= p.maxLife) continue;
+      alive++;
+      const t = p.life / p.maxLife;
+      const turb = Math.sin(t * 9 + p.turbPhase) * 0.35;
+      p.x += (p.vx + turb) * (dt / 16);
+      p.y += p.vy * (dt / 16);
+      p.vy *= 0.985;
+      const alpha = Math.pow(1 - t, 1.4);
+      const start = p.isDark ? 235 : 40;
+      const r = Math.round(start + (139 - start) * Math.min(1, t * 1.8));
+      const g = Math.round((p.isDark ? 235 : 38) + (110 - (p.isDark ? 235 : 38)) * Math.min(1, t * 1.8));
+      const b = Math.round((p.isDark ? 245 : 55) + (255 - (p.isDark ? 245 : 55)) * Math.min(1, t * 1.8));
+      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * (1 - t * 0.35), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (alive > 0) {
+      searchRafId = requestAnimationFrame(tick);
+    } else {
+      stopSearchParticles();
+    }
+  }
+  searchRafId = requestAnimationFrame(tick);
+}
+
+function clearSearch() {
+  const snapshot = els.search.value;
+  els.search.value = "";
+  state.q = "";
+  state.shown = PAGE_SIZE;
+  syncSearchUI();
+  if (els.searchShell) els.searchShell.classList.remove("is-loading");
+  clearTimeout(searchLoadingTimer);
+  updateGrid();
+  updateSearchBadge(getVisiblePlayers().length);
+  spawnSearchDissolve(snapshot);
+  els.search.focus();
+}
+
 function updateMeta(list) {
   const count = list.length;
   const shown = Math.min(state.shown, count);
@@ -489,6 +658,7 @@ function updateMeta(list) {
       els.loadMoreBtn.setAttribute("aria-label", `عرض ${next} مشغلًا إضافيًا`);
     }
   }
+  updateSearchBadge(count);
 }
 
 function applyGrid() {
@@ -744,6 +914,7 @@ function populateStats() {
   if (statPlatforms) statPlatforms.textContent = platformTotal;
   $("#heroDate").textContent = GUIDE_UPDATED;
   $("#footerDate").textContent = GUIDE_UPDATED;
+  if (els.searchPlaceholder) els.searchPlaceholder.textContent = `ابحث بين ${count}+ مشغّل ميديا...`;
   $("#resultsSub").textContent = `${playersPhrase(count, "available")} عبر ${pluralPlatforms(platformTotal)}`;
 
   $$("[data-count]").forEach((el) => {
@@ -1352,7 +1523,10 @@ function resetFilters() {
   state.shown = PAGE_SIZE;
 
   els.search.value = "";
-  els.clearSearch.hidden = true;
+  syncSearchUI();
+  if (els.searchShell) els.searchShell.classList.remove("is-loading");
+  clearTimeout(searchLoadingTimer);
+  stopSearchParticles();
   els.sort.value = "featured";
 
   setActiveChip("platform", "all");
@@ -1391,7 +1565,10 @@ function bindEvents() {
 
   els.search.addEventListener("input", () => {
     state.q = els.search.value.trim();
-    els.clearSearch.hidden = !state.q;
+    syncSearchUI();
+    updateSearchBadge(getVisiblePlayers().length);
+    stopSearchParticles();
+    triggerSearchLoading();
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
       state.shown = PAGE_SIZE;
@@ -1401,22 +1578,11 @@ function bindEvents() {
 
   els.search.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && els.search.value) {
-      els.search.value = "";
-      state.q = "";
-      state.shown = PAGE_SIZE;
-      els.clearSearch.hidden = true;
-      updateGrid();
+      clearSearch();
     }
   });
 
-  els.clearSearch.addEventListener("click", () => {
-    els.search.value = "";
-    state.q = "";
-    state.shown = PAGE_SIZE;
-    els.clearSearch.hidden = true;
-    els.search.focus();
-    updateGrid();
-  });
+  els.clearSearch.addEventListener("click", clearSearch);
 
   els.sort.addEventListener("change", () => {
     state.sort = els.sort.value;
@@ -1530,6 +1696,7 @@ function init() {
   initGlowCard();
   initialRender();
   bindEvents();
+  syncSearchUI();
   updateThemeLabel();
   updateScrollJump();
   els.header.classList.toggle("is-scrolled", window.scrollY > 8);
