@@ -1189,7 +1189,7 @@ function initGlowCard() {
       rafId = 0;
       return;
     }
-    const t = now * 0.00135;
+    const t = now * 0.0016;
     const breath = 0.08 * Math.sin(t * 2.1) + 0.04 * Math.sin(t * 3.7);
     const goal = energy.target + breath;
     energy.vel = (energy.vel + (goal - energy.val) * 0.07) * 0.82;
