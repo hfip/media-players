@@ -89,6 +89,8 @@
     font-family:inherit; font-size:16px; outline:none; transition:border-color .25s, box-shadow .25s;
   }
   .search-box input::placeholder{color:var(--faint)}
+  .search-box input::-webkit-search-cancel-button{display:none}
+  .search-box input::-webkit-search-decoration{display:none}
   .search-box input:focus{border-color:var(--accent)}
   .search-box.typing input{
     border-color:transparent;
@@ -266,6 +268,10 @@
   }
   .sheet-links a.alt{background:var(--chip); color:var(--text); border:1px solid var(--line)}
 
+  @media (min-width:680px){
+    .chips{flex-wrap:wrap; overflow:visible}
+  }
+  .spec b{unicode-bidi:isolate}
   @media (max-width:480px){
     .head-link{display:none}
     .row{gap:10px; padding:10px 11px; min-height:84px}
@@ -326,7 +332,7 @@
   </div>
 
   <footer>
-    إعداد وتنسيق: عبدالله <span dir="ltr">@Abdulluh_X</span><br>
+    إعداد وتنسيق: عبدالله <bdi dir="ltr">@Abdulluh_X</bdi><br>
     هذه نسخة مصغّرة تجريبية — <a href="../">افتح النسخة الكاملة</a>
   </footer>
 </main>
@@ -566,7 +572,7 @@
     var specs = "";
     if (p.specs){
       Object.keys(SPEC_LABELS).forEach(function(k){
-        if (p.specs[k]) specs += '<div class="spec"><small>' + SPEC_LABELS[k] + "</small><b>" + esc(p.specs[k]) + "</b></div>";
+        if (p.specs[k]) specs += '<div class="spec"><small>' + SPEC_LABELS[k] + '</small><b dir="auto">' + esc(p.specs[k]) + "</b></div>";
       });
     }
     var links = Object.keys(p.links || {}).map(function(k, i){
